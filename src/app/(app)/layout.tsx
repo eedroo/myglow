@@ -144,7 +144,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <GlowProvider level={levelFor(xpTotal).level} levelSeen={glow?.levelSeen ?? 1}>
           <SentryUser id={session.user.id} />
           <EntitlementsProvider value={entitlements}>
-            <TourProvider initial={glow ? tourStateFromDb(glow) : IDLE_TOUR} journey={tourJourney(journey)}>
+            <TourProvider initial={glow ? tourStateFromDb(glow) : IDLE_TOUR} journey={tourJourney(journey)} premium={entitlements.plan === 'PREMIUM'}>
             <UnlockCeremonyProvider
               lessons={getJourneyLessons(dbToAppLocale(glow?.locale ?? session.user.locale))}
               pending={pendingCeremony}

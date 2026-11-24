@@ -824,6 +824,14 @@
   },
   "notifications": {
     "push": {
+      "premiumGranted": {
+        "title": "Your premium is active ✨",
+        "body": "You can now use the Guide, the AI reading of your journal."
+      },
+      "premiumRequest": {
+        "title": "Premium request",
+        "body": "{name} asked for premium. Tap to accept or decline."
+      },
       "monthPlanOpen": {
         "title": "You can now plan {month}",
         "body": "Set your intention and goals at your own pace and earn {points} Glow."
@@ -1585,6 +1593,10 @@
     "start": "Start",
     "counter": "{index} of {total}",
     "steps": {
+      "premium": {
+        "title": "The AI Guide is premium",
+        "text": "The Guide is an AI-written reading of your journal: what keeps coming back, what to keep and what to change. It is part of premium. If you like, ask for access here."
+      },
       "morning": {
         "title": "Your morning",
         "text": "Tap Morning to open it: today's reading, your intention, banishing and ritual. Every morning the app opens it with you, step by step."
@@ -1648,6 +1660,13 @@
     }
   },
   "premium": {
+    "request": {
+      "request": "Ask for premium",
+      "sent": "Request sent. We'll let you know when it's accepted.",
+      "pending": "Your request is already waiting for an answer.",
+      "premium": "Your premium is already active.",
+      "error": "Couldn't send it right now. Please try again."
+    },
     "badge": "Premium",
     "lockLabel": "Premium content",
     "interest": "Tell me when it opens",

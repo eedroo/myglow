@@ -42,9 +42,12 @@ const routeHref = (step: TourStep) => (step.route === 'lesson' ? '/grimoire' : s
 export function TourProvider({
   initial,
   journey,
+  premium = false,
   children,
 }: {
   initial: TourState;
+  /** Já é premium (o passo do pedido de premium salta-se). */
+  premium?: boolean;
   /** F19: secções desbloqueadas e se o cartão da jornada aparece no Hoje (passos bloqueados saltam-se). */
   journey?: { available: SectionKey[]; journeyCard: boolean };
   children: ReactNode;
@@ -52,9 +55,9 @@ export function TourProvider({
   const router = useRouter();
   const sectionsKey = journey?.available.join(',');
   const opts = useMemo<TourOptions>(
-    () => (journey ? { available: new Set(journey.available), journeyCard: journey.journeyCard } : {}),
+    () => ({ ...(journey ? { available: new Set(journey.available), journeyCard: journey.journeyCard } : {}), premium }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- muda só quando muda a lista
-    [sectionsKey, journey?.journeyCard],
+    [sectionsKey, journey?.journeyCard, premium],
   );
   const optsRef = useRef(opts);
   optsRef.current = opts;

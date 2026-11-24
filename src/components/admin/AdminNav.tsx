@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const LINKS = [
   { href: '/admin', label: 'Métricas' },
   { href: '/admin/users', label: 'Utilizadores' },
+  { href: '/admin/premium', label: 'Pedidos de premium' },
   { href: '/admin/features', label: 'Funcionalidades' },
   { href: '/admin/feedback', label: 'Feedback' },
   { href: '/admin/preview', label: 'Pré-visualização' },

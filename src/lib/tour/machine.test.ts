@@ -13,7 +13,7 @@ describe('máquina do guia', () => {
   });
 
   it('só o Hoje: abertura, Manhã, Corpo, Noite, Glow e jornada', () => {
-    expect(TOUR_STEPS.map((s) => s.id)).toEqual(['welcome', 'morning', 'body', 'night', 'glow', 'journey']);
+    expect(TOUR_STEPS.map((s) => s.id)).toEqual(['welcome', 'morning', 'body', 'night', 'glow', 'premium', 'journey']);
     expect(TOUR_STEPS.every((s) => s.route === '/today')).toBe(true);
   });
 
@@ -48,8 +48,8 @@ describe('máquina do guia', () => {
     expect(s.status).toBe('done');
   });
 
-  it('progress na Manhã → 2 de 6', () => {
-    expect(progress(at('morning'))).toEqual({ index: 2, total: 6 });
+  it('progress na Manhã → 2 de 7', () => {
+    expect(progress(at('morning'))).toEqual({ index: 2, total: 7 });
   });
 
   describe('jornada (F19)', () => {
@@ -59,12 +59,19 @@ describe('máquina do guia', () => {
       expect(visibleSteps(stage1).some((s) => s.id === 'body')).toBe(false);
       expect(reduceTour(at('morning'), 'next', stage1)).toEqual(at('night'));
       expect(reduceTour(at('night'), 'back', stage1)).toEqual(at('morning'));
-      expect(progress(at('night'), stage1)).toEqual({ index: 3, total: 5 });
+      expect(progress(at('night'), stage1)).toEqual({ index: 3, total: 6 });
+      expect(progress(at('night'), { ...stage1, premium: true })).toEqual({ index: 3, total: 5 });
     });
 
-    it('sem cartão da jornada, o Glow é o último passo', () => {
-      expect(reduceTour(at('glow'), 'next', stage1)).toEqual(at('journey'));
-      expect(reduceTour(at('glow'), 'next', { journeyCard: false }).status).toBe('done');
+    it('depois do Glow, o pedido de premium; sem cartão da jornada, é o último passo', () => {
+      expect(reduceTour(at('glow'), 'next', stage1)).toEqual(at('premium'));
+      expect(reduceTour(at('premium'), 'next', stage1)).toEqual(at('journey'));
+      expect(reduceTour(at('premium'), 'next', { journeyCard: false }).status).toBe('done');
+    });
+
+    it('quem já é premium salta o passo do pedido', () => {
+      expect(reduceTour(at('glow'), 'next', { ...stage1, premium: true })).toEqual(at('journey'));
+      expect(reduceTour(at('glow'), 'next', { journeyCard: false, premium: true }).status).toBe('done');
     });
 
     it('passo gravado que deixou de se ver: Continuar passa à frente', () => {

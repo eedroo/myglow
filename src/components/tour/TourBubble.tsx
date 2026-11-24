@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
 import { Button } from '@/components/ui/Button';
 import type { TourStep } from '@/lib/tour/steps';
+import { PremiumRequestButton } from '@/components/premium/PremiumRequestButton';
 
 interface TourBubbleProps {
   step: TourStep;
@@ -55,6 +56,7 @@ export function TourBubble({ step, index, total, target, variant = 'anchored', o
         </h2>
         <p className="mg-tour-bubble__text">{t(`steps.${step.id}.text`)}</p>
       </div>
+      {step.id === 'premium' && <PremiumRequestButton />}
       <div className="mg-tour-bubble__actions">
         <Button variant="ghost" onClick={onPause}>
           {t('pause')}

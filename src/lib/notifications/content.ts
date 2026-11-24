@@ -231,6 +231,17 @@ export function buildNotification(kind: NotificationKind, ctx: NotificationConte
       body = t('notifications.push.friendRequest.body');
       url = '/friends';
       break;
+    // Pedido de premium: aos admins (com o primeiro nome de quem pediu) e à pessoa quando é aceite.
+    case 'PREMIUM_REQUEST':
+      title = t('notifications.push.premiumRequest.title');
+      body = t('notifications.push.premiumRequest.body', { name: ctx.friendName ?? '' });
+      url = '/admin/premium';
+      break;
+    case 'PREMIUM_GRANTED':
+      title = t('notifications.push.premiumGranted.title');
+      body = t('notifications.push.premiumGranted.body');
+      url = '/today';
+      break;
     case 'FRIEND_ACCEPTED':
       title = t('notifications.push.friendAccepted.title', { name: ctx.friendName ?? '' });
       body = t('notifications.push.friendAccepted.body');

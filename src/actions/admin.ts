@@ -5,6 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { requireAdmin } from '@/lib/admin';
 import { FEATURE_KEYS } from '@/lib/entitlements/features';
+import { notifyPremium } from '@/lib/premium/notify';
+import { firstName } from '@/lib/friends/rules';
 
 export type AdminResult = { ok: true } | { ok: false; error: string };
 
@@ -91,5 +93,34 @@ export async function resetOculto(id: string): Promise<AdminResult> {
   ]);
   revalidatePath(`/admin/users/${p.data}`);
   revalidatePath('/oculto', 'layout');
+  return { ok: true };
+}
+
+/**
+ * Pedido de premium: aceitar dá o premium (manual, sem data de fim) e avisa a pessoa; recusar só fecha o pedido
+ * (a pessoa pode voltar a pedir).
+ */
+export async function decidePremiumRequest(id: string, approve: boolean): Promise<AdminResult> {
+  await requireAdmin();
+  const p = userId.safeParse(id);
+  if (!p.success) return { ok: false, error: 'Dados inválidos.' };
+  const req = await db.premiumRequest.findUnique({ where: { userId: p.data }, select: { status: true, user: { select: { plan: true, name: true } } } });
+  if (!req || req.status !== 'PENDING') return { ok: false, error: 'Este pedido já foi decidido.' };
+  const now = new Date();
+  if (approve) {
+    await db.$transaction([
+      db.premiumRequest.update({ where: { userId: p.data }, data: { status: 'APPROVED', decidedAt: now } }),
+      db.user.update({
+        where: { id: p.data },
+        data: { plan: 'PREMIUM', planSource: 'MANUAL', planExpiresAt: null, ...(req.user.plan !== 'PREMIUM' && { planSince: now }) },
+      }),
+    ]);
+    await notifyPremium('PREMIUM_GRANTED', { requesterId: p.data, requesterName: firstName(req.user.name ?? '') });
+  } else {
+    await db.premiumRequest.update({ where: { userId: p.data }, data: { status: 'DECLINED', decidedAt: now } });
+  }
+  revalidatePath('/admin/premium');
+  revalidatePath(`/admin/users/${p.data}`);
+  revalidatePath('/admin/users');
   return { ok: true };
 }

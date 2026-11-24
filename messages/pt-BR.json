@@ -824,6 +824,14 @@
   },
   "notifications": {
     "push": {
+      "premiumGranted": {
+        "title": "O seu premium está ativo ✨",
+        "body": "Você já pode usar o Guia, a leitura com IA sobre o seu diário."
+      },
+      "premiumRequest": {
+        "title": "Pedido de premium",
+        "body": "{name} pediu o premium. Toque para aceitar ou recusar."
+      },
       "monthPlanOpen": {
         "title": "Planejar {month} já está aberto",
         "body": "Defina a intenção e as metas com calma e ganhe {points} Glow."
@@ -1585,6 +1593,10 @@
     "start": "Começar",
     "counter": "{index} de {total}",
     "steps": {
+      "premium": {
+        "title": "O Guia, com IA, é premium",
+        "text": "O Guia é uma leitura escrita com IA sobre o seu diário: o que se repete, o que continuar e o que mudar. Ele faz parte do premium. Se quiser, peça o acesso aqui."
+      },
       "morning": {
         "title": "Sua manhã",
         "text": "Toque em Manhã para abrir: a leitura do dia, a intenção, o banimento e o ritual. Toda manhã o app abre com você, passo a passo."
@@ -1648,6 +1660,13 @@
     }
   },
   "premium": {
+    "request": {
+      "request": "Pedir o premium",
+      "sent": "Pedido enviado. Avisamos você quando for aceito.",
+      "pending": "O seu pedido já está à espera de resposta.",
+      "premium": "O seu premium já está ativo.",
+      "error": "Não deu para enviar agora. Tente de novo."
+    },
     "badge": "Premium",
     "lockLabel": "Conteúdo premium",
     "interest": "Quero saber quando abrir",

@@ -25,6 +25,8 @@ export const TOUR_STEPS: TourStep[] = [
   { id: 'body', route: '/today', target: 'focus-body', advanceOn: 'next', section: 'body' },
   { id: 'night', route: '/today', target: 'focus-night', advanceOn: 'next' },
   { id: 'glow', route: '/today', target: 'avatar', advanceOn: 'next', placement: 'bottom' },
+  // O Guia (IA) é premium: o balão tem o botão "Pedir o premium". Quem já é premium não vê este passo.
+  { id: 'premium', route: '/today', target: null, advanceOn: 'next' },
   // F19: a jornada (some quando já não há cartão: etapa 5 ou tudo desbloqueado). Último passo.
   { id: 'journey', route: '/today', target: 'journey-card', advanceOn: 'next' },
 ];

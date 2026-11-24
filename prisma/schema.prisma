@@ -106,6 +106,24 @@ enum Plan {
   PREMIUM
 }
 
+enum PremiumRequestStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+// Pedido de premium feito pela pessoa (no guia de boas-vindas); o admin aceita ou recusa. Um por pessoa: um novo
+// pedido depois de recusado volta a PENDING.
+model PremiumRequest {
+  userId    String               @id
+  status    PremiumRequestStatus @default(PENDING)
+  createdAt DateTime             @default(now())
+  decidedAt DateTime?
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+}
+
 enum PlanSource {
   MANUAL
   GIFT
@@ -147,6 +165,9 @@ enum NotificationKind {
   // Abriu a janela do planeamento da semana (quinta) e do mês seguintes (7 dias antes do dia 1)
   WEEK_PLAN_OPEN
   MONTH_PLAN_OPEN
+  // Pedido de premium: aos admins quando chega (periodKey = userId + instante) e à pessoa quando é aceite
+  PREMIUM_REQUEST
+  PREMIUM_GRANTED
 }
 
 model User {
@@ -251,6 +272,7 @@ model User {
   ocultoDreams         OcultoDream[]
   ocultoGlyphs         OcultoGlyph[]
   ocultoParadigm       OcultoParadigm?
+  premiumRequest       PremiumRequest?
 }
 
 enum FeedbackKind {

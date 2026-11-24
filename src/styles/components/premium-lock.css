@@ -56,3 +56,17 @@
     animation: none;
   }
 }
+
+/* Pedir o premium (guia de boas-vindas) */
+.mg-premium-request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.mg-premium-request__status {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

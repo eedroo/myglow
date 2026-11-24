@@ -133,7 +133,9 @@ function pending(kind: NotificationKind, s: NotificationState): boolean {
     case 'REST_DONE':
     // F19: novo passo da jornada e anúncios saem na hora (avaliação e admin), nunca agendados.
     case 'JOURNEY_UNLOCK':
-    case 'ANNOUNCEMENT': return false;
+    case 'ANNOUNCEMENT':
+    case 'PREMIUM_REQUEST':
+    case 'PREMIUM_GRANTED': return false;
   }
 }
 

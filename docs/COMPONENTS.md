@@ -463,6 +463,7 @@ Só para os emails em `ADMIN_EMAILS` (`requireAdmin()` em `lib/admin.ts`; os out
 | `FeatureOverrideRow` | client | `admin.css` | `mg-admin-row` | por funcionalidade: seguir regra · forçar ligado · forçar desligado → `setFeatureOverride` |
 | `FeatureRolloutRow` | client | `admin.css` | `mg-admin-row` | por funcionalidade: fase, HIDDEN · PREMIUM · ALL, nº de excepções → `setFeatureRollout` |
 | `OcultoResetButton` | client | `admin.css` | `mg-admin__actions` | na ficha do utilizador, cartão "Grimório Oculto" (semana, tentativa, sessões): confirma e apaga todo o progresso, sessões, avaliações e sonhos → `resetOculto` (volta à semana 1) |
+| `PremiumRequestList` | server | `admin.css` | `mg-admin-table` | `/admin/premium`: pedidos por decidir (nome, e-mail, data) com Aceitar / Recusar (`PremiumRequestActions`, client → `decidePremiumRequest`) e os últimos decididos |
 | `FeedbackList` | server | `admin.css` | `mg-admin-feedback`, `__item`, `__meta`, `__message` | feedback mais recente primeiro, tipo, página, data e email com `mailto:` |
 
 ### Premium — F12 (`src/components/premium/`)
@@ -474,6 +475,7 @@ Plano lido do servidor por pedido (`getEntitlements`, `cache()` do React; nunca 
 | `EntitlementsProvider` | client | — | — | no layout `(app)`; `useEntitlements()` → `{ plan, can(key) }` |
 | `PremiumBadge` | server | `premium-badge.css` | `mg-premium-badge` | pílula pequena dourada "Premium"; no perfil, ao lado do nível, só para quem é premium |
 | `PremiumLock` | client | `premium-lock.css` | `mg-premium-lock`, `__icon`, `__title`, `__text`, `__cta`, `__done` | cartão em vidro com cadeado dourado e brilho suave; `title` + `teaser` (não revela o conteúdo); "Quero saber quando abrir" → `registerPremiumInterest()` → "Combinado, avisamos você."; nesta fase só aparece em `/admin/preview` |
+| `PremiumRequestButton` | client | `premium-lock.css` | `mg-premium-request`, `__status` | no passo "O Guia, com IA, é premium" do guia de boas-vindas: "Pedir o premium" → `requestPremium` (avisa os admins); depois "Pedido enviado", "já à espera" ou "já está ativo" |
 | `SentryUser` | client | — | — | (`components/providers/`) `Sentry.setUser({ id })` no layout `(app)`, só o id interno |
 | `PublicAnalytics` | client | — | — | (`components/providers/`) `@vercel/analytics` (sem cookies) só em `/`, `/login`, `/register`, `/privacy`, `/terms`: montado na landing e nos layouts `(public)` e `(auth)`; `beforeSend` descarta qualquer outra rota (ex.: depois de entrar na app) |
 | `RegisterCta` | client | — | — | (`components/landing/`) link "Criar conta" da landing que envia o evento `register_click` (sem propriedades) |

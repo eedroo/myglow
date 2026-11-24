@@ -13,10 +13,14 @@ export const IDLE_TOUR: TourState = { stepId: null, status: 'idle' };
 export interface TourOptions {
   available?: Set<SectionKey>;
   journeyCard?: boolean;
+  /** Já é premium: o passo do pedido de premium salta-se. */
+  premium?: boolean;
 }
 
 const isVisible = (s: TourStep, opts: TourOptions) =>
-  (!s.section || !opts.available || opts.available.has(s.section)) && (s.id !== 'journey' || opts.journeyCard !== false);
+  (!s.section || !opts.available || opts.available.has(s.section)) &&
+  (s.id !== 'journey' || opts.journeyCard !== false) &&
+  (s.id !== 'premium' || opts.premium !== true);
 
 /** Passos que esta pessoa vê (o contador "2 de 12" conta só estes). */
 export function visibleSteps(opts: TourOptions = {}): TourStep[] {

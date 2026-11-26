@@ -3,7 +3,6 @@
 import { Check } from 'lucide-react';
 import { MagicIcon } from '@/components/ui/MagicIcon';
 import type { MagicIconName } from '@/lib/icons';
-import { Button } from '@/components/ui/Button';
 
 const CHECKS: { field: 'stretchDone' | 'workoutDone' | 'waterDone'; icon: MagicIconName }[] = [
   { field: 'stretchDone', icon: 'stretch' },
@@ -11,25 +10,19 @@ const CHECKS: { field: 'stretchDone' | 'workoutDone' | 'waterDone'; icon: MagicI
   { field: 'waterDone', icon: 'water-drop' },
 ];
 
-/** Os 3 checks do corpo em grande; com body-pro, a entrada no Foco no corpo. */
+/** Os 3 checks do corpo em grande. */
 export function StepBodyChecks({
   title,
   help,
   labels,
   values,
   onToggle,
-  bodyPro,
-  openBodyLabel,
-  onOpenBody,
 }: {
   title: string;
   help: string;
   labels: Record<'stretchDone' | 'workoutDone' | 'waterDone', string>;
   values: Record<string, unknown>;
   onToggle: (field: 'stretchDone' | 'workoutDone' | 'waterDone', v: boolean) => void;
-  bodyPro: boolean;
-  openBodyLabel: string;
-  onOpenBody: () => void;
 }) {
   return (
     <div className="mg-step mg-step-body">
@@ -47,11 +40,6 @@ export function StepBodyChecks({
           );
         })}
       </div>
-      {bodyPro && (
-        <Button variant="subtle" onClick={onOpenBody}>
-          {openBodyLabel}
-        </Button>
-      )}
     </div>
   );
 }

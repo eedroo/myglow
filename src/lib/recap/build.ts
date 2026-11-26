@@ -64,7 +64,7 @@ export type RecapSlide =
     }
   | { type: 'glow'; earned: number; moreThanPrev: number | null; levelBefore: number; levelAfter: number; progress: number }
   | { type: 'rituals'; morningRitual: HabitCount; nightRitual: HabitCount; morningBanish: HabitCount; nightBanish: HabitCount }
-  | { type: 'body'; stretch: HabitCount; workout: HabitCount; water: HabitCount; weight: { firstGrams: number; lastGrams: number; points: number[] } | null }
+  | { type: 'body'; stretch: HabitCount; workout: HabitCount; water: HabitCount }
   | { type: 'rest'; avgWakeMood: number | null; avgMood: number | null; sleepGoal: HabitCount }
   | { type: 'grimoire'; lessons: number; coursesCompleted: RecapCourse[] }
   | { type: 'sky'; moonEvents: MoonEvent[]; skyEvents: SkyEvent[]; retrogrades: RetrogradePeriod[] }
@@ -150,10 +150,9 @@ export function buildRecap(i: RecapInput): RecapSlide[] {
     slides.push({ type: 'rituals', morningRitual: h.morningRitual, nightRitual: h.nightRitual, morningBanish: h.morningBanish, nightBanish: h.nightBanish });
   }
 
-  const points = wellbeing ? stats.weight.points.map((p) => p.grams) : [];
-  const weight = points.length >= 2 ? { firstGrams: points[0]!, lastGrams: points[points.length - 1]!, points } : null;
-  if ((has('body') && [h.stretch, h.workout, h.water].some((x) => x.done > 0)) || weight) {
-    slides.push({ type: 'body', stretch: h.stretch, workout: h.workout, water: h.water, weight });
+  // O peso já não se regista no MYGLOW: o slide do corpo são só os 3 checks.
+  if (has('body') && [h.stretch, h.workout, h.water].some((x) => x.done > 0)) {
+    slides.push({ type: 'body', stretch: h.stretch, workout: h.workout, water: h.water });
   }
 
   if (wellbeing && (stats.avgWakeMood !== null || stats.avgMood !== null || h.sleepGoal.done > 0)) {

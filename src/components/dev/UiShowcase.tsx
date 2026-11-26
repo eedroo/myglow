@@ -21,7 +21,6 @@ import { TextInput } from '@/components/ui/TextInput';
 import { Toast } from '@/components/ui/Toast';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { DayProgressDots } from '@/components/ui/DayProgressDots';
-import { WeightInput } from '@/components/ui/WeightInput';
 import { WeekDayRow } from '@/components/week/WeekDayRow';
 import type { WeekDaySummary } from '@/types/week';
 import { GlowToast } from '@/components/glow/GlowToast';
@@ -52,8 +51,6 @@ export function UiShowcase({ icons, sampleWeek }: UiShowcaseProps) {
   const [notes, setNotes] = useState('');
   const [levelUpOpen, setLevelUpOpen] = useState(false);
   const [ceremonyOpen, setCeremonyOpen] = useState(false);
-  const [weight, setWeight] = useState<number | null>(76400);
-  const [weightInvalid, setWeightInvalid] = useState(false);
   const [dayNotes, setDayNotes] = useState<Record<string, string>>({});
   const [segment, setSegment] = useState<'PT_PT' | 'PT_BR' | 'EN'>('PT_PT');
 
@@ -292,18 +289,6 @@ export function UiShowcase({ icons, sampleWeek }: UiShowcaseProps) {
             ))}
             {sampleWeek[0] && <DayProgressDots progress={sampleWeek[0].progress} label={sampleWeek[0].date} size="sm" />}
           </div>
-          <Field id="dev-weight" label={t('weight.title')} error={weightInvalid ? t('weight.invalid') : undefined}>
-            <WeightInput
-              id="dev-weight"
-              grams={weight}
-              locale={locale}
-              unitLabel={t('weight.unit')}
-              placeholder={t('weight.placeholder')}
-              invalid={weightInvalid}
-              onInvalid={setWeightInvalid}
-              onCommit={setWeight}
-            />
-          </Field>
         </GlassCard>
         <div className="mg-week__days">
           {sampleWeek.map((day, i) => (

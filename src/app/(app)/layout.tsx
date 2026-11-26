@@ -28,8 +28,6 @@ import { dueRecap, isWorthShowing } from '@/lib/recap/period';
 import { recapDaysTouched, recentRecapViews } from '@/lib/recap/server';
 import { hasWellbeingConsent } from '@/lib/account/consent';
 import { RecapAutoOpen } from '@/components/recap/RecapAutoOpen';
-import { getActiveSessionBrief } from '@/lib/fitness/queries';
-import { ActiveSessionPill } from '@/components/body/ActiveSessionPill';
 import { GuidedAutoOpen } from '@/components/guided/GuidedAutoOpen';
 import { autoOpenHref } from '@/lib/guided/server';
 import { getJourney, tourJourney } from '@/lib/journey/server';
@@ -108,9 +106,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     else if (guidedHref) recapHref = null;
   }
 
-  // F16: sessão de treino em curso → pílula no Hoje para voltar a ela.
-  const bodySession = entitlements.features['body-pro'] ? await getActiveSessionBrief(session.user.id).catch(() => null) : null;
-
   return (
     <>
       <a href="#main" className="mg-visually-hidden">
@@ -150,7 +145,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
               pending={pendingCeremony}
               today={todayInTz(glow?.timezone ?? 'UTC')}
               wellbeing={!!glow?.wellbeingConsentAt}
-              bodyPro={!!entitlements.features['body-pro']}
             >
               <VerifyEmailBanner verified={!glow || glow.emailVerifiedAt !== null} />
               {children}
@@ -158,8 +152,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
               <WhatsNewDialog items={announcements} />
               {recapHref && <RecapAutoOpen href={recapHref} />}
               {guidedHref && <GuidedAutoOpen href={guidedHref} />}
-              {bodySession && <ActiveSessionPill startedAt={bodySession.startedAt} onlyOn="/today" />}
-              {showWhatsNew && <WhatsNew stage={journey.state.stage} bodyPro={!!entitlements.features['body-pro']} />}
+              {showWhatsNew && <WhatsNew stage={journey.state.stage} />}
             </UnlockCeremonyProvider>
             </TourProvider>
           </EntitlementsProvider>

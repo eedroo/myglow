@@ -303,7 +303,6 @@
     },
     "body": {
       "guidedBody": "Corpo passo a passo",
-      "openWorkouts": "Abrir os treinos",
       "title": "Foco no meu corpo",
       "stretch": "Alongamento",
       "workout": "Treino",
@@ -425,18 +424,6 @@
       "invalid": "Há um campo com um valor inválido."
     },
     "chip": "Semana {n} · {month}"
-  },
-  "weight": {
-    "averageTitle": "Média do peso da semana",
-    "kgValue": "{kg} kg",
-    "fromWeighIns": "{n, plural, one {a partir de # pesagem} other {a partir de # pesagens}}",
-    "openWeight": "Ver o peso",
-    "title": "Meu peso da semana",
-    "label": "Peso em quilos",
-    "unit": "kg",
-    "placeholder": "0,0",
-    "invalid": "Escreve o peso em kg, por exemplo 76,4.",
-    "delta": "{delta} face à semana anterior"
   },
   "projects": {
     "title": "Intenções por projectos",
@@ -586,11 +573,7 @@
       "stretch": "Alongamento",
       "workout": "Treino",
       "water": "Água"
-    },
-    "weightTitle": "Peso",
-    "weightRange": "{first} → {last} kg",
-    "noWeight": "Ainda sem registos de peso.",
-    "sparkLabel": "Evolução do peso em {n} semanas"
+    }
   },
   "year": {
     "title": "Ano",
@@ -1121,10 +1104,6 @@
         "title": "Amigos",
         "text": "Convida quem caminha contigo."
       },
-      "body": {
-        "title": "Foco no corpo",
-        "text": "Treinos, séries e evolução."
-      },
       "start": {
         "title": "Começa já",
         "text": "O teu diário continua como o deixaste, com tudo isto ao lado.",
@@ -1211,7 +1190,7 @@
     },
     "register": {
       "acceptTerms": "Li e aceito os <terms>Termos</terms> e a <privacy>Política de Privacidade</privacy>.",
-      "wellbeingConsent": "Consinto o tratamento dos dados de bem-estar que eu registar (humor, sono, peso), para uso exclusivo nas minhas estatísticas e no meu diário."
+      "wellbeingConsent": "Consinto o tratamento dos dados de bem-estar que eu registar (humor, sono), para uso exclusivo nas minhas estatísticas e no meu diário."
     },
     "forgot": {
       "title": "Recuperar a palavra-passe",
@@ -1267,19 +1246,19 @@
     },
     "wellbeing": {
       "title": "Dados de bem-estar",
-      "text": "Humor, como acordaste, sono e peso só são registados com o teu consentimento e só aparecem nas tuas estatísticas e no teu diário.",
+      "text": "Humor, como acordaste e sono só são registados com o teu consentimento e só aparecem nas tuas estatísticas e no teu diário.",
       "givenOn": "Consentimento dado a {date}.",
-      "none": "Sem consentimento: humor, sono e peso estão desactivados.",
+      "none": "Sem consentimento: humor e sono estão desactivados.",
       "withdraw": "Retirar consentimento",
       "withdrawTitle": "Retirar consentimento",
-      "withdrawText": "Os campos de humor, sono e peso ficam desactivados no diário e na semana, e as estatísticas deixam de os usar.",
+      "withdrawText": "Os campos de humor e sono ficam desactivados no diário, e as estatísticas deixam de os usar.",
       "deleteData": "Apagar também os dados de humor, sono e peso que já registei",
       "confirmWithdraw": "Retirar",
       "cancel": "Cancelar",
       "grant": "Dar consentimento"
     },
     "wellbeingOff": {
-      "text": "Humor, sono e peso estão desactivados porque não deste consentimento para dados de bem-estar.",
+      "text": "Humor e sono estão desactivados porque não deste consentimento para dados de bem-estar.",
       "link": "Activar nas definições"
     },
     "export": {
@@ -1315,7 +1294,7 @@
       "text": "Para continuares a usar a MYGLOW, lê e aceita a versão actual dos Termos de Utilização e da Política de Privacidade.",
       "terms": "Termos de Utilização",
       "privacy": "Política de Privacidade",
-      "wellbeing": "Consinto o tratamento dos dados de bem-estar que eu registar (humor, sono, peso), para uso exclusivo nas minhas estatísticas e no meu diário. (Opcional)",
+      "wellbeing": "Consinto o tratamento dos dados de bem-estar que eu registar (humor, sono), para uso exclusivo nas minhas estatísticas e no meu diário. (Opcional)",
       "accept": "Aceitar",
       "error": "Não foi possível guardar. Tenta de novo."
     },
@@ -1728,9 +1707,7 @@
       "water": "Água",
       "stretch": "Alongamento",
       "workout": "Treino",
-      "days": "{n, plural, one {# dia} other {# dias}}",
-      "weight": "De {from} kg para {to} kg",
-      "sparkLabel": "Peso em {n} pesagens"
+      "days": "{n, plural, one {# dia} other {# dias}}"
     },
     "rest": {
       "title": "Como acordaste",
@@ -1806,8 +1783,6 @@
       "generated": "Leitura de {date}"
     },
     "consent": {
-      "bodyTitle": "O corpo, só se autorizares",
-      "body": "Com o Foco no corpo, podes autorizar à parte que o {name} leia a média semanal do peso, o objectivo e os treinos. Nunca as pesagens de cada dia.",
       "title": "Como funciona o {name}",
       "intro": "No fim de cada semana e de cada mês, o {name} lê o que escreveste e devolve uma leitura com o que continuar, o que ajustar e 3 focos.",
       "sentTitle": "O que é enviado",
@@ -2086,7 +2061,6 @@
       "moonFull": "Lua Cheia",
       "moonWaxing": "Lua Crescente",
       "moonNew": "Lua Nova",
-      "dailyWeight": "Peso de hoje",
       "intention": "Intenção",
       "morningBanish": "Banimento da manhã",
       "morningRitual": "Ritual da manhã",
@@ -2101,7 +2075,6 @@
       "summary": "Resumo",
       "weekIntention": "Intenção da semana",
       "weekProjects": "{area}",
-      "weekWeight": "Peso da semana",
       "weekReflection": "Reflexão da semana",
       "monthIntention": "Intenção do mês",
       "monthProjects": "{area}",
@@ -2112,10 +2085,6 @@
       "yearReflection": "Reflexão do ano"
     },
     "card": {
-      "bodyPro": {
-        "title": "Abrir o Foco no corpo",
-        "hint": "O treino de hoje, o peso e o teu mapa muscular."
-      },
       "hint": "Passo a passo, um ecrã de cada vez."
     },
     "settings": {
@@ -2248,7 +2217,6 @@
         "placeholder": "Na lua nova quero começar…",
         "phase": "Lua Nova"
       },
-      "dailyWeight": {"title": "O teu peso de hoje", "help": "Opcional. Pesa-te de manhã, antes de comer, para comparar dias parecidos."},
       "periodReading": {"title": "Antes de planear"},
       "reading": {
         "title": "Queres ver a tua leitura de hoje agora ou à noite?",
@@ -2287,8 +2255,7 @@
       },
       "body": {
         "title": "O teu corpo hoje",
-        "help": "Alongar, treinar, beber água. Marca o que já fizeste.",
-        "open": "Abrir o Foco no corpo"
+        "help": "Alongar, treinar, beber água. Marca o que já fizeste."
       },
       "nightBanish": {
         "title": "O que fica para trás?",
@@ -2326,10 +2293,6 @@
       "weekProjects": {
         "title": "Para esta área, esta semana",
         "help": "Um passo pequeno e concreto. Podes saltar."
-      },
-      "weekWeight": {
-        "title": "Peso da semana",
-        "help": "Opcional. Só para acompanhares, sem julgamento."
       },
       "weekReflection": {
         "title": "Reflexão da semana",
@@ -2384,114 +2347,6 @@
         "MONTH": "Voltar ao mês",
         "YEAR": "Voltar ao ano"
       }
-    }
-  },
-  "body": {
-    "title": "Corpo",
-    "weight": {
-      "title": "Peso",
-      "back": "Corpo",
-      "weekAverage": "Média desta semana",
-      "kg": "{kg} kg",
-      "vsLastWeek": "{delta} face à semana anterior",
-      "fromWeighIns": "{n, plural, one {a partir de # pesagem} other {a partir de # pesagens}}",
-      "lastEntry": "Último registo: {kg} kg a {date}",
-      "noEntries": "Ainda sem registos.",
-      "new": "Novo registo",
-      "date": "Data",
-      "kgLabel": "Peso (kg)",
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "entries": "Registos",
-      "delete": "Apagar",
-      "deleteEntry": "Apagar o registo de {date}",
-      "range": "Período",
-      "rangeW": "Semana",
-      "rangeM": "Mês",
-      "range6M": "6 meses",
-      "rangeY": "A",
-      "chartEmpty": "Sem registos neste período.",
-      "chartHint": "Toca num ponto para ver a data e o peso.",
-      "chartLabel": "Gráfico do peso com {n} registos e a tendência de 7 dias",
-      "pointTip": "{date}: {kg} kg",
-      "reminder": "Lembrete de pesagem",
-      "reminderTime": "Hora do lembrete"
-    },
-    "goal": {
-      "title": "Objectivo",
-      "button": "Objectivo",
-      "direction": "Direcção",
-      "directions": {
-        "GAIN": "Ganhar",
-        "MAINTAIN": "Manter",
-        "LOSE": "Perder"
-      },
-      "rate": "Ritmo",
-      "rateOption": "{sign}{kg} kg por semana",
-      "target": "Peso alvo (opcional, kg)",
-      "targetPlaceholder": "Ex.: 78,0",
-      "save": "Guardar",
-      "clear": "Remover objectivo",
-      "cancel": "Cancelar",
-      "summaryGain": "Objectivo: ganhar {kg} kg/semana",
-      "summaryLose": "Objectivo: perder {kg} kg/semana",
-      "summaryMaintain": "Objectivo: manter o peso",
-      "thisWeek": "Esta semana: {delta} ({status})",
-      "toTarget": "Faltam {kg} kg",
-      "toTargetWeeks": "Faltam {kg} kg (≈ {weeks, plural, one {# semana} other {# semanas}})",
-      "status": {
-        "on-track": "dentro do ritmo",
-        "above": "acima do ritmo",
-        "below": "abaixo do ritmo",
-        "not-enough-data": "Para o estado da semana são precisas pesagens nesta semana e na anterior."
-      }
-    },
-    "map": {
-      "title": "Mapa muscular",
-      "front": "Frente",
-      "back": "Costas",
-      "just": "Acabou de treinar",
-      "mid": "A recuperar",
-      "rested": "Descansado",
-      "noneRecent": "Sem exercícios para este músculo nos últimos 60 dias.",
-      "close": "Fechar",
-      "unassigned": "{n, plural, one {# exercício sem músculo definido.} other {# exercícios sem músculo definido.}}",
-      "unassignedLink": "Editar",
-      "muscles": {
-        "trapezius": "Trapézio",
-        "upper-back": "Costas (parte superior)",
-        "lower-back": "Lombar",
-        "chest": "Peito",
-        "biceps": "Bíceps",
-        "triceps": "Tríceps",
-        "forearm": "Antebraço",
-        "back-deltoids": "Deltóide posterior",
-        "front-deltoids": "Deltóide anterior",
-        "abs": "Abdominais",
-        "obliques": "Oblíquos",
-        "adductor": "Adutores",
-        "abductors": "Abdutores",
-        "hamstring": "Isquiotibiais",
-        "quadriceps": "Quadríceps",
-        "calves": "Gémeos",
-        "gluteal": "Glúteos",
-        "neck": "Pescoço"
-      }
-    },
-    "guide": {
-      "title": "O Guia e o teu corpo",
-      "invite": "O teu Guia pode ler também o teu corpo: peso médio, objectivo e treinos. Queres activar?",
-      "on": "O Guia lê a média semanal do peso, o objectivo e os treinos. Nunca as pesagens de cada dia.",
-      "enable": "Activar",
-      "disable": "Desligar"
-    },
-    "errors": {
-      "consent": "Para registar o peso, autoriza primeiro os dados de bem-estar.",
-      "weight": "Escreve o peso em kg, entre 30 e 300 (por exemplo 76,4).",
-      "date": "Escolhe hoje ou um dia do último ano.",
-      "goal": "Escolhe a direcção e um dos ritmos.",
-      "noWeight": "Regista o peso primeiro para criar o objectivo.",
-      "guideConsent": "Activa primeiro o Guia nas Definições."
     }
   },
   "journey": {
@@ -2726,375 +2581,6 @@
       "notToday": "Esta sessão não está disponível agora. Uma sessão por dia, por ordem.",
       "reviewNotReady": "A avaliação abre com as 5 sessões feitas ou depois de uma semana.",
       "offline": "Sem ligação. Tenta de novo."
-    }
-  },
-  "fitness": {
-    "units": {
-      "reps": "{n, plural, one {rep} other {reps}}",
-      "kg": "kg",
-      "seconds": "s"
-    },
-    "muscles": {
-      "abdominals": "Abdominais",
-      "abductors": "Abdutores",
-      "adductors": "Adutores",
-      "biceps": "Bíceps",
-      "calves": "Gémeos",
-      "chest": "Peito",
-      "forearms": "Antebraços",
-      "glutes": "Glúteos",
-      "hamstrings": "Isquiotibiais",
-      "lats": "Dorsais",
-      "lower back": "Lombar",
-      "middle back": "Meio das costas",
-      "neck": "Pescoço",
-      "quadriceps": "Quadríceps",
-      "shoulders": "Ombros",
-      "traps": "Trapézios",
-      "triceps": "Tríceps"
-    },
-    "equipment": {
-      "barbell": "Barra",
-      "dumbbell": "Halteres",
-      "other": "Outro",
-      "body only": "Peso do corpo",
-      "cable": "Cabo",
-      "machine": "Máquina",
-      "kettlebells": "Kettlebell",
-      "bands": "Bandas elásticas",
-      "medicine ball": "Bola medicinal",
-      "exercise ball": "Bola de exercício",
-      "foam roll": "Rolo de espuma",
-      "e-z curl bar": "Barra EZ",
-      "none": "Sem equipamento"
-    },
-    "categories": {
-      "strength": "Força",
-      "stretching": "Alongamento",
-      "plyometrics": "Pliometria",
-      "powerlifting": "Powerlifting",
-      "olympic weightlifting": "Halterofilismo olímpico",
-      "strongman": "Strongman",
-      "cardio": "Cardio"
-    },
-    "templates": {
-      "ppl": {
-        "name": "Push · Pull · Legs",
-        "description": "Três treinos: empurrar, puxar e pernas.",
-        "workouts": {
-          "push": "Push (peito, ombros, tríceps)",
-          "pull": "Pull (costas, bíceps)",
-          "legs": "Legs (pernas)"
-        }
-      },
-      "fullbody": {
-        "name": "Corpo inteiro A/B",
-        "description": "Dois treinos de corpo inteiro, alternados.",
-        "workouts": {
-          "a": "Corpo inteiro A",
-          "b": "Corpo inteiro B"
-        }
-      },
-      "upperlower": {
-        "name": "Superior / Inferior",
-        "description": "Quatro dias: dois de tronco, dois de pernas.",
-        "workouts": {
-          "upperA": "Superior A",
-          "lowerA": "Inferior A",
-          "upperB": "Superior B",
-          "lowerB": "Inferior B"
-        }
-      },
-      "stretch": {
-        "name": "Alongamento diário",
-        "description": "Dez alongamentos de 30 segundos.",
-        "workouts": {
-          "daily": "Alongamento diário"
-        }
-      }
-    },
-    "title": "Treinos",
-    "backToApp": "MYGLOW",
-    "moveUp": "Subir",
-    "moveDown": "Descer",
-    "nav": {
-      "label": "Foco no corpo",
-      "workouts": "Treinos",
-      "sessions": "Sessões",
-      "exercises": "Exercícios",
-      "day": "Dia",
-      "body": "Corpo"
-    },
-    "home": {
-      "myExercises": "Os meus exercícios ({n})",
-      "myExercisesHint": "Cria os teus e encontra-os aqui",
-      "programs": "Programas",
-      "freeWorkout": "Treino livre"
-    },
-    "measures": {
-      "REPS_WEIGHT": "Peso e repetições",
-      "REPS": "Só repetições",
-      "DURATION": "Tempo"
-    },
-    "levels": {
-      "beginner": "Iniciante",
-      "intermediate": "Intermédio",
-      "expert": "Avançado"
-    },
-    "target": {
-      "sets": "{sets} × {what}",
-      "setsOnly": "{sets, plural, one {# série} other {# séries}}",
-      "seconds": "{n} s",
-      "rest": "descanso {n} s"
-    },
-    "welcome": {
-      "hello": "O teu corpo, no seu ritmo",
-      "helloText": "Programas, treinos e sessões com cronómetro e descanso. Os checks do Hoje ficam iguais e marcam-se sozinhos quando terminas uma sessão.",
-      "restTitle": "Quanto descansas entre séries?",
-      "seconds": "{n} s",
-      "restOther": "Outro valor (segundos)",
-      "restHint": "Podes mudar por exercício ou por treino.",
-      "alertTitle": "Aviso de fim de descanso",
-      "alertText": "Com a app aberta, toca e vibra. Com a app em segundo plano, chega uma notificação.",
-      "alertToggle": "Avisar quando o descanso acaba",
-      "startTitle": "Por onde começas?",
-      "fromScratch": "Do zero",
-      "fromScratchText": "Crio os meus programas e treinos",
-      "back": "Voltar",
-      "next": "Seguinte",
-      "finish": "Começar"
-    },
-    "programs": {
-      "new": "Novo programa",
-      "edit": "Editar programa",
-      "name": "Nome",
-      "description": "Descrição",
-      "kind": "Tipo",
-      "kinds": {
-        "STRENGTH": "Força",
-        "STRETCH": "Alongamentos",
-        "MIXED": "Misto"
-      },
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "archive": "Arquivar programa",
-      "archiveConfirm": "Arquivar \"{name}\"? As sessões feitas ficam no histórico.",
-      "fromTemplate": "Usar um modelo",
-      "empty": "Ainda não tens programas. Cria um ou usa um modelo.",
-      "workoutsCount": "{n, plural, =0 {sem treinos} one {# treino} other {# treinos}}"
-    },
-    "workouts": {
-      "new": "Novo treino",
-      "edit": "Editar treino",
-      "name": "Nome",
-      "notes": "Notas",
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "archive": "Arquivar treino",
-      "archiveConfirm": "Arquivar \"{name}\"? As sessões feitas ficam no histórico.",
-      "empty": "Este programa ainda não tem treinos.",
-      "noItems": "Ainda sem exercícios. Acrescenta os primeiros.",
-      "exercisesCount": "{n, plural, =0 {sem exercícios} one {# exercício} other {# exercícios}}",
-      "addExercises": "+ Exercícios",
-      "add": "Acrescentar",
-      "start": "Começar treino",
-      "editTarget": "Editar alvo",
-      "remove": "Remover",
-      "targetSets": "Séries",
-      "targetSec": "Segundos",
-      "repsMin": "Reps mín.",
-      "repsMax": "Reps máx.",
-      "restOwn": "Descanso (s, vazio = por defeito)",
-      "lastDays": "{n, plural, =0 {feito hoje} one {há # dia} other {há # dias}}",
-      "lastWeeks": "{n, plural, one {há # semana} other {há # semanas}}"
-    },
-    "picker": {
-      "title": "Escolher exercícios",
-      "search": "Procurar (português ou inglês)",
-      "cancel": "Cancelar",
-      "none": "Nenhum exercício encontrado.",
-      "more": "Mais {n}. Afina a pesquisa."
-    },
-    "filters": {
-      "muscle": "Músculo",
-      "equipment": "Equipamento",
-      "category": "Categoria",
-      "anyMuscle": "Todos os músculos",
-      "anyEquipment": "Todo o equipamento",
-      "anyCategory": "Todas as categorias"
-    },
-    "exercises": {
-      "details": "Detalhes e acções",
-      "title": "Exercícios",
-      "tabAll": "Biblioteca",
-      "tabMine": "Os meus",
-      "search": "Procurar (português ou inglês)",
-      "none": "Nenhum exercício encontrado.",
-      "mineEmpty": "Ainda não criaste exercícios.",
-      "more": "Mostrar mais ({n})",
-      "addTo": "Adicionar a um treino",
-      "added": "Adicionado.",
-      "howTo": "Como se faz",
-      "imageAlt": "{name}, posição {n}",
-      "secondary": "{muscle} (secundário)"
-    },
-    "custom": {
-      "new": "+ Criar exercício",
-      "edit": "Editar exercício",
-      "name": "Nome",
-      "measure": "Como se regista",
-      "muscles": "Músculos (até 5)",
-      "equipment": "Equipamento",
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "archive": "Arquivar",
-      "archiveConfirm": "Arquivar \"{name}\"? O histórico fica guardado."
-    },
-    "history": {
-      "title": "Histórico",
-      "empty": "Ainda não fizeste este exercício.",
-      "reps": "{n} reps",
-      "kg": "{kg} kg",
-      "seconds": "{n} s"
-    },
-    "session": {
-      "title": "Sessão",
-      "free": "Treino livre",
-      "finish": "Terminar",
-      "more": "Mais opções",
-      "finishConfirm": "Terminar a sessão?",
-      "discard": "Descartar sessão",
-      "discardConfirm": "Descartar esta sessão sem séries?",
-      "notes": "Notas da sessão",
-      "elapsed": "Tempo de treino {time}",
-      "pill": "Sessão em curso · {time}",
-      "pillLabel": "Voltar à sessão em curso, {time}",
-      "queued": "{n, plural, one {# série por enviar} other {# séries por enviar}}. Seguem quando voltar a rede.",
-      "offlineFinish": "Sem rede. Termina quando as séries estiverem enviadas.",
-      "emptyFree": "Treino livre: acrescenta o primeiro exercício.",
-      "addExercise": "+ Exercício",
-      "addExerciseConfirm": "Acrescentar",
-      "lastTime": "Última vez: {sets}",
-      "reps": "Reps",
-      "kg": "kg",
-      "seconds": "Segundos",
-      "repsShort": "{n} reps",
-      "kgShort": "{kg} kg",
-      "secondsShort": "{n} s",
-      "minus": "Menos {step} em {label}",
-      "plus": "Mais {step} em {label}",
-      "done": "Feita ✓",
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "deleteSet": "Apagar série",
-      "editSet": "Editar série {n}",
-      "invalid": "Valor inválido."
-    },
-    "rest": {
-      "label": "Descanso",
-      "after": "Descanso depois de {name}",
-      "go": "Bora!",
-      "minus15": "−15 s",
-      "plus30": "+30 s",
-      "skip": "Saltar",
-      "close": "Fechar"
-    },
-    "sessions": {
-      "title": "Sessões",
-      "empty": "Ainda não terminaste nenhuma sessão.",
-      "free": "Treino livre",
-      "sets": "{n, plural, one {# série} other {# séries}}"
-    },
-    "summary": {
-      "title": "Resumo da sessão",
-      "well": "Sessão terminada. Bem feito!",
-      "duration": "Duração",
-      "exercises": "Exercícios",
-      "sets": "Séries",
-      "reps": "Reps",
-      "volume": "Volume",
-      "avgRest": "Descanso médio",
-      "kgValue": "{kg} kg",
-      "secondsShort": "{n} s",
-      "prs": "Recordes"
-    },
-    "errors": {
-      "name": "Escreve um nome.",
-      "set": "Série inválida.",
-      "noSession": "Não há nenhuma sessão em curso.",
-      "hasSets": "Esta sessão já tem séries: termina-a em vez de a descartar.",
-      "missing-reps": "Indica as repetições.",
-      "missing-weight": "Indica o peso.",
-      "missing-duration": "Indica o tempo.",
-      "out-of-range": "Esse valor está fora do intervalo."
-    },
-    "day": {
-      "title": "Dia",
-      "today": "Hoje",
-      "week": "Semana",
-      "prevWeek": "Semana anterior",
-      "nextWeek": "Semana seguinte",
-      "calendar": "Calendário de treinos",
-      "close": "Fechar",
-      "trainedOn": "{day}, com treino",
-      "details": "Detalhe das séries",
-      "sessions": "Sessões do dia",
-      "rest": "Dia de descanso.",
-      "start": "Começar treino",
-      "repsList": "{list} rep",
-      "secondsList": "{list} s",
-      "weightLine": "{kg} kg: {list}",
-      "prCount": "{n, plural, one {# recorde} other {# recordes}}",
-      "metrics": {
-        "sets": "Séries",
-        "reps": "Repetições",
-        "exercises": "Exercícios",
-        "volume": "Volume",
-        "duration": "Duração",
-        "rest": "Descanso médio",
-        "session": "Tempo de sessão",
-        "prs": "Recordes",
-        "kg": "{kg} kg"
-      }
-    },
-    "records": {
-      "trophy": "Recorde: {kinds}",
-      "kinds": {
-        "weight": "peso",
-        "e1rm": "1RM estimado",
-        "reps": "repetições"
-      },
-      "empty": "Ainda sem recordes neste exercício.",
-      "bestWeight": "Melhor peso",
-      "bestE1rm": "Melhor 1RM estimado",
-      "repsAt": "Máx. reps com {kg} kg",
-      "repsBody": "Máx. reps",
-      "kg": "{kg} kg",
-      "reps": "{n} reps"
-    },
-    "compare": {
-      "title": "Comparado com a anterior",
-      "kg": "{kg} kg",
-      "rows": {
-        "sets": "Séries",
-        "reps": "Reps",
-        "volume": "Volume",
-        "kg": "kg por rep"
-      }
-    },
-    "progress": {
-      "metric": "Métrica",
-      "weight": "Melhor peso",
-      "e1rm": "1RM estimado",
-      "volume": "Volume",
-      "notEnough": "Faz este exercício em 2 sessões para ver a evolução.",
-      "label": "{metric} em {n} sessões"
-    },
-    "exerciseTabs": {
-      "label": "Vistas do exercício",
-      "sets": "Séries",
-      "progress": "Evolução",
-      "records": "Recordes"
     }
   }
 }

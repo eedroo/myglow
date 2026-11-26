@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DayLevel } from '@/lib/daily/progress';
-import { HABIT_KEYS, weightFromPoints, type HabitCount, type HabitKey, type PeriodStats } from '@/lib/stats/period';
+import { HABIT_KEYS, type HabitCount, type HabitKey, type PeriodStats } from '@/lib/stats/period';
 import { buildRecap, type RecapInput, type RecapSlide, nextPeriodKey } from './build';
 import { weekRecapPeriod, monthRecapPeriod } from './period';
 
@@ -45,16 +45,15 @@ const types = (s: RecapSlide[]) => s.map((x) => x.type);
 const find = <T extends RecapSlide['type']>(s: RecapSlide[], t: T) => s.find((x) => x.type === t) as Extract<RecapSlide, { type: T }> | undefined;
 
 describe('buildRecap', () => {
-  it('sem consentimento: sem rest e sem peso', () => {
+  it('sem consentimento: sem rest', () => {
     const s = buildRecap(input({ hasWellbeingConsent: false }));
     expect(types(s)).not.toContain('rest');
-    expect(find(s, 'body')?.weight).toBeNull();
   });
 
-  it('com consentimento: peso e descanso', () => {
+  it('com consentimento: descanso; o corpo são só os 3 checks (sem peso)', () => {
     const s = buildRecap(input());
-    expect(find(s, 'body')?.weight).toEqual({ firstGrams: 60000, lastGrams: 59800, points: [60000, 59800] });
     expect(types(s)).toContain('rest');
+    expect(Object.keys(find(s, 'body') ?? {})).toEqual(['type', 'stretch', 'workout', 'water']);
   });
 
   it('hábitos todos a 0: sem rituals', () => {
@@ -125,14 +124,6 @@ describe('buildRecap', () => {
       glow: { earned: 0, prevEarned: null, totalBefore: 0, totalAfter: 0 },
     }));
     expect(types(empty)).toEqual(['cover', 'days', 'closing']);
-  });
-});
-
-describe('peso diário na retrospectiva (F17, body-pro)', () => {
-  it('semanal: média desta semana e da anterior', () => {
-    const weight = weightFromPoints([{ weekStart: '2026-10-11', grams: 76400 }, { weekStart: '2026-10-18', grams: 76650 }]);
-    const s = buildRecap(input({ stats: stats({ weight }) }));
-    expect(find(s, 'body')?.weight).toEqual({ firstGrams: 76400, lastGrams: 76650, points: [76400, 76650] });
   });
 });
 

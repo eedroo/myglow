@@ -3,22 +3,6 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { MagicIcon } from '@/components/ui/MagicIcon';
 import type { MagicIconName } from '@/lib/icons';
 import { HABIT_KEYS, type PeriodStats } from '@/lib/stats/period';
-import { formatGramsAsKg } from '@/lib/weight';
-import { WellbeingNotice } from '@/components/account/WellbeingNotice';
-
-const SPARK_W = 200;
-const SPARK_H = 40;
-
-/** Polilinha do peso (normalizada à caixa; sem cores de bom/mau). */
-function sparkPoints(grams: number[]): { x: number; y: number }[] {
-  const min = Math.min(...grams);
-  const max = Math.max(...grams);
-  const span = max - min || 1;
-  return grams.map((g, i) => ({
-    x: grams.length === 1 ? SPARK_W / 2 : (i / (grams.length - 1)) * SPARK_W,
-    y: SPARK_H - 4 - ((g - min) / span) * (SPARK_H - 8),
-  }));
-}
 
 /** Estatísticas de um período (mês ou ano). */
 export async function PeriodStatsCard({ stats }: { stats: PeriodStats }) {
@@ -26,7 +10,6 @@ export async function PeriodStatsCard({ stats }: { stats: PeriodStats }) {
   const locale = String(rawLocale);
   const moodIcon = (m: number | null) => (m === null ? null : (`mood-${Math.min(5, Math.max(1, Math.round(m)))}` as MagicIconName));
   const fmt = (n: number | null) => (n === null ? t('noMood') : new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n));
-  const points = sparkPoints(stats.weight.points.map((p) => p.grams));
 
   const numbers: { key: string; label: string; value: string; icon?: MagicIconName | null }[] = [
     { key: 'touched', label: t('daysTouched'), value: t('ofDays', { n: stats.daysTouched, total: stats.daysElapsed }) },
@@ -75,38 +58,6 @@ export async function PeriodStatsCard({ stats }: { stats: PeriodStats }) {
               );
             })}
           </ul>
-        </section>
-
-        <section>
-          <h3 className="mg-stats__section-title">{t('weightTitle')}</h3>
-          {!stats.wellbeing ? (
-            <WellbeingNotice />
-          ) : stats.weight.first === null || stats.weight.last === null ? (
-            <p>{t('noWeight')}</p>
-          ) : (
-            <div className="mg-stats__weight">
-              <span>
-                {t('weightRange', {
-                  first: formatGramsAsKg(stats.weight.first, locale),
-                  last: formatGramsAsKg(stats.weight.last, locale),
-                })}
-              </span>
-              {points.length > 1 && (
-                <svg
-                  className="mg-stats__spark"
-                  viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label={t('sparkLabel', { n: points.length })}
-                >
-                  <polyline className="mg-stats__spark-line" points={points.map((p) => `${p.x},${p.y}`).join(' ')} />
-                  {points.map((p, i) => (
-                    <circle key={i} className="mg-stats__spark-dot" cx={p.x} cy={p.y} r="2" />
-                  ))}
-                </svg>
-              )}
-            </div>
-          )}
         </section>
       </div>
     </GlassCard>

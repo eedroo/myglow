@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl';
 import type { GuidedFlow, ProjectArea } from '@prisma/client';
 import { guidedCompleted, guidedStarted } from '@/actions/guided';
 import { setReadingChoice } from '@/actions/daily';
-import { logWeight } from '@/actions/body';
 import { buildFlow, firstIncompleteStep, isStepDone, routeSegment, type GuidedStep } from '@/lib/guided/flows';
 import type { SectionContext } from '@/lib/guided/sections';
 import type { MagicIconName } from '@/lib/icons';
@@ -26,7 +25,6 @@ import { StepClosing } from './StepClosing';
 import { StepReading } from './StepReading';
 import { StepScale } from './StepScale';
 import { StepText } from './StepText';
-import { StepWeight } from './StepWeight';
 import { StepWord } from './StepWord';
 import type { PeriodInspiration } from './GuidedPeriodReading';
 import { weekDays } from '@/lib/weeks';
@@ -48,7 +46,6 @@ interface RunnerProps {
   intro: ReactNode;
   reading?: { node: ReactNode; pending: boolean };
   ritual?: ReactNode;
-  weightAverage?: { avgGrams: number; count: number } | null;
   /** O que a leitura pessoal e o céu do período sugerem para a intenção e cada área. */
   inspiration?: PeriodInspiration;
   /** Manhã: a escolha do dia para a leitura (agora ou à noite); null = ainda por perguntar. */
@@ -74,11 +71,10 @@ const NEXT: Partial<Record<GuidedFlow, GuidedFlow>> = { DAY_MORNING: 'DAY_BODY',
 const THEME: Record<string, string> = { DAY_MORNING: 'morning', DAY_BODY: 'body', DAY_NIGHT: 'night' };
 const glowOf = (xp: XpResult) => xp.awards.reduce((n, a) => n + a.points, 0);
 
-function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, reading, ritual, weightAverage, inspiration, readingChoice = null, planNote, recapAfter = null, store, glow }: RunnerProps & { store: GuidedStore; glow: number }) {
+function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, reading, ritual, inspiration, readingChoice = null, planNote, recapAfter = null, store, glow }: RunnerProps & { store: GuidedStore; glow: number }) {
   const t = useTranslations('guided');
   const td = useTranslations('day');
   const tp = useTranslations('projects');
-  const tw = useTranslations('weight');
   const router = useRouter();
   const steps = useMemo(() => buildFlow(flow, ctx), [flow, ctx]);
   // Nada feito ainda: começa na abertura; senão, no primeiro passo por fazer.
@@ -109,7 +105,7 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
   const moodLabels = td.raw('moodLabels') as [string, string, string, string, string];
 
   const render = (s: GuidedStep): ReactNode => {
-    const key = s.area ? `${s.section}` : s.id;
+    const key = s.area || s.section === 'weekDays' ? `${s.section}` : s.id;
     switch (s.kind) {
       case 'intro':
         return intro;
@@ -216,39 +212,6 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
             labels={{ stretchDone: td('body.stretch'), workoutDone: td('body.workout'), waterDone: td('body.water') }}
             values={values}
             onToggle={(f, v) => set(f, v)}
-            bodyPro={ctx.hasBodyPro}
-            openBodyLabel={t('steps.body.open')}
-            onOpenBody={() => void flush().then(() => router.push('/body'))}
-          />
-        );
-      case 'weight':
-        return (
-          <StepWeight
-            title={t('steps.weekWeight.title')}
-            help={t('steps.weekWeight.help')}
-            grams={typeof values.weightGrams === 'number' ? (values.weightGrams as number) : null}
-            onCommit={(g) => set('weightGrams', g)}
-            average={ctx.hasBodyPro ? (weightAverage ?? null) : null}
-            unit={tw('unit')}
-            placeholder={tw('placeholder')}
-            invalidLabel={tw('invalid')}
-            averageLabel={weightAverage ? tw('fromWeighIns', { n: weightAverage.count }) : ''}
-            openLabel={tw('openWeight')}
-          />
-        );
-      case 'dailyWeight':
-        return (
-          <StepWeight
-            title={t('steps.dailyWeight.title')}
-            help={t('steps.dailyWeight.help')}
-            grams={typeof values.dailyWeightGrams === 'number' ? (values.dailyWeightGrams as number) : null}
-            onCommit={(g) => set('dailyWeightGrams', g)}
-            average={null}
-            unit={tw('unit')}
-            placeholder={tw('placeholder')}
-            invalidLabel={tw('invalid')}
-            averageLabel=""
-            openLabel={tw('openWeight')}
           />
         );
       case 'word':
@@ -317,27 +280,12 @@ function useGlowSum() {
 }
 
 /** Diário: manhã, corpo e noite. */
-export function GuidedDayRunner({
-  date,
-  initial,
-  dailyWeightGrams = null,
-  ...props
-}: RunnerProps & { date: string; initial: DailyEntryData; dailyWeightGrams?: number | null }) {
+export function GuidedDayRunner({ date, initial, ...props }: RunnerProps & { date: string; initial: DailyEntryData }) {
   const { glow, onXp } = useGlowSum();
   const { data, setField, flush } = useDailyAutosave(date, initial, { onXp });
-  // Peso do dia (Foco no corpo): grava no registo diário do peso, não na entrada do diário.
-  const [weight, setWeight] = useState<number | null>(dailyWeightGrams);
   const store = useMemo<GuidedStore>(
-    () => ({
-      values: { ...(data as unknown as Record<string, unknown>), dailyWeightGrams: weight },
-      set: (f, v) => {
-        if (f !== 'dailyWeightGrams') return setField(f as DailyField, v as never);
-        setWeight(typeof v === 'number' ? v : null);
-        if (typeof v === 'number') void logWeight({ date, kg: String(v / 1000) }).catch(() => undefined);
-      },
-      flush,
-    }),
-    [data, setField, flush, weight, date],
+    () => ({ values: data as unknown as Record<string, unknown>, set: (f, v) => setField(f as DailyField, v as never), flush }),
+    [data, setField, flush],
   );
   return <GuidedRunner {...props} store={store} glow={glow} />;
 }
@@ -347,7 +295,7 @@ const flatProjects = (projects: Record<string, string>) => Object.fromEntries(Ob
 /** Semana: planear (intenção, áreas e peso) e fechar (reflexão). */
 export function GuidedWeekRunner({ initial, ...props }: RunnerProps & { initial: WeekData }) {
   const { glow, onXp } = useGlowSum();
-  const { data, setText, setWeight, setDayNote, setProject, flush } = useWeekAutosave(initial, { onXp });
+  const { data, setText, setDayNote, setProject, flush } = useWeekAutosave(initial, { onXp });
   // Intenção dia a dia: `day.0` (domingo) a `day.6` (sábado) são as notas dos dias no planner da Semana.
   const days = useMemo(() => weekDays(props.periodKey), [props.periodKey]);
   const store = useMemo<GuidedStore>(
@@ -355,19 +303,17 @@ export function GuidedWeekRunner({ initial, ...props }: RunnerProps & { initial:
       values: {
         intention: data.intention,
         reflection: data.reflection,
-        weightGrams: data.weightGrams,
         ...flatProjects(data.projects),
         ...Object.fromEntries(days.map((d, i) => [`day.${i}`, data.dayNotes[d] ?? ''])),
       },
       set: (f, v) => {
         if (f.startsWith('day.')) setDayNote(days[Number(f.slice(4))]!, String(v ?? ''));
         else if (f.startsWith('projects.')) setProject(f.slice(9) as ProjectArea, String(v ?? ''));
-        else if (f === 'weightGrams') setWeight((v as number | null) ?? null);
         else setText(f as 'intention' | 'reflection', String(v ?? ''));
       },
       flush,
     }),
-    [data, setText, setWeight, setDayNote, setProject, flush, days],
+    [data, setText, setDayNote, setProject, flush, days],
   );
   return <GuidedRunner {...props} store={store} glow={glow} />;
 }

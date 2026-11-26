@@ -10,8 +10,7 @@ import { getDailySky } from '@/lib/astro/sky';
 import { computeDayProgress, PROGRESS_SELECT } from '@/lib/daily/progress';
 import { getJourney } from '@/lib/journey/server';
 import { hasWellbeingConsent } from '@/lib/account/consent';
-import { computePeriodStats, computeYearMonthly, mergeDailyWeights, type DailyEntryLike } from '@/lib/stats/period';
-import { dailyWeightWeeks } from '@/lib/body/queries';
+import { computePeriodStats, computeYearMonthly, type DailyEntryLike } from '@/lib/stats/period';
 import { PROJECT_AREAS } from '@/types/week';
 import type { MonthPageData, Projects, YearPageData } from '@/types/planner';
 
@@ -33,14 +32,10 @@ export async function getMonthPageData(
   const { from, to } = monthRange(year, month);
   const monthStart = toDbDate(from);
 
-  const [overview, plan, projects, weeks, sky, retrogrades, wellbeing] = await Promise.all([
+  const [overview, plan, projects, sky, retrogrades, wellbeing] = await Promise.all([
     getMonthOverview(userId, year, month, tz),
     db.month.findUnique({ where: { userId_year_month: { userId, year, month } } }),
     db.projectIntention.findMany({ where: { userId, period: 'MONTH', periodStart: monthStart } }),
-    db.week.findMany({
-      where: { userId, startDate: { gte: monthStart, lte: toDbDate(to) }, weightGrams: { not: null } },
-      select: { startDate: true, weightGrams: true },
-    }),
     getCachedSkyEvents(from, to, tz, hemisphere),
     getCachedRetrogradePeriods(from, to, tz),
     hasWellbeingConsent(userId),
@@ -80,7 +75,7 @@ export async function getMonthPageData(
       to,
       today: overview.today,
       entries: overview.entries.filter((e) => e.date >= from && e.date <= to),
-      weeks: mergeDailyWeights(weeks.map((w) => ({ startDate: fromDbDate(w.startDate), weightGrams: w.weightGrams })), await dailyWeightWeeks(userId, from, to)),
+      weeks: [], // o peso deixou de se registar
       wellbeing,
       available: (await getJourney(userId)).sections,
     }),
@@ -93,7 +88,7 @@ export async function getYearPageData(userId: string, year: number, tz: string, 
   const to: DateISO = `${year}-12-31`;
   const today = todayInTz(tz);
 
-  const [entries, months, plan, projects, weeks, sky, retrogrades] = await Promise.all([
+  const [entries, months, plan, projects, sky, retrogrades] = await Promise.all([
     db.dailyEntry.findMany({
       where: { userId, date: { gte: toDbDate(from), lte: toDbDate(to) } },
       select: { date: true, ...PROGRESS_SELECT },
@@ -101,10 +96,6 @@ export async function getYearPageData(userId: string, year: number, tz: string, 
     db.month.findMany({ where: { userId, year }, select: { month: true, intention: true } }),
     db.year.findUnique({ where: { userId_year: { userId, year } } }),
     db.projectIntention.findMany({ where: { userId, period: 'YEAR', periodStart: toDbDate(from) } }),
-    db.week.findMany({
-      where: { userId, startDate: { gte: toDbDate(from), lte: toDbDate(to) }, weightGrams: { not: null } },
-      select: { startDate: true, weightGrams: true },
-    }),
     getCachedSkyEvents(from, to, tz, hemisphere),
     getCachedRetrogradePeriods(from, to, tz),
   ]);
@@ -147,7 +138,7 @@ export async function getYearPageData(userId: string, year: number, tz: string, 
       to,
       today,
       entries: list,
-      weeks: mergeDailyWeights(weeks.map((w) => ({ startDate: fromDbDate(w.startDate), weightGrams: w.weightGrams })), await dailyWeightWeeks(userId, from, to)),
+      weeks: [], // o peso deixou de se registar
       wellbeing,
       available: journey.sections,
     }),

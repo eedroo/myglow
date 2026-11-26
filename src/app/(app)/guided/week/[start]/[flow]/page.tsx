@@ -50,7 +50,6 @@ export default async function GuidedWeekRoute({ params }: { params: { start: str
       routeBase={`/guided/week/${start}`}
       initial={data.week}
       ctx={g.ctx}
-      weightAverage={data.dailyWeight}
       {...(guidance && { reading: guidance.reading, inspiration: guidance.inspiration })}
       closeHref={start === current ? '/week' : `/week/${start}`}
       intro={

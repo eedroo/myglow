@@ -70,7 +70,7 @@ const { guideReportSchema } = await import('./schema');
 
 async function messages(): Promise<string> {
   const data = await loadGuideData('u1', weekRecapPeriod('2026-10-18'));
-  const input = buildGuideInput(data!.raw, { hasWellbeingConsent: data!.hasWellbeingConsent, includeBody: data!.includeBody });
+  const input = buildGuideInput(data!.raw, { hasWellbeingConsent: data!.hasWellbeingConsent });
   const m = buildGuideMessages(input);
   return `${m.system}\n${m.user}`;
 }
@@ -82,28 +82,11 @@ describe('privacidade do Guia', () => {
     state.bodyPro = true;
   });
 
-  it('F17: sem guideIncludeBody, nada do corpo', async () => {
+  it('o corpo nunca segue (o Foco no corpo saiu do MYGLOW), mesmo com a autorização antiga ligada', async () => {
+    state.includeBody = true;
     const all = await messages();
-    for (const s of ['Supino', 'thisWeekAvgGrams', '76333']) expect(all, s).not.toContain(s);
+    for (const s of ['Supino', 'thisWeekAvgGrams', 'weighIns', '76333', '76555']) expect(all, s).not.toContain(s);
     expect(JSON.parse(all.slice(all.indexOf('\n{') + 1))).not.toHaveProperty('body');
-  });
-
-  it('F17: com guideIncludeBody, só agregados (nunca registos diários)', async () => {
-    state.includeBody = true;
-    const all = await messages();
-    const input = JSON.parse(all.slice(all.indexOf('\n{') + 1));
-    expect(input.body.weight).toMatchObject({ thisWeekAvgGrams: 76555, lastWeekAvgGrams: 76111, weighIns: 2, goal: { direction: 'GAIN', weeklyRateGrams: 250 } });
-    expect(input.body.training).toMatchObject({ sessions: 1, sets: 1, prs: 1, topExercises: [{ name: 'Supino reto', sets: 1 }] });
-    for (const s of ['76333', '76777', '78000', 'targetGrams']) expect(all, s).not.toContain(s);
-  });
-
-  it('F17: sem body-pro ou sem consentimento de bem-estar, nada do corpo', async () => {
-    state.includeBody = true;
-    state.bodyPro = false;
-    expect(await messages()).not.toContain('thisWeekAvgGrams');
-    state.bodyPro = true;
-    state.wellbeing = false;
-    expect(await messages()).not.toContain('thisWeekAvgGrams');
   });
 
   it('nome, email, peso, nota de acordar e local de nascimento nunca seguem', async () => {

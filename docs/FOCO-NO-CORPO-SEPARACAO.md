@@ -117,3 +117,7 @@ Abrir a sessão nova com os dois repositórios selecionados (`eedroo/myglow` par
 > repositório `eedroo/myglow` (branch `claude/myglow-fase-1-fundacoes-9il6hz`) e segue a ordem da secção 7, com as
 > decisões da secção 1. O código novo vai para o repositório `eedroo/<nome>`. Não mexas no MYGLOW. Nunca me peças
 > chaves nem senhas no chat: as variáveis vão direto para a Vercel.
+
+## 10. Estado no MYGLOW
+
+Feito: o código do Foco no corpo saiu do MYGLOW, as ligações do §3 foram desfeitas, o Corpo voltou aos 3 checks e a pergunta do peso saiu (Semana, plano da semana, manhã, retrospectiva, estatísticas e Guia). Falta, com backup: a migração que apaga as tabelas do corpo, `Week.weightGrams` e `User.guideIncludeBody`, e o Vercel Blob das imagens dos exercícios (depois de o app novo ter as suas).

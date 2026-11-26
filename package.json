@@ -14,13 +14,10 @@
     "postinstall": "prisma generate",
     "docs:icons": "vite-node --config vitest.config.ts scripts/icons-doc.ts",
     "content:check": "vite-node --config vitest.config.ts scripts/check-content.ts",
-    "vercel-build": "prisma generate && prisma migrate deploy && tsx prisma/seed-exercises.ts && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build",
     "test:e2e": "playwright test",
     "ai:seed": "tsx --conditions=react-server prisma/scripts/seed-ai.ts",
-    "ai:check": "tsx --conditions=react-server prisma/scripts/ai-check.ts",
-    "seed:exercises": "tsx prisma/seed-exercises.ts",
-    "fitness:translate": "tsx scripts/fitness/translate.ts",
-    "fitness:images": "tsx scripts/fitness/import-images.ts"
+    "ai:check": "tsx --conditions=react-server prisma/scripts/ai-check.ts"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

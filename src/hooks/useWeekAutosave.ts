@@ -59,14 +59,6 @@ export function useWeekAutosave(initial: WeekData, opts: AutosaveOptions = {}) {
     [queue],
   );
 
-  const setWeight = useCallback(
-    (grams: number | null) => {
-      setData((d) => ({ ...d, weightGrams: grams }));
-      queue({ weightGrams: grams }, 'now');
-    },
-    [queue],
-  );
-
   const setDayNote = useCallback(
     (date: DateISO, text: string) => {
       setData((d) => ({ ...d, dayNotes: { ...d.dayNotes, [date]: text } }));
@@ -83,5 +75,5 @@ export function useWeekAutosave(initial: WeekData, opts: AutosaveOptions = {}) {
     [queue],
   );
 
-  return { data, setText, setWeight, setDayNote, setProject, status, errorKey, flush };
+  return { data, setText, setDayNote, setProject, status, errorKey, flush };
 }

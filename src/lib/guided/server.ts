@@ -24,7 +24,7 @@ export async function guidedUser(userId: string) {
   ]);
   if (!user) return null;
   // F19: o modo guiado só pede o que está desbloqueado na jornada.
-  const ctx: SectionContext = { hasWellbeingConsent: !!user.wellbeingConsentAt, hasBodyPro: !!ent.features['body-pro'], unlocked: journey.sections };
+  const ctx: SectionContext = { hasWellbeingConsent: !!user.wellbeingConsentAt, unlocked: journey.sections };
   return { user, ctx, today: todayInTz(user.timezone) as DateISO, firstName: user.name.trim().split(/\s+/)[0] ?? '' };
 }
 

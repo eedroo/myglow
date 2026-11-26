@@ -87,9 +87,6 @@ export async function WeekPage({ start }: { start: DateISO }) {
         key={start}
         initial={week}
         days={data.days}
-        previousWeightGrams={data.previousWeightGrams}
-        dailyWeight={data.dailyWeight}
-        wellbeing={data.wellbeing}
         showProjects={data.showProjects}
         defaultTitle={defaultTitle}
         glowNote={<GlowWindowNote period="week" periodStart={start} timezone={user.timezone} today={data.today} earned={weekAwards} />}

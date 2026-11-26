@@ -5,11 +5,11 @@ import { isSectionAvailable, type SectionContext, type SectionKey } from './sect
 /**
  * Fluxos do modo guiado como dados (F18). Puro. Um passo por ecrã; cada passo grava pelos hooks da vista normal.
  * `field` é a chave nos valores achatados do runner: campos do diário (`intention`, `morningBanishName`…) ou do
- * período (`intention`, `reflection`, `word`, `weightGrams`, `projects.MAGIC`…).
+ * período (`intention`, `reflection`, `word`, `projects.MAGIC`…).
  */
 export type { GuidedFlow };
 
-export type StepKind = 'intro' | 'reading' | 'text' | 'banish' | 'check' | 'scale' | 'bodyChecks' | 'weight' | 'dailyWeight' | 'word' | 'closing';
+export type StepKind = 'intro' | 'reading' | 'text' | 'banish' | 'check' | 'scale' | 'bodyChecks' | 'word' | 'closing';
 
 export interface GuidedStep {
   id: string;
@@ -40,8 +40,6 @@ const MIDDLE: Record<GuidedFlow, GuidedStep[]> = {
     step('morningRitual', 'check', 'morningRitual', 'morningRitualDone'),
     step('sleep', 'check', 'sleep', 'sleepGoalMet'),
     step('wakeMood', 'scale', 'wakeMood', 'wakeMood'),
-    // Pesagem de manhã (body-pro + consentimento): fica no fim do guia, antes do fecho.
-    step('dailyWeight', 'dailyWeight', 'dailyWeight', 'dailyWeightGrams', true),
   ],
   DAY_BODY: [step('body', 'bodyChecks', 'body')],
   DAY_NIGHT: [
@@ -61,7 +59,6 @@ const MIDDLE: Record<GuidedFlow, GuidedStep[]> = {
     step('weekIntention', 'text', 'weekIntention', 'intention'),
     ...weekDaySteps(),
     ...areas('weekProjects'),
-    step('weekWeight', 'weight', 'weekWeight', 'weightGrams', true),
   ],
   WEEK_CLOSE: [step('weekReflection', 'text', 'weekReflection', 'reflection')],
   MONTH_PLAN: [
@@ -106,8 +103,6 @@ export function isStepDone(s: GuidedStep, values: Record<string, unknown>): bool
     case 'check':
       return v === true;
     case 'scale':
-    case 'weight':
-    case 'dailyWeight':
       return typeof v === 'number';
     case 'bodyChecks':
       return values.stretchDone === true && values.workoutDone === true && values.waterDone === true;

@@ -9,18 +9,17 @@ import { MagicIcon } from '@/components/ui/MagicIcon';
 import { Button } from '@/components/ui/Button';
 import type { MagicIconName } from '@/lib/icons';
 
-const SLIDES: { id: string; icon: MagicIconName; bodyPro?: boolean }[] = [
+const SLIDES: { id: string; icon: MagicIconName }[] = [
   { id: 'hello', icon: 'sparkles' },
   { id: 'guided', icon: 'moon-stars' },
   { id: 'journey', icon: 'constellation' },
   { id: 'recap', icon: 'scroll' },
   { id: 'friends', icon: 'heart' },
-  { id: 'body', icon: 'dumbbell', bodyPro: true },
   { id: 'start', icon: 'glow-orb' },
 ];
 
 /** F19: "Chegou a MYGLOW v2" em slides, uma vez, a quem já usava a app (depois de o admin publicar o anúncio). */
-export function WhatsNew({ stage, bodyPro }: { stage: number; bodyPro: boolean }) {
+export function WhatsNew({ stage }: { stage: number }) {
   const t = useTranslations('whatsNew.v2');
   const tg = useTranslations('guided.labels');
   const router = useRouter();
@@ -33,7 +32,7 @@ export function WhatsNew({ stage, bodyPro }: { stage: number; bodyPro: boolean }
       .catch(() => undefined)
       .then(() => router.refresh());
   };
-  const visible = SLIDES.filter((s) => !s.bodyPro || bodyPro);
+  const visible = SLIDES;
   const slides: Slide[] = visible.map((s, i) => ({
     id: s.id,
     interactive: false,

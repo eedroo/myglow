@@ -9,7 +9,7 @@ const at = (stage: JourneyState['stage'], extra: JourneyState['extraUnlocks'] = 
 describe('unlockedSections', () => {
   it('etapa 1: intenção, gratidão, humor e a semana; sem banimento', () => {
     const s = unlockedSections(NEW_JOURNEY);
-    for (const k of ['intention', 'gratitude', 'mood', 'weekIntention', 'weekWeight', 'weekReflection', 'reading'] as const) expect(s.has(k), k).toBe(true);
+    for (const k of ['intention', 'gratitude', 'mood', 'weekIntention', 'weekReflection', 'reading'] as const) expect(s.has(k), k).toBe(true);
     for (const k of ['morningBanish', 'nightBanish', 'body', 'reflection', 'weekProjects', 'monthIntention'] as const) expect(s.has(k), k).toBe(false);
   });
 

@@ -253,13 +253,13 @@ export function buildNotification(kind: NotificationKind, ctx: NotificationConte
       body = ctx.exerciseName
         ? t('notifications.push.restDone.body', { exercise: ctx.exerciseName })
         : t('notifications.push.restDone.bodyGeneric');
-      url = '/body/session';
+      url = '/today'; // o Foco no corpo saiu do MYGLOW (tipo antigo, já não se envia)
       break;
     // F17: lembrete de pesagem (só sai sem registo hoje).
     case 'WEIGH_IN':
       title = t('notifications.push.weighIn.title');
       body = t('notifications.push.weighIn.body');
-      url = '/body/weight?new=1';
+      url = '/today'; // o registo de peso saiu do MYGLOW (tipo antigo, já não se envia)
       break;
     // F19: novo passo da jornada (a mini-lição abre no Hoje) e anúncios (os slides de novidades abrem no Hoje).
     case 'JOURNEY_UNLOCK':

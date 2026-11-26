@@ -55,7 +55,7 @@
       "sky sky sky"
       "reading reading reading"
       "days days days"
-      "weight projects projects"
+      "projects projects projects"
       "reflection reflection reflection";
     gap: var(--space-5);
   }
@@ -65,7 +65,6 @@
   .mg-week__cell--sky { grid-area: sky; }
   .mg-week__cell--reading { grid-area: reading; }
   .mg-week__cell--days { grid-area: days; }
-  .mg-week__cell--weight { grid-area: weight; }
   .mg-week__cell--projects { grid-area: projects; }
   .mg-week__cell--reflection { grid-area: reflection; }
 }

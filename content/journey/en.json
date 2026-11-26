@@ -32,7 +32,6 @@
         { "id": "intro", "icon": "sparkles", "title": "New step: your body", "text": "Your body is where your magic happens. Caring for it is practice too." },
         { "id": "three", "icon": "water-drop", "title": "Three kinds of care", "text": "Water, stretching and movement. Tick them off through the day as you go." },
         { "id": "gentle", "icon": "star", "title": "No performance goals", "text": "What counts here is care, not hitting numbers." },
-        { "id": "focus", "icon": "dumbbell", "title": "Your Body Focus", "text": "Tap \"My body focus\" to build workouts, log sets and follow your progress.", "only": "body-pro" },
         { "id": "try", "icon": "sparkles", "title": "Try it today", "text": "A glass of water already counts. Start with whatever you can." }
       ],
       "tryLabel": "Care for my body",

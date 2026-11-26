@@ -2,21 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { buildFlow, firstIncompleteStep, flowFromRoute, isStepDone, routeSegment } from './flows';
 import { NEW_JOURNEY, unlockedSections } from '@/lib/journey/state';
 
-const all = { hasWellbeingConsent: true, hasBodyPro: true };
+const all = { hasWellbeingConsent: true };
 
 describe('buildFlow', () => {
   it('manhã com tudo disponível', () => {
-    expect(buildFlow('DAY_MORNING', all).map((s) => s.id)).toEqual(['intro', 'reading', 'intention', 'morningBanish', 'morningRitual', 'sleep', 'wakeMood', 'dailyWeight', 'closing']);
+    expect(buildFlow('DAY_MORNING', all).map((s) => s.id)).toEqual(['intro', 'reading', 'intention', 'morningBanish', 'morningRitual', 'sleep', 'wakeMood', 'closing']);
   });
-  it('peso do dia no fim da manhã só com o Foco no corpo e o consentimento', () => {
-    expect(buildFlow('DAY_MORNING', { ...all, hasBodyPro: false }).map((s) => s.id)).not.toContain('dailyWeight');
-    expect(buildFlow('DAY_MORNING', { hasWellbeingConsent: false, hasBodyPro: true }).map((s) => s.id)).not.toContain('dailyWeight');
+  it('sem perguntas de peso (nem na manhã, nem no plano da semana)', () => {
+    for (const f of ['DAY_MORNING', 'WEEK_PLAN'] as const) expect(buildFlow(f, all).some((s) => /weight/i.test(s.id))).toBe(false);
   });
   it('sem consentimento: sem sono nem como acordei', () => {
-    const ids = buildFlow('DAY_MORNING', { hasWellbeingConsent: false, hasBodyPro: false }).map((s) => s.id);
+    const ids = buildFlow('DAY_MORNING', { hasWellbeingConsent: false }).map((s) => s.id);
     expect(ids).not.toContain('sleep');
     expect(ids).not.toContain('wakeMood');
-    expect(buildFlow('DAY_NIGHT', { hasWellbeingConsent: false, hasBodyPro: false }).map((s) => s.id)).not.toContain('mood');
+    expect(buildFlow('DAY_NIGHT', { hasWellbeingConsent: false }).map((s) => s.id)).not.toContain('mood');
   });
   it('leitura do dia à noite: o fecho começa por ela só quando ficou para a noite', () => {
     expect(buildFlow('DAY_NIGHT', all)[1]!.id).toBe('nightBanish');
@@ -46,7 +45,7 @@ describe('progresso no fluxo', () => {
     expect(steps[firstIncompleteStep(steps, { intention: 'Calma' })]!.id).toBe('morningBanish');
   });
   it('tudo preenchido → closing', () => {
-    const v = { intention: 'x', morningBanishName: 'medo', morningBanishDone: true, morningRitualDone: true, sleepGoalMet: true, wakeMood: 4, dailyWeightGrams: 61200 };
+    const v = { intention: 'x', morningBanishName: 'medo', morningBanishDone: true, morningRitualDone: true, sleepGoalMet: true, wakeMood: 4 };
     expect(steps[firstIncompleteStep(steps, v)]!.id).toBe('closing');
   });
   it('banimento com nome mas sem "feito" não está feito', () => {
@@ -64,8 +63,7 @@ describe('progresso no fluxo', () => {
 describe('buildFlow com a jornada (F19)', () => {
   it('etapa 1: manhã só com leitura e intenção; semana sem áreas', () => {
     const unlocked = unlockedSections(NEW_JOURNEY);
-    expect(buildFlow('DAY_MORNING', { ...all, unlocked }).map((s) => s.id)).toEqual(['intro', 'reading', 'intention', 'dailyWeight', 'closing']);
-    expect(buildFlow('DAY_MORNING', { ...all, hasBodyPro: false, unlocked }).map((s) => s.id)).toEqual(['intro', 'reading', 'intention', 'closing']);
+    expect(buildFlow('DAY_MORNING', { ...all, unlocked }).map((s) => s.id)).toEqual(['intro', 'reading', 'intention', 'closing']);
     expect(buildFlow('WEEK_PLAN', { ...all, unlocked }).some((s) => s.section === 'weekProjects')).toBe(false);
   });
 });

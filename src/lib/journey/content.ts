@@ -24,7 +24,7 @@ export const journeyLessonSchema = z.object({
         title: z.string().min(1),
         text: z.string().min(1),
         /** Só com consentimento de bem-estar ou com o Foco no corpo. */
-        only: z.enum(['wellbeing', 'body-pro']).optional(),
+        only: z.enum(['wellbeing']).optional(),
       }),
     )
     .min(3)

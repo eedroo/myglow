@@ -33,7 +33,6 @@ interface ProviderProps {
   pending: UnlockId | null;
   today: string;
   wellbeing: boolean;
-  bodyPro: boolean;
   children: ReactNode;
 }
 
@@ -41,7 +40,7 @@ interface ProviderProps {
  * F19: abre a mini-lição de um novo passo. Abaixo das políticas, da subida de nível e do onboarding guiado (o layout
  * só passa `pending` quando nada disso está à frente); acima da retrospectiva e do modo guiado automático.
  */
-export function UnlockCeremonyProvider({ lessons, pending, today, wellbeing, bodyPro, children }: ProviderProps) {
+export function UnlockCeremonyProvider({ lessons, pending, today, wellbeing, children }: ProviderProps) {
   const router = useRouter();
   const [open, setOpen] = useState<{ id: UnlockId; review: boolean } | null>(pending ? { id: pending, review: false } : null);
   const unlocked = useCallback(
@@ -66,7 +65,6 @@ export function UnlockCeremonyProvider({ lessons, pending, today, wellbeing, bod
           review={open.review}
           today={today}
           wellbeing={wellbeing}
-          bodyPro={bodyPro}
           onDone={() => {
             setOpen(null);
             router.refresh();
@@ -99,19 +97,18 @@ interface CeremonyProps {
   review: boolean;
   today: string;
   wellbeing: boolean;
-  bodyPro: boolean;
   onDone: () => void;
 }
 
 /** A mini-lição em slides (`SlidePlayer` com o tema do modo guiado). */
-export function UnlockCeremony({ lesson, review, today, wellbeing, bodyPro, onDone }: CeremonyProps) {
+export function UnlockCeremony({ lesson, review, today, wellbeing, onDone }: CeremonyProps) {
   const t = useTranslations('journey.ceremony');
   const tg = useTranslations('guided.labels');
   const router = useRouter();
   const reachedEnd = useRef(false);
   const deeper = UNLOCK_LESSON_LINK[lesson.unlockId];
 
-  const visible = lesson.slides.filter((s) => !s.only || (s.only === 'wellbeing' ? wellbeing : bodyPro));
+  const visible = lesson.slides.filter((s) => !s.only || wellbeing);
   const finish = (dismissed: boolean) => {
     if (!review) void markCeremonySeen(lesson.unlockId, dismissed).catch(() => undefined);
   };

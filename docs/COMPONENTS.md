@@ -233,7 +233,7 @@ Três secções recolhíveis (`DayFocusSection`): Manhã (intenção, banimento,
 | `IntentionCard` | client | `day.css` | `mg-intention`, `__head` | `MagicIcon sparkles` + "Intenção do dia" + `LinedTextArea` (3); F6: `suggestion?` → placeholder + botão "Usar sugestão" (`__use`) |
 | `MorningSection` | client | `period.css` | `mg-period`, `--morning`, `--current` | `SectionHeader(sun)` + banimento (`CheckTile withText`, tea-cup; F6: placeholder = `banishSuggestion`) + ritual (lotus) + sono (bed, "{h}h de sono") |
 | `WakeMoodCard` | client | `day.css` | `mg-wake` | "Como me senti ao acordar?" + `MoodScale` + `TextInput` de nota |
-| `BodyFocusBar` | client | `body-bar.css` | `mg-body-bar`, `__label`, `__chips`, `--current` | "Foco no meu corpo" + 3 × `CheckChip` (stretch, dumbbell, water-drop); com `body-pro` o título (`__link`) abre `/body` (F16) |
+| `BodyFocusBar` | client | `body-bar.css` | `mg-body-bar`, `__label`, `__chips`, `--current` | "Foco no meu corpo" + 3 × `CheckChip` (stretch, dumbbell, water-drop) |
 | `NightSection` | client | `period.css` | `mg-period`, `--night`, `--current` | `SectionHeader(moon-crescent)` + banimento (feather) + ritual (crystal-ball) |
 | `GratitudeMoodCard` | client | `day.css` | `mg-gratitude`, `__block` | gratidão (heart + `LinedTextArea` 3) + humor (thermometer + `MoodScale`) |
 | `ReflectionCard` | client | `reflection.css` | `mg-reflection`, `__body`, `__head`, `__subtitle`, `__crystal` | moon-stars + "Reflexão final" + `LinedTextArea` 3 + cristal `xl` (oculto < 480 px); F6: `hint?` = `reflectionQuestion` em vez do subtítulo fixo |
@@ -258,7 +258,6 @@ Referência: página "Semana" do diário em papel. Mobile em coluna (título, in
 | `PeriodIntentionCard` | client | `day.css` | `mg-intention` | ver "Cartões de período" — "Intenção da semana" |
 | `WeekSkyCard` | server | `week-sky.css` | `mg-week-sky`, `__title`, `__list`, `__event`, `__when` | eventos lunares da semana (glifo + "Lua Cheia em Escorpião · ter, 18:23"); sem eventos: fase dominante |
 | `WeekDayRow` | client | `week-day.css` | `mg-week-day`, `__icon`, `__label`, `__date`, `__moon`, `__text`, `__progress`, `--today`, `--future` | ícone planetário do dia, abreviatura, número, glifo da lua, `LinedTextArea` 2, `DayProgressDots` com link (não em futuros) |
-| `WeightCard` | client | `weight.css` | `mg-weight`, `__head`, `__input`, `__unit`, `__delta` | `scale` + "Meu peso da semana" + `WeightInput` + delta face à semana anterior (neutro, sem cor de bom/mau) |
 | `PeriodProjectsCard` | client | `projects.css` | `mg-projects` | ver "Cartões de período" — "Intenções por projectos", grelha 3+2 |
 | `PeriodReflectionCard` | client | `reflection.css` | `mg-reflection` | ver "Cartões de período" — "Reflexão da semana" |
 
@@ -275,7 +274,7 @@ Partilhados por semana, mês e ano. Os três primeiros substituem `WeekIntention
 | `PeriodProjectsCard` | client | `projects.css` | `mg-projects`, `mg-projects--compact`, `__header`, `__grid` | `{ title; values: Record<ProjectArea,string>; onChange; onBlur; compact?; idPrefix? }` — 5 áreas, 3+2 ou coluna única (`compact`) |
 | `ProjectIntentionCard` | client | `projects.css` | `mg-project`, `__head`, `__icon`, `__label`, `__text` | ícone da área (MAGIC `cauldron`, PERSONAL `heart`, LEISURE `lotus`, PROFESSIONAL `briefcase`, STUDIES `book-open`; mapa em `lib/icons.ts`) + `LinedTextArea`; F6: `note?` (`__note`) com o foco sugerido pela leitura da semana |
 | `PeriodReflectionCard` | client | `reflection.css` | `mg-reflection` | `{ id; label; hint?; placeholder?; value; onChange; onBlur; rows? }` — moon-stars + `LinedTextArea` + crystal-cluster |
-| `PeriodStatsCard` | server | `stats.css` | `mg-stats`, `__grid`, `__stat`, `__value`, `__label`, `__habits`, `__habit`, `__bar`, `__bar-track`, `__bar-fill`, `__weight`, `__spark` | dias registados/completos, sequência actual/melhor, humor médio (com `mood-N`), hábitos em barras SVG `done/of`, peso primeiro → último + sparkline SVG (sem cores de bom/mau) |
+| `PeriodStatsCard` | server | `stats.css` | `mg-stats`, `__grid`, `__stat`, `__value`, `__label`, `__habits`, `__habit`, `__bar`, `__bar-track`, `__bar-fill` | dias registados/completos, sequência actual/melhor, humor médio (com `mood-N`), hábitos em barras SVG `done/of` (sem peso) |
 | `SkyEventsCard` | server | `sky-events.css` | `mg-sky-events`, `__item`, `__icon`, `__text`, `__when`, `--moon`, `--eclipse`, `--sabbat`, `--season`, `--station`, `--ingress` | lista cronológica do céu com glifo/ícone por tipo e data + hora no fuso do utilizador |
 | `RetrogradesCard` | server | `retro.css` | `mg-retro`, `__item`, `__range`, `__sign`, `__now`, `--active` | "Mercúrio retrógrado · 30 jun → 24 jul · em Caranguejo"; destaca o activo hoje; vazio: "Sem retrógrados neste período" |
 
@@ -506,7 +505,7 @@ Stories da semana ou do mês que acabou, sem IA e grátis. Lógica pura em `peri
 | `RecapDays` | client | `recap-slide.css` | `mg-recap-days`, `__dots`, `__dot--{level}`, `__grid` | dias registados (contagem), completos, maior sequência, "a mais" só se subir; 7 pontos (semana) ou mini calendário (mês) com as opacidades de nível existentes |
 | `RecapGlow` | client | `recap-slide.css` | `mg-recap-glow`, `__bar`, `__fill` | "+{n} Glow", ícone do nível, barra de progresso do nível; "Você chegou a {nível}" se subiu |
 | `RecapRituals` | client | `recap-slide.css` | `mg-recap-list` | ritual da manhã e da noite "x de y", banimentos |
-| `RecapBody` | client | `recap-slide.css` | `mg-recap-list`, `mg-recap-body__spark` | água, alongamento, treino; peso "De {kg} para {kg}" com sparkline sem juízo |
+| `RecapBody` | client | `recap-slide.css` | `mg-recap-list` | água, alongamento e treino (dias feitos); sem peso |
 | `RecapRest` | client | `recap-slide.css` | `mg-recap-list` | acordar e humor em média (ícone `mood-*`), meta de sono |
 | `RecapGrimoire` | client | `recap-slide.css` | `mg-recap-grimoire` | lições concluídas; "Novo emblema: {curso}" com o ícone do emblema |
 | `RecapSky` | client | `recap-slide.css` | `mg-recap-sky`, `__item` | fases principais (semana); + eclipses, ingressos do Sol, sabbats e retrógrados (mês), com ícone e data |
@@ -564,79 +563,9 @@ Amizades só mútuas (pedido e aceitação), dentro do Perfil (sem aba nova). Ad
 | `FriendsCard` | server | `friends.css` | `mg-friends-card`, `__avatars`, `__dot` | no `/profile`: número de amigos, até 5 avatares sobrepostos e ponto dourado com pedidos por responder; link para `/friends` |
 | `FriendSettings` | client | `friends.css` | `mg-friend-settings` | definições, secção Amigos: partilhar Sol/Lua/Asc (desligado por defeito), avisos de amigos, bloqueados com "Desbloquear" |
 
-### Foco no corpo — F16 (`src/components/body/`, lógica em `src/lib/fitness/`, grupo `(body)`, rotas `/body/*`)
+### Foco no corpo — F16 e F17 (removidos)
 
-Módulo premium (`body-pro`) com navegação própria, inspirado no Setgraph: biblioteca de exercícios (free-exercise-db + próprios), Programa → Treino → Item, sessão com cronómetro e descanso, histórico por exercício. Sem `TopBar` nem `BottomNav` da app. Tempos sempre a partir de timestamps gravados (`startedAt`, `restEndsAt`). Acento próprio: `--body-accent`, `--body-accent-soft`, `--body-surface`, `--body-timer`; cores fixas por métrica (`--metric-reps`, `--metric-kg`, `--metric-volume`, `--metric-time`), sem significado de bom ou mau. Números grandes; alvos de toque ≥ 48 px.
-
-| Componente | Tipo | CSS | Classes | Conteúdo |
-|---|---|---|---|---|
-| `BodyShell` | server | `body-shell.css` | `mg-body-shell`, `__main` | layout do grupo `(body)`: fundo, conteúdo, `ActiveSessionPill` e `BodyNav`; entrada com fade e brilho |
-| `BodyHeader` | server | `body-shell.css` | `mg-body-header`, `__back`, `__title`, `__actions` | "← MYGLOW" (ou o voltar da secção), título e acções |
-| `BodyNav` | client | `body-nav.css` | `mg-body-nav`, `__item`, `--active` | Treinos · Sessões · Exercícios |
-| `useNow` / `formatClock` | client (hook) | — | — | hora actual a cada segundo (e ao voltar à app); `formatClock` ("1:02:05") vive em `src/lib/fitness/session.ts` (usado também nos componentes servidor) |
-| `ActiveSessionPill` | client | `session-pill.css` | `mg-session-pill` | "Sessão em curso · 00:32:10" acima da `BodyNav` e no Hoje acima da `BottomNav`; toca para voltar (escondida no ecrã da sessão) |
-| `BodyWelcome` | client | `body-welcome.css` | `mg-body-welcome`, `__step`, `__options`, `__option--active` | onboarding em 4 passos: boas-vindas, descanso (60 · 90 · 120 · 180 · outro), aviso de fim de descanso (pede notificações), modelo ou do zero |
-| `ProgramList` / `ProgramRow` | server | `program.css` | `mg-program-list`, `mg-program-row` | programas: nome, descrição curta, nº de treinos |
-| `ProgramForm` | client | `program.css` | `mg-program-form` | criar ou editar programa (nome, descrição, tipo) e "Usar um modelo"; arquivar |
-| `WorkoutList` / `WorkoutRow` | client (reordenação) | `program.css` | `mg-workout-list`, `mg-workout-row` | treinos do programa: nome, notas curtas, nº de exercícios |
-| `WorkoutForm` | client | `workout.css` | `mg-workout-form` | criar ou editar treino (nome, notas); arquivar |
-| `ReorderButtons` | client | `workout.css` | `mg-reorder` | subir e descer (programas, treinos e itens) |
-| `WorkoutItemRow` | client | `workout.css` | `mg-workout-item` | exercício com alvo ("3 × 8–12 · descanso 90 s"), "última vez há 3 sem."; editar (abre `WorkoutItemForm`), remover, reordenar |
-| `WorkoutItemForm` | client | `workout.css` | `mg-workout-item-form` | séries, reps mín. e máx. (ou segundos), descanso próprio |
-| `WorkoutItems` | client | `workout.css` | `mg-workout-items` | lista de `WorkoutItemRow` e "+ Exercícios" (abre o `ExercisePicker`) |
-| `ExerciseThumb` | server | `workout.css` | `mg-ex-row__thumb` (ou a classe passada) | miniatura WebP (ou haltere quando não há imagem) |
-| `StartSessionButton` | client | `workout.css` | — | "Começar treino" (ou "Treino livre"); com sessão activa volta a ela |
-| `ExercisePicker` | client | `ex-picker.css` | `mg-ex-picker`, `__search`, `__list`, `__item--selected`, `__footer` | folha (`dialog`) com pesquisa e filtros, selecção múltipla; confirma para o treino ou para a sessão; os exercícios próprios primeiro e "+ Criar exercício" ali mesmo (`CustomExerciseForm` com `onCreated`), que entra já seleccionado |
-| `ExerciseList` / `ExerciseRow` | client | `ex-list.css` | `mg-ex-list`, `mg-ex-row` | biblioteca e os meus, com miniatura, músculos e equipamento; separador "Os meus" |
-| `ExerciseFilters` | client | `ex-list.css` | `mg-ex-filters` | músculo, equipamento, categoria |
-| `CustomExerciseForm` | client | `ex-list.css` | `mg-ex-form` | exercício próprio: nome, como se regista, músculos, equipamento; arquivar; `onCreated`, `initialOpen`, `initialName`, `onCancel` para usar dentro do `ExercisePicker` |
-| `ExerciseDetail` | server | `ex-detail.css` | `mg-ex-detail`, `__summary`, `__more`, `__tags` | debaixo do nome, uma linha curta (músculo principal · equipamento); o resto (todos os músculos, categoria, medida, nível, "Adicionar a um treino" e editar o exercício próprio) num `<details>` "Detalhes" fechado |
-| `ExerciseHistory` | server | `ex-detail.css` | `mg-ex-history`, `__group`, `__date` | por data (dia da semana em destaque), as séries em `SetLine`, da mais recente para a mais antiga |
-| `SetLine` | server/client | `set-line.css` | `mg-set-line`, `__time`, `__rest`, `__metric`, `__num`, `__unit`, `__end` | uma série numa linha: hora (e descanso antes) à esquerda; à direita o número grande com a unidade pequena (reps na cor das reps, kg na cor dos kg, ou segundos) e o fim (✓, troféu ou …) |
-| `ExerciseHowTo` | server | `ex-detail.css` | `mg-ex-howto`, `__images` | imagens e instruções na língua da pessoa |
-| `AddToWorkout` | client | `ex-detail.css` | `mg-add-to-workout` | escolhe o treino e acrescenta o exercício |
-| `SessionScreen` | client | `session.css` | `mg-session`, `__top`, `__list` | sessão activa: nome, cronómetro total, Terminar e ⋯ (notas, descartar), cartões dos exercícios, "+ Exercício", descanso; fila de gravação sem rede; wake lock; `visibilitychange` → `setClientHidden` |
-| `SessionTimer` | client | `session.css` | `mg-session-timer` | cronómetro total grande a partir de `startedAt` |
-| `SessionExerciseCard` | client | `session.css` | `mg-session-ex`, `__target`, `__last` | nome, alvo, "Última vez: 60 kg × 10, 10, 9", séries feitas e a próxima |
-| `SetRow` | client | `session.css` | `mg-set-row` | série feita em `SetLine` (com a hora), toque para editar ou apagar |
-| `SetInputRow` | client | `session.css` | `mg-set-input` | próxima série pré-preenchida (`prefillSet`) com steppers e "Feita ✓" |
-| `NumberStepper` | client | `session.css` | `mg-stepper`, `__btn`, `__value` | − / valor (teclado numérico ao tocar) / + |
-| `sessionQueue` | client (módulo) | — | — | fila de séries sem rede no dispositivo (id do cliente e hora real), reenviada ao voltar a rede |
-| `RestTimer` | client | `rest.css` | `mg-rest`, `__ring`, `__count`, `--done` | faixa fixa: contagem decrescente grande, anel, −15 s, +30 s, Saltar; a 0 "Bora!", som curto e vibração (pisca sem `prefers-reduced-motion`) |
-| `SessionSummary` | server | `session-summary.css` | `mg-session-summary`, `__stats`, `__ex` | duração, exercícios, séries, reps, volume, descanso médio; lista por exercício; entrada animada ao terminar |
-| `SessionList` / `SessionRow` | server | `session-summary.css` | `mg-session-list`, `mg-session-row` | sessões por mês: treino, duração, data |
-
-### Corpo II — F17 (`src/components/body/`, lógica em `src/lib/body/` e `src/lib/fitness/progress.ts`, rotas `/body/day`, `/body/corpo`, `/body/weight`)
-
-Peso diário com média semanal, objectivo em linguagem neutra, recordes e evolução por exercício, tab Dia (estilo Today do Setgraph) e mapa muscular com recuperação. Tudo `body-pro`; o peso só com consentimento de bem-estar. Sem cores de bom/mau no peso: setas e diferenças usam `--text-muted`. Gráficos em SVG próprio.
-
-| Componente | Tipo | CSS | Classes | Conteúdo |
-|---|---|---|---|---|
-| `WeekWeightAverage` | client | `weight-card.css` | `mg-week-weight-avg` | Semana (body-pro com pesagens): média do peso diário só de leitura, nº de pesagens, diferença para a semana anterior e link para `/body/weight` |
-| `BodyNav` (alterado) | client | `body-nav.css` | — | 4 itens: Treinos · Sessões · Dia · Corpo (sem Exercícios: a biblioteca abre-se por "Os meus exercícios", pelos exercícios dos treinos e pelo aviso do mapa) |
-| `BodyDayView` | server | `day-metrics.css` | — | tab Dia: título (Hoje ou a data), `DayStrip`, `DayMetrics`, `SetDetails` e as sessões; sem treino "Dia de descanso" e "Começar treino" (só hoje) |
-| `DayStrip` | client | `day-strip.css` | `mg-day-strip`, `__day`, `--trained`, `--selected`, `--today` | 7 dias (domingo a sábado) com marcador de treino; tocar abre o dia; setas para a semana anterior e seguinte; botão do calendário |
-| `TrainingCalendar` | client | `train-cal.css` | `mg-train-cal`, `__month`, `__day--trained`, `--today` | folha (`dialog`) com os meses (do mais recente para trás), dias treinados preenchidos com `--body-accent`; tocar abre o dia |
-| `DayMetrics` | server | `day-metrics.css` | `mg-day-metrics`, `__metric`, `--{kind}` | grelha 2 colunas: Séries, Repetições, Exercícios, Volume, Duração, Descanso médio, Tempo de sessão, Recordes (cor fixa por métrica) |
-| `SetDetails` | server | `set-details.css` | `mg-set-details`, `__ex`, `__line` | por exercício: "60 kg: 11, 10, 10 rep" (troféu quando há recorde) |
-| `BodyWeightCard` | server | `weight-card.css` | `mg-weight-card`, `__value`, `__delta` | último peso e média da semana com a diferença (seta neutra) → `/body/weight` |
-| `MuscleMap` | client | `muscle-map.css` | `mg-muscle-map`, `__views`, `__view`, `__shape--{just,mid,rested,neutral}`, `__glow`, `__legend` | SVG próprio (formas de `mapShapes.ts`) frente e costas, com gradiente, cantos suaves, brilho a pulsar nos músculos acabados de treinar e teclado; cores `--recovery-just`, `--recovery-mid`, `--recovery-rested`; tocar num músculo abre a `MuscleExercisesSheet` |
-| `MuscleExercisesSheet` | client | `muscle-map.css` | `mg-muscle-sheet` | últimos exercícios do músculo, com data e link |
-| `WeightChart` | client | `weight-chart.css` | `mg-weight-chart`, `__point`, `__trend`, `__goal`, `__axis`, `__tip` | SVG responsivo: pontos diários vazios ligados por uma linha que passa por cada pesagem, linha tracejada do alvo, 4 a 5 marcas por eixo; toque num ponto mostra data e kg; selector M · 6M · A (`SegmentedControl`); períodos Semana (por defeito), Mês e 6 meses |
-| `WeightEntrySheet` | client | `weight-entry.css` | `mg-weight-entry` | folha (`dialog`): data (hoje por defeito), kg com teclado decimal, "Guardar"; abre sozinha com `?new=1` |
-| `WeightList` | client | `weight-entry.css` | `mg-weight-list`, `__row`, `__delete` | registos (data e kg), deslizar para a esquerda (ou botão) para apagar |
-| `BodyGoalSheet` | client | `goal.css` | `mg-goal-sheet` | direcção (Ganhar · Manter · Perder em `SegmentedControl`), ritmo de `GOAL_RATES` ("+0,25 kg por semana"), alvo opcional; remover objectivo |
-| `BodyGoalCard` | server | `goal.css` | `mg-goal-card` | "Objectivo: ganhar 0,25 kg/semana" · "Esta semana: +0,3 kg (dentro do ritmo)" · "Faltam 2,0 kg (≈ 8 semanas)" |
-| ~~`WeighInReminder`~~ | — | — | — | apagado: os avisos diários ficaram em três (manhã, corpo e noite), sem lembrete de pesagem |
-| `BodyGuideCard` | client | `goal.css` | `mg-goal-card` | convite para o Guia ler também o corpo (`setGuideIncludeBody`); desligar |
-| `ExerciseTabs` | client | `ex-list.css` (reutiliza `mg-ex-tabs`) | `mg-ex-tabs`, `__tab` | Séries · Evolução · Recordes no topo do exercício |
-| `CompareBlock` | server | — | — | na página do exercício: a última sessão contra a anterior, em `CompareCard` |
-| `CompareCard` | server/client | `compare.css` | `mg-compare`, `__head`, `__grid`, `__cell`, `__bar`, `__label`, `__value`, `__delta`, `--up` | cartão "Comparado com a anterior": grelha 2×2 (séries, reps, volume, kg por rep), cada uma com barra de cor, nome, valor e variação com ▲/▼ e % (▲ em verde quando sobe; o resto neutro); também em cada exercício da sessão, contra a última vez, assim que há uma série |
-| `ExerciseProgressChart` | client | `ex-chart.css` | `mg-ex-chart` | SVG de linha por sessão; selector melhor peso · e1RM · volume |
-| `ExerciseRecords` | server | `ex-records.css` | `mg-ex-records`, `__row` | melhor peso, melhor e1RM, máx. reps por peso, com datas |
-| `PrTrophy` | client | `pr.css` | `mg-pr`, `--fresh` | troféu dourado (`--pr-gold`); animação curta só sem `prefers-reduced-motion` |
-
-Alterados (cirúrgico): `SessionScreen` e `SetRow` (troféu na série com recorde), `SessionSummary` (nº de recordes), `ExerciseHistory` (troféu), página do exercício (tabs). Na Semana, o campo do peso mostra a média diária só de leitura para `body-pro` com registos (`WeekWeightAverage`, `weight-card.css`, `mg-week-weight-avg`).
+Os treinos, sessões, exercícios, peso diário e meta saíram do MYGLOW para um app próprio (ver `docs/FOCO-NO-CORPO-SEPARACAO.md`). Os componentes de `src/components/body/`, `src/lib/fitness/`, `src/lib/body/` e as rotas `/body/*` foram apagados; as tabelas ficam no banco, sem uso, até serem apagadas com backup.
 
 ### Recuperação de erros (F18, `src/components/shell/RouteError.tsx`, `src/lib/errors/recover.ts`)
 
@@ -661,11 +590,10 @@ Um passo por ecrã, com a linguagem da retrospectiva. Cada passo grava pelos hoo
 | `StepBanish` | client | `guided-step.css` | `mg-step-banish` | nome do banimento + "Feito" grande |
 | `StepCheck` | client | `guided-step.css` | `mg-step-check`, `__toggle--on` | ícone grande, pergunta e botão de alternar; ritual sugerido (`RitualTodayCard`) quando existe |
 | `StepScale` | client | `guided-step.css` | `mg-step-scale` | as 5 carinhas do diário (`MoodScale`) e a nota opcional do "como acordou" |
-| `StepBodyChecks` | client | `guided-step.css` | `mg-step-body` | 3 checks grandes; com `body-pro`, "Abrir o Foco no corpo" |
-| `StepWeight` | client | `guided-step.css` | `mg-step-weight` | peso da semana (`WeightInput`) ou, com `body-pro` e pesagens, a média só de leitura; também o peso do dia no fim da manhã (`dailyWeight`, body-pro + consentimento), gravado no registo diário do peso |
+| `StepBodyChecks` | client | `guided-step.css` | `mg-step-body` | 3 checks grandes (água, treino, alongamento) |
 | `StepWord` | client | `guided-step.css` | `mg-step-word` | palavra do ano numa linha em tipografia grande |
 | `StepClosing` | client | `guided-step.css` | `mg-step-closing` | brilho dourado, título, o que ficou feito, Glow ganho (`RecapCountUp`), próximo fluxo sugerido e "Voltar"; `lead` opcional (`__lead`, `__lead-title`): ao domingo e no dia 1, no fim da manhã, "E a semana/o mês que passou?" com o botão para a retrospectiva (e a reflexão no fim) |
-| `GuidedStartCard` | server | `guided-start.css` | `mg-guided-start`, `--morning`, `--body`, `--night` | no Hoje, abaixo do `DailySkyCard`: o fluxo sugerido (`suggestDayFlow`; na madrugada, a Noite de ontem por fazer, `earlyHoursSuggestion`); some com tudo feito ou com o onboarding guiado activo; com o Foco no corpo (`body-pro`), o destaque do Corpo abre os treinos (`/body`) em vez do passo a passo (que continua no ícone da secção Corpo) |
+| `GuidedStartCard` | server | `guided-start.css` | `mg-guided-start`, `--morning`, `--body`, `--night` | no Hoje, abaixo do `DailySkyCard`: o fluxo sugerido (`suggestDayFlow`; na madrugada, a Noite de ontem por fazer, `earlyHoursSuggestion`); some com tudo feito ou com o onboarding guiado activo |
 | `GuidedSectionButton` | client | `guided-start.css` | `mg-guided-btn` | ícone "passo a passo" ao lado do título das secções Manhã, Corpo e Noite, e botão no cabeçalho da Semana, Mês e Ano |
 | `GuidedAutoOpen` | client | — | — | com `guidedAutoOpen` (ligado por defeito), ao entrar no Hoje abre a Manhã passo a passo na primeira abertura do dia (a partir das 06:00, ou da hora do aviso da manhã se for mais cedo) e a Noite a partir da hora do aviso da noite, se estiverem por fazer; na madrugada abre a Noite de ontem, se ficou por fazer (`autoOpenTarget`); nunca o Corpo; uma vez por fluxo e dia (`GuidedRun`), abaixo das outras prioridades |
 | `GuidedSettings` | client | `guided-start.css` | — | definições → Diário: "Abrir o Hoje no modo guiado" |

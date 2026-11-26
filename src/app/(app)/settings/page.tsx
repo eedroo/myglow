@@ -19,7 +19,6 @@ import { ChangeEmailForm } from '@/components/account/ChangeEmailForm';
 import { ChangePasswordForm } from '@/components/account/ChangePasswordForm';
 import { ResendVerificationButton } from '@/components/account/ResendVerificationButton';
 import { WellbeingConsentCard } from '@/components/account/WellbeingConsentCard';
-import { BodyGuideCard } from '@/components/body/BodyGuideCard';
 import { GuidedSettings } from '@/components/guided/GuidedSettings';
 import { UnlockAllDialog } from '@/components/journey-path/UnlockAllDialog';
 import { DeleteAccountDialog } from '@/components/account/DeleteAccountDialog';
@@ -254,8 +253,6 @@ export default async function SettingsPage() {
             consentedOn={guideConsentedOn}
             activateHref={`/guide/week/${previousWeekPeriod(todayInTz(user.timezone)).key}`}
           />
-          {/* F17: o Guia a ler também o corpo (body-pro, com o Guia e o bem-estar autorizados). */}
-          {entitlements.features['body-pro'] && guideConsentedOn && user.wellbeingConsentAt && <BodyGuideCard enabled={user.guideIncludeBody} />}
         </GlassCard>
       )}
 

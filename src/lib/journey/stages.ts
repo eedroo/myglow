@@ -33,7 +33,7 @@ export const STAGES: StageDef[] = [
   {
     stage: 1,
     unlockId: null,
-    sections: ['intention', 'gratitude', 'mood', 'weekIntention', 'weekWeight', 'weekReflection'],
+    sections: ['intention', 'gratitude', 'mood', 'weekIntention', 'weekReflection'],
     requirement: { days: 3, test: (e) => filled(e.intention) && filled(e.gratitude) },
     lessonLink: null,
   },
@@ -68,7 +68,7 @@ export const STAGES: StageDef[] = [
 ];
 
 /** Secções fora da jornada: a leitura do dia e a pesagem (Foco no corpo) estão sempre disponíveis. */
-export const ALWAYS_SECTIONS: SectionKey[] = ['reading', 'nightReading', 'dailyWeight'];
+export const ALWAYS_SECTIONS: SectionKey[] = ['reading', 'nightReading'];
 
 /** Secções do Mês e do Ano (abrem com o planner). */
 export const PLANNER_SECTIONS: Record<PlannerKey, SectionKey[]> = {

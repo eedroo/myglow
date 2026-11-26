@@ -32,7 +32,6 @@
         { "id": "intro", "icon": "sparkles", "title": "Novo passo: o corpo", "text": "O corpo é onde a sua magia acontece. Cuidar dele também é prática." },
         { "id": "three", "icon": "water-drop", "title": "Três cuidados", "text": "Água, alongamento e movimento. Marque ao longo do dia, conforme for fazendo." },
         { "id": "gentle", "icon": "star", "title": "Sem metas de desempenho", "text": "Aqui conta cuidar, não bater números." },
-        { "id": "focus", "icon": "dumbbell", "title": "O seu Foco no corpo", "text": "Toque em \"Foco no meu corpo\" para montar treinos, registrar séries e acompanhar a sua evolução.", "only": "body-pro" },
         { "id": "try", "icon": "sparkles", "title": "Experimente hoje", "text": "Um copo de água já conta. Comece pelo que der." }
       ],
       "tryLabel": "Cuidar do corpo",

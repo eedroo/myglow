@@ -89,18 +89,6 @@ export async function requestGuide(kind: Kind, periodKey: string): Promise<Guide
   return { ok: true };
 }
 
-/** "Ler de novo com o que escrevi depois" (uma vez por período; a geração confirma). */
-export async function regenerateGuide(kind: Kind, periodKey: string): Promise<GuideActionResult> {
-  const userId = await session();
-  if (!userId) return { ok: false, error: 'common.errors.unauthorized' };
-  const period = parsePeriod(kind, periodKey);
-  if (!period || !(await guideGate(userId, period.kind, period.key))) return { ok: false, error: 'common.errors.generic' };
-  if (!(await allowGuideRequest(userId))) return { ok: false, error: 'guide.errors.rateLimited' };
-  // Sem relatório o ecrã volta a "a preparar" até a nova leitura chegar.
-  await sendSafely([event(userId, period.kind, period.key, true)]);
-  return { ok: true };
-}
-
 export async function markGuideRead(kind: Kind, periodKey: string): Promise<GuideActionResult> {
   const userId = await session();
   if (!userId) return { ok: false, error: 'common.errors.unauthorized' };

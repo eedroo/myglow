@@ -2,12 +2,8 @@ import 'server-only';
 import type { GuideStatus, RecapKind } from '@prisma/client';
 import { db } from '@/lib/db';
 import { getEntitlements } from '@/lib/entitlements/server';
-import { recapPeriod } from '@/lib/recap/period';
 import { hasGuideConsent } from './consent';
-import { MAX_REGENERATIONS } from './generate';
-import { buildGuideInput, inputHash } from './input';
 import { guideReportSchema, type GuideReportPayload } from './schema';
-import { loadGuideData } from './server';
 
 /** Leituras do Guia para as páginas (F14). Só lêem: a geração é sempre em Inngest. */
 export type GuideState =
@@ -17,7 +13,7 @@ export type GuideState =
   | { status: 'insufficient' }
   | { status: 'support' }
   | { status: 'failed' }
-  | { status: 'ready'; report: GuideReportPayload; generatedAt: string; canRegenerate: boolean; rating: number | null };
+  | { status: 'ready'; report: GuideReportPayload; generatedAt: string; rating: number | null };
 
 export async function getGuideState(userId: string, kind: RecapKind, periodKey: string): Promise<GuideState> {
   const [ent, user] = await Promise.all([
@@ -38,13 +34,7 @@ export async function getGuideState(userId: string, kind: RecapKind, periodKey: 
   const parsed = guideReportSchema.safeParse(row.payload);
   if (!parsed.success) return { status: 'failed' };
 
-  // "Ler de novo" só se ainda há regeneração e se a pessoa escreveu algo novo desde a leitura.
-  let canRegenerate = false;
-  if (row.regenerations < MAX_REGENERATIONS) {
-    const data = await loadGuideData(userId, recapPeriod(kind, periodKey));
-    canRegenerate = !!data && inputHash(buildGuideInput(data.raw, { hasWellbeingConsent: data.hasWellbeingConsent, available: data.available })) !== row.inputHash;
-  }
-  return { status: 'ready', report: parsed.data, generatedAt: row.generatedAt.toISOString(), canRegenerate, rating: row.rating };
+  return { status: 'ready', report: parsed.data, generatedAt: row.generatedAt.toISOString(), rating: row.rating };
 }
 
 /** Estado curto (sem ler o diário), para os cartões de entrada. */

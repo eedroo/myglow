@@ -11,7 +11,6 @@ import { GuideInsufficient } from './GuideInsufficient';
 import { GuideSupport } from './GuideSupport';
 import { GuideReportView } from './GuideReportView';
 import { GuideFeedback } from './GuideFeedback';
-import { GuideRegenerate } from './GuideRegenerate';
 import { GuideMarkRead } from './GuideMarkRead';
 import { GuideNextPlan } from './GuideNextPlan';
 
@@ -51,7 +50,6 @@ export async function GuidePage({ userId, period, timezone }: { userId: string; 
           <GuideMarkRead kind={period.kind} periodKey={period.key} />
           <GuideReportView report={state.report} locale={locale} />
           <GuideFeedback kind={period.kind} periodKey={period.key} initial={state.rating} />
-          {state.canRegenerate && <GuideRegenerate kind={period.kind} periodKey={period.key} generatedAt={state.generatedAt} />}
         </>
       )}
       {/* Retrospectiva → Guia → planear o período seguinte. */}

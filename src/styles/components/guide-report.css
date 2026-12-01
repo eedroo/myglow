@@ -108,8 +108,7 @@
   color: var(--guide-accent);
 }
 
-.mg-guide-feedback,
-.mg-guide-regen {
+.mg-guide-feedback {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

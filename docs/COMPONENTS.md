@@ -532,7 +532,6 @@ Leitura escrita, semanal e mensal, feita por IA a partir do diário: a primeira 
 | `GuideMarkRead` | client | — | — | marca a leitura como lida ao aparecer (`markGuideRead`) |
 | `GuideRetry` | client | `guide-consent.css` | `mg-guide-consent__note` | no estado "escreva mais": pedir de novo depois de escrever (`requestGuide`) |
 | `GuideFeedback` | client | `guide-report.css` | `mg-guide-feedback` | "Esta leitura ajudou?" com ícones de linha (polegar) → `rateGuide` |
-| `GuideRegenerate` | client | `guide-report.css` | `mg-guide-regen` | "Ler de novo com o que escrevi depois" (só com `canRegenerate`) → `regenerateGuide`, depois espera pela leitura nova |
 | `GuideEntryCard` | server | `guide-entry.css` | `mg-guide-entry`, `__icon`, `__text`, `__title`, `__status` | cartão compacto na Semana e no Mês, ao lado do `RecapEntryCard`, só para quem tem acesso: pronto, a preparar ou activar + link |
 | `GuideHistory` | server | `guide-history.css` | `mg-guide-history`, `__item`, `__unread` | lista em `/profile/guide`: período, tipo, estado, lido ou por ler |
 | `GuideSettings` | client | `guide-consent.css` | `mg-guide-consent` | secção das definições (só com acesso): estado do consentimento, desligar e "Apagar todas as leituras" → `withdrawGuideConsent`; sem consentimento, link para activar |

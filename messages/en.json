@@ -1848,9 +1848,6 @@
       "no": "It didn't help",
       "thanks": "Thanks for letting us know."
     },
-    "regen": {
-      "button": "Read again with what I wrote since"
-    },
     "entry": {
       "titleWeek": "{name} for the week",
       "titleMonth": "{name} for the month",

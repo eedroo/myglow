@@ -22,11 +22,19 @@ async function Evidence({ dates, locale }: { dates: DateISO[]; locale: AppLocale
 }
 
 /** A leitura do Guia. Os estados das áreas não têm cores de bom/mau. */
-export async function GuideReportView({ report, locale }: { report: GuideReportPayload; locale: AppLocale }) {
+export async function GuideReportView({ report, locale, kind }: { report: GuideReportPayload; locale: AppLocale; kind: 'WEEK' | 'MONTH' }) {
+  const period = kind === 'WEEK' ? 'week' : 'month';
   const [t, tp] = await Promise.all([getTranslations('guide.report'), getTranslations('projects.areas')]);
   return (
     <div className="mg-guide-report">
       <p className="mg-guide-report__opening">{report.opening}</p>
+
+      {report.comparison && (
+        <section className="mg-guide-report__section" aria-labelledby="guide-comparison">
+          <h2 id="guide-comparison" className="mg-guide-report__heading">{t(`comparison.${period}`)}</h2>
+          <p className="mg-guide-report__item-text">{report.comparison}</p>
+        </section>
+      )}
 
       <section className="mg-guide-report__section" aria-labelledby="guide-continue">
         <h2 id="guide-continue" className="mg-guide-report__heading">{t('continue')}</h2>
@@ -99,6 +107,21 @@ export async function GuideReportView({ report, locale }: { report: GuideReportP
           ))}
         </ol>
       </section>
+
+      {report.next && report.next.length > 0 && (
+        <section className="mg-guide-report__section" aria-labelledby="guide-next">
+          <h2 id="guide-next" className="mg-guide-report__heading">{t(`next.${period}`)}</h2>
+          <ol className="mg-guide-report__list">
+            {report.next.map((n) => (
+              <li key={n.title} className="mg-guide-report__item">
+                <span className="mg-guide-report__status">{n.target}</span>
+                <h3 className="mg-guide-report__item-title">{n.title}</h3>
+                <p className="mg-guide-report__item-text">{n.why}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <p className="mg-guide-report__encouragement">{report.encouragement}</p>
     </div>

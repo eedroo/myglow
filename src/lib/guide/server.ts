@@ -9,7 +9,9 @@ import { computePeriodStats } from '@/lib/stats/period';
 import { getMoonEvents } from '@/lib/astro/moonCalendar';
 import { dbToAppLocale } from '@/i18n/locales';
 import type { RecapPeriod } from '@/lib/recap/period';
-import type { RawGuideData, RawPeriodText } from './input';
+import { guideNumbers, type GuideNumbers, type RawGuideData, type RawPeriodText } from './input';
+import type { PeriodStats } from '@/lib/stats/period';
+import type { DateISO } from '@/lib/dates';
 import { guideReportSchema } from './schema';
 import { getEntitlements } from '@/lib/entitlements/server';
 import { addDays } from '@/lib/dates';
@@ -27,6 +29,38 @@ export interface GuideData {
 
 const prevKey = (p: RecapPeriod) => (p.kind === 'WEEK' ? p.prev.from : p.prev.from.slice(0, 7));
 
+/** Só números de um período (sem nenhum texto do diário): estatísticas, Glow e lições. */
+async function periodNumbersRaw(
+  userId: string,
+  from: DateISO,
+  to: DateISO,
+  tz: string,
+  wellbeing: boolean,
+): Promise<{ stats: PeriodStats; glowEarned: number; lessons: number }> {
+  const [entries, xp, lessons] = await Promise.all([
+    db.dailyEntry.findMany({ where: { userId, date: { gte: toDbDate(from), lte: toDbDate(to) } }, select: { date: true, ...PROGRESS_SELECT } }),
+    db.xpEvent.aggregate({ where: { userId, periodStart: { gte: toDbDate(from), lte: toDbDate(to) } }, _sum: { points: true } }),
+    db.lessonProgress.count({ where: { userId, completedAt: { gte: dayBoundsUtc(from, tz).start, lt: dayBoundsUtc(to, tz).end } } }),
+  ]);
+  const list = entries.map((e) => ({ ...e, date: fromDbDate(e.date) }));
+  return { stats: computePeriodStats({ from, to, today: to, entries: list, wellbeing }), glowEarned: xp._sum.points ?? 0, lessons };
+}
+
+/** Para o ecrã do Guia: os números do período e do anterior, calculados pela app (a IA nunca dá números). */
+export async function loadGuideNumbers(userId: string, period: RecapPeriod): Promise<{ current: GuideNumbers; previous: GuideNumbers } | null> {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { timezone: true, wellbeingConsentAt: true } });
+  if (!user) return null;
+  const wellbeing = !!user.wellbeingConsentAt;
+  const [cur, prev] = await Promise.all([
+    periodNumbersRaw(userId, period.from, period.to, user.timezone, wellbeing),
+    periodNumbersRaw(userId, period.prev.from, period.prev.to, user.timezone, wellbeing),
+  ]);
+  return {
+    current: guideNumbers(cur.stats, cur.glowEarned, cur.lessons, wellbeing),
+    previous: guideNumbers(prev.stats, prev.glowEarned, prev.lessons, wellbeing),
+  };
+}
+
 export async function loadGuideData(userId: string, period: RecapPeriod): Promise<GuideData | null> {
   const user = await db.user.findUnique({ where: { id: userId }, select: { locale: true, timezone: true, wellbeingConsentAt: true } });
   if (!user) return null;
@@ -37,7 +71,7 @@ export async function loadGuideData(userId: string, period: RecapPeriod): Promis
   const isWeek = period.kind === 'WEEK';
   const weekStarts = isWeek ? [period.from] : weeksOfMonth(parseMonthKey(period.key).year, parseMonthKey(period.key).month);
 
-  const [entries, weeks, projects, month, xp, lessons, previous] = await Promise.all([
+  const [entries, weeks, projects, month, xp, lessons, previous, prevNumbers] = await Promise.all([
     db.dailyEntry.findMany({ where: { userId, date: { gte: fromDb, lte: toDb } }, select: { date: true, ...PROGRESS_SELECT } }),
     db.week.findMany({
       where: { userId, startDate: { in: weekStarts.map(toDbDate) } },
@@ -64,6 +98,7 @@ export async function loadGuideData(userId: string, period: RecapPeriod): Promis
       where: { userId_kind_periodKey: { userId, kind: period.kind, periodKey: prevKey(period) } },
       select: { status: true, payload: true },
     }),
+    periodNumbersRaw(userId, period.prev.from, period.prev.to, tz, wellbeing),
   ]);
 
   const list = entries.map((e) => ({ ...e, date: fromDbDate(e.date) }));
@@ -97,6 +132,8 @@ export async function loadGuideData(userId: string, period: RecapPeriod): Promis
     lessons,
     moonEvents: getMoonEvents(period.from, period.to, tz),
     ...(prevPayload?.success ? { previousFocuses: prevPayload.data.focuses.map((f) => f.title) } : {}),
+    // Só números do período anterior (nenhum texto), para a comparação e as metas do seguinte.
+    previous: prevNumbers,
   };
   const available = await loadJourney(userId).then((j) => j.sections).catch(() => undefined);
   return { raw, hasWellbeingConsent: wellbeing, available };

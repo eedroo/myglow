@@ -11,7 +11,7 @@ import { isEnded, recapPeriod, type RecapPeriod } from '@/lib/recap/period';
 import { buildGuideInput, inputHash, isSufficient } from './input';
 import { buildGuideMessages, GUIDE_PROMPT_VERSION } from './prompt';
 import { detectDistress } from './safety';
-import { guideReportSchema } from './schema';
+import { guideGenerationSchema } from './schema';
 import { normalize, validateGuideReport } from './validate';
 import { loadGuideData } from './server';
 
@@ -114,13 +114,13 @@ export async function generateGuideReport(
   const tokens = { input: 0, output: 0 };
 
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await completeJson({ model, name: 'guide_report', schema: guideReportSchema, messages, maxTokens: GUIDE_MAX_OUTPUT_TOKENS });
+    const res = await completeJson({ model, name: 'guide_report', schema: guideGenerationSchema, messages, maxTokens: GUIDE_MAX_OUTPUT_TOKENS });
     tokens.input += res.usage.input;
     tokens.output += res.usage.output;
     // O modelo leu sinais de sofrimento sério: descarta-se a resposta, seja qual for.
     if (distressFlag(res.data)) return save(userId, period, { ...base, status: 'SUPPORT', model, tokens });
 
-    const parsed = guideReportSchema.safeParse(res.data);
+    const parsed = guideGenerationSchema.safeParse(res.data);
     const check = parsed.success ? validateGuideReport(parsed.data, input) : null;
     if (parsed.success && check?.ok) {
       const payload = normalize(parsed.data) as unknown as Prisma.InputJsonValue;

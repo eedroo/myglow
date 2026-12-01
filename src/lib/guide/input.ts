@@ -42,6 +42,18 @@ export interface GuidePeriodText {
   projects: Partial<Record<ProjectArea, string>>; // metas/intenções por área
 }
 
+/** Números de um período (calculados pela app, nunca pela IA). */
+export type GuideNumbers = {
+  daysElapsed: number;
+  daysTouched: number;
+  daysComplete: number;
+  bestStreak: number;
+  habits: Record<string, { done: number; of: number }>;
+  glowEarned: number;
+  lessons: number;
+  wellbeing?: { avgMood: number | null; avgWakeMood: number | null; sleepGoal: { done: number; of: number } }; // só com consentimento
+};
+
 export interface GuideInput {
   kind: 'WEEK' | 'MONTH';
   locale: AppLocale;
@@ -50,16 +62,9 @@ export interface GuideInput {
   period: GuidePeriodText;
   weeks?: (GuidePeriodText & { start: DateISO })[]; // MONTH: as semanas do mês
   days: GuideDayInput[];
-  numbers: {
-    daysElapsed: number;
-    daysTouched: number;
-    daysComplete: number;
-    bestStreak: number;
-    habits: Record<string, { done: number; of: number }>;
-    glowEarned: number;
-    lessons: number;
-    wellbeing?: { avgMood: number | null; avgWakeMood: number | null; sleepGoal: { done: number; of: number } }; // só com consentimento
-  };
+  numbers: GuideNumbers;
+  /** Os mesmos números do período anterior (semana ou mês antes), para comparar. */
+  previousNumbers?: GuideNumbers;
   sky: { moonEvents: { type: string; date: DateISO; sign: string }[] }; // contexto leve, calculado pela app
   previousFocuses?: string[]; // títulos dos 3 focos do relatório anterior, se existir
 }
@@ -86,6 +91,23 @@ export interface RawGuideData {
   lessons: number;
   moonEvents: MoonEvent[];
   previousFocuses?: string[];
+  /** O período anterior (mesma duração), só números. */
+  previous?: { stats: PeriodStats; glowEarned: number; lessons: number };
+}
+
+/** Números de um período a partir das estatísticas (o sono e o humor só com consentimento). */
+export function guideNumbers(s: PeriodStats, glowEarned: number, lessons: number, wellbeing: boolean): GuideNumbers {
+  const { sleepGoal, ...habits } = s.habits;
+  return {
+    daysElapsed: s.daysElapsed,
+    daysTouched: s.daysTouched,
+    daysComplete: s.daysComplete,
+    bestStreak: s.bestStreak,
+    habits,
+    glowEarned,
+    lessons,
+    ...(wellbeing && { wellbeing: { avgMood: s.avgMood, avgWakeMood: s.avgWakeMood, sleepGoal } }),
+  };
 }
 
 const EMAIL_RE = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu;
@@ -172,8 +194,6 @@ export function buildGuideInput(
     if (day.level !== 'empty' || hasHabit || TEXT_FIELDS.some((f) => day[f])) days.push(day);
   }
 
-  const s = raw.stats;
-  const { sleepGoal, ...habits } = s.habits;
   const input: GuideInput = {
     kind: raw.kind,
     locale: raw.locale,
@@ -182,16 +202,8 @@ export function buildGuideInput(
     period: periodText(raw.period),
     ...(raw.weeks && { weeks: raw.weeks.map((w) => ({ start: w.start, ...periodText(w) })) }),
     days,
-    numbers: {
-      daysElapsed: s.daysElapsed,
-      daysTouched: s.daysTouched,
-      daysComplete: s.daysComplete,
-      bestStreak: s.bestStreak,
-      habits,
-      glowEarned: raw.glowEarned,
-      lessons: raw.lessons,
-      ...(wellbeing && { wellbeing: { avgMood: s.avgMood, avgWakeMood: s.avgWakeMood, sleepGoal } }),
-    },
+    numbers: guideNumbers(raw.stats, raw.glowEarned, raw.lessons, wellbeing),
+    ...(raw.previous && { previousNumbers: guideNumbers(raw.previous.stats, raw.previous.glowEarned, raw.previous.lessons, wellbeing) }),
     sky: { moonEvents: raw.moonEvents.map((m) => ({ type: m.phase, date: m.date, sign: m.sign })) },
     ...(raw.previousFocuses?.length && { previousFocuses: raw.previousFocuses.slice(0, 3) }),
   };

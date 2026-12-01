@@ -42,4 +42,10 @@ export const validReport: GuideReportPayload = {
   ],
   encouragement: 'Cada pequeno cuidado conta. A sua luz cresce com a constância, não com a perfeição.',
   safety: { distress: false },
+  comparison: 'Registou 5 dias contra 3 na semana anterior. A água subiu de 2 para 4 dias e o ritual da noite ficou igual.',
+  next: [
+    { title: 'Ritual da manhã', target: '4 de 7 dias com o ritual da manhã', why: 'Nos dias com ritual a intenção ficou mais clara.' },
+    { title: 'Água', target: '5 de 7 dias com água', why: 'Já subiu esta semana; mais um dia consolida.' },
+    { title: 'Uma lição', target: '1 lição do Grimório', why: 'Alimenta a prática sem pesar.' },
+  ],
 };

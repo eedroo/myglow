@@ -33,6 +33,12 @@
   color: var(--text-muted);
 }
 
+.mg-guide__view {
+  align-self: flex-start;
+  font-size: var(--text-sm);
+  color: var(--guide-accent);
+}
+
 /* GuideNextPlan: no fim da leitura, planear o período seguinte */
 .mg-guide-next {
   display: flex;

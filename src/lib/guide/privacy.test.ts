@@ -66,7 +66,7 @@ vi.mock('@/lib/db', () => ({
 const { loadGuideData } = await import('./server');
 const { buildGuideInput } = await import('./input');
 const { buildGuideMessages } = await import('./prompt');
-const { guideReportSchema } = await import('./schema');
+const { guideGenerationSchema } = await import('./schema');
 
 async function messages(): Promise<string> {
   const data = await loadGuideData('u1', weekRecapPeriod('2026-10-18'));
@@ -112,6 +112,6 @@ describe('privacidade do Guia', () => {
   });
 
   it('o esquema de saída serve para saída estruturada estrita', () => {
-    expect(() => zodResponseFormat(wireSchema(guideReportSchema), 'guide_report')).not.toThrow();
+    expect(() => zodResponseFormat(wireSchema(guideGenerationSchema), 'guide_report')).not.toThrow();
   });
 });

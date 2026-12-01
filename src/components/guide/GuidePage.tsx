@@ -13,9 +13,12 @@ import { GuideReportView } from './GuideReportView';
 import { GuideFeedback } from './GuideFeedback';
 import { GuideMarkRead } from './GuideMarkRead';
 import { GuideNextPlan } from './GuideNextPlan';
+import { GuideStory } from './GuideStory';
+import Link from 'next/link';
+import { loadGuideNumbers } from '@/lib/guide/server';
 
 /** Uma leitura do Guia: cabeçalho e corpo conforme o estado (o acesso já foi verificado pela rota). */
-export async function GuidePage({ userId, period, timezone }: { userId: string; period: RecapPeriod; timezone: string }) {
+export async function GuidePage({ userId, period, timezone, view }: { userId: string; period: RecapPeriod; timezone: string; view?: 'text' }) {
   const [t, rawLocale, state] = await Promise.all([getTranslations('guide'), getLocale(), getGuideState(userId, period.kind, period.key)]);
   const locale = isAppLocale(rawLocale) ? rawLocale : 'pt-PT';
   const name = t('name');
@@ -23,6 +26,28 @@ export async function GuidePage({ userId, period, timezone }: { userId: string; 
   const label = isWeek
     ? t('header.week', { range: formatDateRange(period.from, period.to, locale) })
     : t('header.month', { month: formatMonthYear(parseMonthKey(period.key).year, parseMonthKey(period.key).month, locale) });
+
+  const basePath = `/guide/${isWeek ? 'week' : 'month'}/${period.key}`;
+
+  // Pronta: a leitura abre em slides; o texto fica em `?view=text` (e é para lá que fechar leva).
+  if (state.status === 'ready' && view !== 'text') {
+    const numbers = await loadGuideNumbers(userId, period);
+    return (
+      <>
+        <GuideMarkRead kind={period.kind} periodKey={period.key} />
+        <GuideStory
+          kind={period.kind}
+          report={state.report}
+          numbers={numbers}
+          locale={locale}
+          eyebrow={label}
+          textHref={`${basePath}?view=text`}
+          feedback={<GuideFeedback kind={period.kind} periodKey={period.key} initial={state.rating} />}
+          nextPlan={<GuideNextPlan userId={userId} period={period} />}
+        />
+      </>
+    );
+  }
 
   return (
     <article className="mg-guide">
@@ -33,6 +58,11 @@ export async function GuidePage({ userId, period, timezone }: { userId: string; 
           <span className="mg-guide__meta">
             {t('header.generated', { date: formatLongDate(todayInTz(timezone, new Date(state.generatedAt)), locale) })}
           </span>
+        )}
+        {state.status === 'ready' && (
+          <Link href={basePath} className="mg-guide__view">
+            {t('story.storyView')}
+          </Link>
         )}
       </header>
 
@@ -48,7 +78,7 @@ export async function GuidePage({ userId, period, timezone }: { userId: string; 
       {state.status === 'ready' && (
         <>
           <GuideMarkRead kind={period.kind} periodKey={period.key} />
-          <GuideReportView report={state.report} locale={locale} />
+          <GuideReportView report={state.report} locale={locale} kind={period.kind} />
           <GuideFeedback kind={period.kind} periodKey={period.key} initial={state.rating} />
         </>
       )}

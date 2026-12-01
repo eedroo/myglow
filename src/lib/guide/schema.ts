@@ -9,7 +9,7 @@ export const evidenceSchema = z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).m
 
 const areaSchema = z.enum(PROJECT_AREAS as [(typeof PROJECT_AREAS)[number], ...(typeof PROJECT_AREAS)[number][]]);
 
-export const guideReportSchema = z.object({
+const baseSchema = z.object({
   opening: z.string().min(40).max(320),
   continue: z.array(z.object({ title: z.string().max(60), detail: z.string().max(260), evidence: evidenceSchema })).min(1).max(3),
   improve: z.array(z.object({ title: z.string().max(60), detail: z.string().max(260), evidence: evidenceSchema })).min(1).max(3),
@@ -21,6 +21,16 @@ export const guideReportSchema = z.object({
   encouragement: z.string().min(40).max(320),
   safety: z.object({ distress: z.boolean() }), // o modelo marca true se ler sinais de sofrimento sério
 });
+
+/** Comparação com o período anterior (números do input) e 3 metas pequenas e mensuráveis para o período seguinte. */
+const comparisonSchema = z.string().min(40).max(400);
+const nextSchema = z.array(z.object({ title: z.string().max(60), target: z.string().max(90), why: z.string().max(200) })).length(3);
+
+/** Geração (desde a versão 2 do prompt): a comparação e as metas são obrigatórias. */
+export const guideGenerationSchema = baseSchema.extend({ comparison: comparisonSchema, next: nextSchema });
+
+/** Leitura: as leituras antigas (versão 1) não têm comparação nem metas. */
+export const guideReportSchema = baseSchema.extend({ comparison: comparisonSchema.optional(), next: nextSchema.optional() });
 
 export type GuideReportPayload = z.infer<typeof guideReportSchema>;
 export type GuideAreaStatus = GuideReportPayload['areas'][number]['status'];

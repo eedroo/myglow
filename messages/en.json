@@ -1781,6 +1781,35 @@
     }
   },
   "guide": {
+    "story": {
+      "label": "{name} reading",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "numbers": {
+        "week": "Your week in numbers",
+        "month": "Your month in numbers"
+      },
+      "count": "{done} of {of}",
+      "closing": "Until the next reading",
+      "textView": "Read as text",
+      "storyView": "View as a story",
+      "rows": {
+        "daysTouched": "Days logged",
+        "daysComplete": "Complete days",
+        "bestStreak": "Longest streak",
+        "morningRitual": "Morning ritual",
+        "nightRitual": "Night ritual",
+        "banish": "Banishings",
+        "stretch": "Stretching",
+        "workout": "Workout",
+        "water": "Water",
+        "sleepGoal": "Sleep goal",
+        "avgMood": "Average mood",
+        "glow": "Glow",
+        "lessons": "Grimoire lessons"
+      }
+    },
     "next": {
       "plannedText": "Your next step is already planned. Take a look before you begin?",
       "openMonth": "Open {month}",
@@ -1843,6 +1872,14 @@
       }
     },
     "report": {
+      "next": {
+        "week": "For next week",
+        "month": "For next month"
+      },
+      "comparison": {
+        "week": "Compared with last week",
+        "month": "Compared with last month"
+      },
       "continue": "Keep going",
       "improve": "Could improve",
       "patterns": "Patterns",

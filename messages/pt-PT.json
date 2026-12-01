@@ -1781,6 +1781,35 @@
     }
   },
   "guide": {
+    "story": {
+      "label": "Leitura do {name}",
+      "close": "Fechar",
+      "prev": "Anterior",
+      "next": "Seguinte",
+      "numbers": {
+        "week": "A tua semana em números",
+        "month": "O teu mês em números"
+      },
+      "count": "{done} de {of}",
+      "closing": "Até à próxima leitura",
+      "textView": "Ver em texto",
+      "storyView": "Ver como história",
+      "rows": {
+        "daysTouched": "Dias com registo",
+        "daysComplete": "Dias completos",
+        "bestStreak": "Maior sequência",
+        "morningRitual": "Ritual da manhã",
+        "nightRitual": "Ritual da noite",
+        "banish": "Banimentos",
+        "stretch": "Alongamento",
+        "workout": "Treino",
+        "water": "Água",
+        "sleepGoal": "Meta de sono",
+        "avgMood": "Humor em média",
+        "glow": "Glow",
+        "lessons": "Lições do Grimório"
+      }
+    },
     "next": {
       "plannedText": "O próximo passo já está planeado. Que tal dar uma vista de olhos antes de começar?",
       "openMonth": "Abrir {month}",
@@ -1843,6 +1872,14 @@
       }
     },
     "report": {
+      "next": {
+        "week": "Para a próxima semana",
+        "month": "Para o próximo mês"
+      },
+      "comparison": {
+        "week": "Comparado com a semana passada",
+        "month": "Comparado com o mês passado"
+      },
       "continue": "Continua",
       "improve": "Podes melhorar",
       "patterns": "Padrões",

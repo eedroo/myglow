@@ -10,6 +10,7 @@ import { GuidePage } from '@/components/guide/GuidePage';
 
 interface GuideRouteProps {
   params: { kind: string; key: string };
+  searchParams: { view?: string };
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Leitura do Guia de uma semana ('YYYY-MM-DD', domingo) ou de um mês ('YYYY-MM') acabados. Sem acesso → 404. */
-export default async function GuideRoute({ params }: GuideRouteProps) {
+export default async function GuideRoute({ params, searchParams }: GuideRouteProps) {
   const session = await auth();
   if (!session?.user) redirect('/login');
   await requireFeature(session.user.id, 'guide');
@@ -35,5 +36,5 @@ export default async function GuideRoute({ params }: GuideRouteProps) {
   if (!user) redirect('/login');
   if (!isEnded(period, todayInTz(user.timezone))) redirect(kind === 'WEEK' ? '/week' : '/month');
 
-  return <GuidePage userId={session.user.id} period={period} timezone={user.timezone} />;
+  return <GuidePage userId={session.user.id} period={period} timezone={user.timezone} view={searchParams.view === 'text' ? 'text' : undefined} />;
 }

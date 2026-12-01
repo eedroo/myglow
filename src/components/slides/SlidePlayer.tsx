@@ -27,7 +27,9 @@ export interface SlidePlayerProps {
   onClose: () => void;
   closeLabel: string;
   label: string;
-  theme?: 'recap' | 'guided';
+  theme?: 'recap' | 'guided' | 'guide';
+  /** Camada decorativa por trás dos slides (ex.: a aurora do Guia). */
+  backdrop?: ReactNode;
   className?: string;
   /** Antes de avançar pelo rodapé (ex.: gravar o texto já, sem esperar pelo debounce). */
   onBeforeAdvance?: () => Promise<void> | void;
@@ -53,6 +55,7 @@ export function SlidePlayer({
   className,
   onBeforeAdvance,
   labels,
+  backdrop,
 }: SlidePlayerProps) {
   const [own, setOwn] = useState(initialIndex);
   const index = controlled ?? own;
@@ -162,6 +165,7 @@ export function SlidePlayer({
       aria-label={label}
       tabIndex={-1}
     >
+      {backdrop}
       <div className="mg-slides__top">
         <div className="mg-slides__bars" aria-hidden="true">
           {slides.map((s, i) => (

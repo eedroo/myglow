@@ -2,7 +2,7 @@ import type { AppLocale } from '@/i18n/locales';
 import type { GuideInput } from './input';
 
 /** Prompt do Guia (F14). O `system` vai em inglês; a resposta na língua e no tratamento da pessoa. */
-export const GUIDE_PROMPT_VERSION = 1;
+export const GUIDE_PROMPT_VERSION = 2; // 2: comparação com o período anterior e metas para o seguinte
 
 const VOICE: Record<AppLocale, string> = {
   'pt-PT':
@@ -30,6 +30,8 @@ export function buildGuideMessages(input: GuideInput): { system: string; user: s
     '- patterns: only patterns with evidence on 2 or more days; otherwise an empty list.',
     '- areas: only areas that have an intention or goal in "period.projects" (or in "weeks" for a month). Compare the intention with what the journal reports. status: aligned, partial or not_yet.',
     '- focuses: exactly 3, small and actionable, tied to the app (intention, ritual, banishing, body, Grimoire lessons). If "previousFocuses" exists, comment on the continuity.',
+    `- comparison: 1 to 3 sentences comparing "numbers" with "previousNumbers" (the previous ${period}, same length): what went up, what went down, what stayed. Quote the real numbers. No shame for a drop. If "previousNumbers" is missing, say this ${period} sets the starting point.`,
+    `- next: exactly 3 realistic targets for the next ${period}, each a small step from this ${period}'s numbers (for example one or two more days, never a big jump). "target" is short and measurable (for example "5 of 7 days with the morning ritual"); "why" says in one sentence why it matters, based on the journal. Tie them to the app (rituals, banishing, intention, gratitude, body checks, sleep goal, Grimoire lessons).`,
     '- encouragement: 1 or 2 warm sentences to close.',
     '',
     'LIMITS',

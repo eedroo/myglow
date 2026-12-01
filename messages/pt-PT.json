@@ -1652,6 +1652,20 @@
     "interestDone": "Combinado, avisamos-te."
   },
   "recap": {
+    "delta": {
+      "up": {
+        "week": "{n} face à semana passada",
+        "month": "{n} face ao mês passado"
+      },
+      "down": {
+        "week": "{n} face à semana passada",
+        "month": "{n} face ao mês passado"
+      },
+      "same": {
+        "week": "igual à semana passada",
+        "month": "igual ao mês passado"
+      }
+    },
     "meta": {
       "week": "Retrospectiva da semana",
       "month": "Retrospectiva do mês"

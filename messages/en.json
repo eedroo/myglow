@@ -1652,6 +1652,20 @@
     "interestDone": "Deal, we'll let you know."
   },
   "recap": {
+    "delta": {
+      "up": {
+        "week": "{n} vs last week",
+        "month": "{n} vs last month"
+      },
+      "down": {
+        "week": "{n} vs last week",
+        "month": "{n} vs last month"
+      },
+      "same": {
+        "week": "same as last week",
+        "month": "same as last month"
+      }
+    },
     "meta": {
       "week": "Week in review",
       "month": "Month in review"

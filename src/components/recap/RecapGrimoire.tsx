@@ -4,9 +4,10 @@ import { useTranslations } from 'next-intl';
 import { MagicIcon } from '@/components/ui/MagicIcon';
 import { RecapCountUp } from './RecapCountUp';
 import type { RecapSlideProps } from './RecapSlideView';
+import { RecapDelta } from './RecapDelta';
 
 /** Lições do Grimório e emblemas novos. */
-export function RecapGrimoire({ slide, locale, preload }: RecapSlideProps<'grimoire'>) {
+export function RecapGrimoire({ slide, kind, locale, preload }: RecapSlideProps<'grimoire'>) {
   const t = useTranslations('recap.grimoire');
   return (
     <div className="mg-recap-grimoire">
@@ -16,6 +17,7 @@ export function RecapGrimoire({ slide, locale, preload }: RecapSlideProps<'grimo
         <>
           <RecapCountUp value={slide.lessons} locale={locale} still={preload} />
           <p className="mg-recap-slide__text">{t('lessons', { n: slide.lessons })}</p>
+          <RecapDelta current={slide.lessons} prev={slide.prevLessons} kind={kind} locale={locale} />
         </>
       )}
       {slide.coursesCompleted.length > 0 && (

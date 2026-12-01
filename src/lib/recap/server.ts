@@ -84,7 +84,8 @@ export async function getRecapInput(userId: string, period: RecapPeriod): Promis
   const start = dayBoundsUtc(period.from, tz).start;
   const end = dayBoundsUtc(period.to, tz).end;
 
-  const [wellbeing, entitlements, entries, prevEntries, plan, earned, prevEarned, totalBefore, lessons, courses, t, journey] =
+  const prevStart = dayBoundsUtc(period.prev.from, tz).start;
+  const [wellbeing, entitlements, entries, prevEntries, plan, earned, prevEarned, totalBefore, lessons, courses, t, journey, prevLessons] =
     await Promise.all([
       hasWellbeingConsent(userId),
       getEntitlements(userId),
@@ -106,6 +107,7 @@ export async function getRecapInput(userId: string, period: RecapPeriod): Promis
       db.courseProgress.findMany({ where: { userId, completedAt: { gte: start, lt: end } }, select: { courseSlug: true } }),
       getTranslations('week'),
       getJourney(userId),
+      db.lessonProgress.count({ where: { userId, completedAt: { gte: prevStart, lt: start } } }),
     ]);
   // F19: dias e slides relativos ao que a jornada já abriu.
   const available = journey.sections;
@@ -167,7 +169,7 @@ export async function getRecapInput(userId: string, period: RecapPeriod): Promis
     dayLevels,
     dayIntentions,
     glow: { earned, prevEarned, totalBefore, totalAfter: totalBefore + earned },
-    grimoire: { lessons, coursesCompleted },
+    grimoire: { lessons, coursesCompleted, prevLessons },
     moonEvents: getMoonEvents(period.from, period.to, tz),
     skyEvents,
     retrogrades,

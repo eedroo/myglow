@@ -197,3 +197,23 @@
     transition: none;
   }
 }
+
+/* Comparação com o período anterior (RecapDelta) */
+.mg-recap-delta {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-recap-delta--up {
+  color: var(--success);
+}
+
+.mg-recap-list__nums {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  gap: 2px;
+}

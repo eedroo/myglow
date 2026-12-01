@@ -52,7 +52,7 @@ describe('buildRecap', () => {
   it('com consentimento: descanso; o corpo são só os 3 checks (sem peso)', () => {
     const s = buildRecap(input());
     expect(types(s)).toContain('rest');
-    expect(Object.keys(find(s, 'body') ?? {})).toEqual(['type', 'stretch', 'workout', 'water']);
+    expect(Object.keys(find(s, 'body') ?? {})).toEqual(['type', 'stretch', 'workout', 'water', 'prev']);
   });
 
   it('hábitos todos a 0: sem rituals', () => {
@@ -130,5 +130,21 @@ describe('nextPeriodKey', () => {
   it('semana → domingo seguinte; mês → mês seguinte (passa o ano)', () => {
     expect(nextPeriodKey(weekRecapPeriod('2026-10-25'))).toBe('2026-11-01');
     expect(nextPeriodKey(monthRecapPeriod('2026-12'))).toBe('2027-01');
+  });
+});
+
+describe('comparação com o período anterior', () => {
+  it('cada slide leva os números do período anterior; sem anterior, null', () => {
+    const prev = stats({ daysTouched: 2, daysComplete: 0, bestStreak: 1, avgMood: 3, avgWakeMood: 3, habits: habits({ water: 5, morningRitual: 1, sleepGoal: 2 }) });
+    const s = buildRecap(input({ prevStats: prev, glow: { earned: 40, prevEarned: 25, totalBefore: 100, totalAfter: 140 }, grimoire: { lessons: 2, coursesCompleted: [], prevLessons: 1 } }));
+    expect(find(s, 'days')?.prev).toEqual({ daysTouched: 2, daysComplete: 0, bestStreak: 1 });
+    expect(find(s, 'glow')?.prevEarned).toBe(25);
+    expect(find(s, 'rituals')?.prev).toMatchObject({ morningRitual: 1 });
+    expect(find(s, 'body')?.prev).toEqual({ stretch: 0, workout: 0, water: 5 });
+    expect(find(s, 'rest')?.prev).toEqual({ avgWakeMood: 3, avgMood: 3, sleepGoal: 2 });
+    expect(find(s, 'grimoire')?.prevLessons).toBe(1);
+    const none = buildRecap(input({ prevStats: null }));
+    expect(find(none, 'days')?.prev).toBeNull();
+    expect(find(none, 'body')?.prev).toBeNull();
   });
 });

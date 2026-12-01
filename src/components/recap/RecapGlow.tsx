@@ -6,6 +6,7 @@ import { LEVELS } from '@/lib/xp/levels';
 import type { MagicIconName } from '@/lib/icons';
 import { RecapCountUp } from './RecapCountUp';
 import type { RecapSlideProps } from './RecapSlideView';
+import { RecapDelta } from './RecapDelta';
 
 /** Glow ganho no período e a barra do nível. */
 export function RecapGlow({ slide, kind, locale, preload }: RecapSlideProps<'glow'>) {
@@ -17,9 +18,7 @@ export function RecapGlow({ slide, kind, locale, preload }: RecapSlideProps<'glo
       <RecapCountUp value={slide.earned} locale={locale} prefix="+" still={preload} />
       <h2 className="mg-recap-slide__title">{t('title', { n: slide.earned })}</h2>
       <p className="mg-recap-slide__text">{t('text')}</p>
-      {slide.moreThanPrev !== null && (
-        <p className="mg-recap-slide__more">{t(kind === 'WEEK' ? 'moreWeek' : 'moreMonth', { n: slide.moreThanPrev })}</p>
-      )}
+      <RecapDelta current={slide.earned} prev={slide.prevEarned} kind={kind} locale={locale} />
       <div className="mg-recap-glow__level">
         <MagicIcon name={`level-${slide.levelAfter}` as MagicIconName} size="md" decorative />
         <span>{tg(`${levelKey}.name`)}</span>

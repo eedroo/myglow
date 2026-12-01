@@ -6,6 +6,7 @@ import { monthGrid } from '@/lib/weeks';
 import type { DayLevel } from '@/lib/daily/progress';
 import { RecapCountUp } from './RecapCountUp';
 import type { RecapSlideProps } from './RecapSlideView';
+import { RecapDelta } from './RecapDelta';
 
 /** Dias registados: pontos da semana ou mini calendário do mês, nas opacidades de nível. */
 export function RecapDays({ slide, kind, locale, preload }: RecapSlideProps<'days'>) {
@@ -23,10 +24,16 @@ export function RecapDays({ slide, kind, locale, preload }: RecapSlideProps<'day
     <div className="mg-recap-days">
       <RecapCountUp value={slide.daysTouched} locale={locale} still={preload} />
       <h2 className="mg-recap-slide__title">{t('title', { n: slide.daysTouched })}</h2>
-      {slide.daysComplete > 0 && <p className="mg-recap-slide__text">{t('complete', { n: slide.daysComplete })}</p>}
-      {slide.bestStreak > 1 && <p className="mg-recap-slide__text">{t('streak', { n: slide.bestStreak })}</p>}
-      {slide.moreThanPrev !== null && (
-        <p className="mg-recap-slide__more">{t(isWeek ? 'moreWeek' : 'moreMonth', { n: slide.moreThanPrev })}</p>
+      <RecapDelta current={slide.daysTouched} prev={slide.prev?.daysTouched} kind={kind} locale={locale} />
+      {(slide.daysComplete > 0 || (slide.prev?.daysComplete ?? 0) > 0) && (
+        <p className="mg-recap-slide__text">
+          {t('complete', { n: slide.daysComplete })} <RecapDelta current={slide.daysComplete} prev={slide.prev?.daysComplete} kind={kind} locale={locale} />
+        </p>
+      )}
+      {(slide.bestStreak > 1 || (slide.prev?.bestStreak ?? 0) > 1) && (
+        <p className="mg-recap-slide__text">
+          {t('streak', { n: slide.bestStreak })} <RecapDelta current={slide.bestStreak} prev={slide.prev?.bestStreak} kind={kind} locale={locale} />
+        </p>
       )}
       {isWeek ? (
         <ul className="mg-recap-days__dots" aria-label={t('dotsLabel')}>

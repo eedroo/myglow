@@ -41,7 +41,7 @@ export interface RecapInput {
   dayLevels: { date: DateISO; level: DayLevel }[];
   dayIntentions: Record<DateISO, string>; // só para o destaque
   glow: { earned: number; prevEarned: number | null; totalBefore: number; totalAfter: number };
-  grimoire: { lessons: number; coursesCompleted: RecapCourse[] };
+  grimoire: { lessons: number; coursesCompleted: RecapCourse[]; /** Lições do período anterior. */ prevLessons?: number | null };
   moonEvents: MoonEvent[];
   skyEvents: SkyEvent[]; // MONTH apenas
   retrogrades: RetrogradePeriod[]; // MONTH apenas
@@ -61,12 +61,27 @@ export type RecapSlide =
       daysElapsed: number;
       bestStreak: number;
       moreThanPrev: number | null;
+      /** O mesmo do período anterior, para comparar (null sem período anterior). */
+      prev: { daysTouched: number; daysComplete: number; bestStreak: number } | null;
     }
-  | { type: 'glow'; earned: number; moreThanPrev: number | null; levelBefore: number; levelAfter: number; progress: number }
-  | { type: 'rituals'; morningRitual: HabitCount; nightRitual: HabitCount; morningBanish: HabitCount; nightBanish: HabitCount }
-  | { type: 'body'; stretch: HabitCount; workout: HabitCount; water: HabitCount }
-  | { type: 'rest'; avgWakeMood: number | null; avgMood: number | null; sleepGoal: HabitCount }
-  | { type: 'grimoire'; lessons: number; coursesCompleted: RecapCourse[] }
+  | { type: 'glow'; earned: number; moreThanPrev: number | null; prevEarned: number | null; levelBefore: number; levelAfter: number; progress: number }
+  | {
+      type: 'rituals';
+      morningRitual: HabitCount;
+      nightRitual: HabitCount;
+      morningBanish: HabitCount;
+      nightBanish: HabitCount;
+      prev: { morningRitual: number; nightRitual: number; banish: number } | null;
+    }
+  | { type: 'body'; stretch: HabitCount; workout: HabitCount; water: HabitCount; prev: { stretch: number; workout: number; water: number } | null }
+  | {
+      type: 'rest';
+      avgWakeMood: number | null;
+      avgMood: number | null;
+      sleepGoal: HabitCount;
+      prev: { avgWakeMood: number | null; avgMood: number | null; sleepGoal: number } | null;
+    }
+  | { type: 'grimoire'; lessons: number; coursesCompleted: RecapCourse[]; prevLessons: number | null }
   | { type: 'sky'; moonEvents: MoonEvent[]; skyEvents: SkyEvent[]; retrogrades: RetrogradePeriod[] }
   | { type: 'highlight'; date: DateISO; intention: string | null }
   | {
@@ -129,6 +144,7 @@ export function buildRecap(i: RecapInput): RecapSlide[] {
     daysElapsed: stats.daysElapsed,
     bestStreak: stats.bestStreak,
     moreThanPrev: moreThan(stats.daysTouched, i.prevStats?.daysTouched),
+    prev: i.prevStats ? { daysTouched: i.prevStats.daysTouched, daysComplete: i.prevStats.daysComplete, bestStreak: i.prevStats.bestStreak } : null,
   });
 
   if (i.glow.earned > 0) {
@@ -137,6 +153,7 @@ export function buildRecap(i: RecapInput): RecapSlide[] {
       type: 'glow',
       earned: i.glow.earned,
       moreThanPrev: moreThan(i.glow.earned, i.glow.prevEarned),
+      prevEarned: i.glow.prevEarned,
       levelBefore: levelFor(i.glow.totalBefore).level,
       levelAfter: after.level,
       progress: after.progress,
@@ -144,23 +161,44 @@ export function buildRecap(i: RecapInput): RecapSlide[] {
   }
 
   const h = stats.habits;
+  const ph = i.prevStats?.habits;
   const has = (k: SectionKey) => !i.available || i.available.has(k);
   const ritualsOpen = has('morningBanish') || has('nightBanish') || has('morningRitual') || has('nightRitual');
   if (ritualsOpen && [h.morningRitual, h.nightRitual, h.morningBanish, h.nightBanish].some((x) => x.done > 0)) {
-    slides.push({ type: 'rituals', morningRitual: h.morningRitual, nightRitual: h.nightRitual, morningBanish: h.morningBanish, nightBanish: h.nightBanish });
+    slides.push({
+      type: 'rituals',
+      morningRitual: h.morningRitual,
+      nightRitual: h.nightRitual,
+      morningBanish: h.morningBanish,
+      nightBanish: h.nightBanish,
+      prev: ph ? { morningRitual: ph.morningRitual.done, nightRitual: ph.nightRitual.done, banish: ph.morningBanish.done + ph.nightBanish.done } : null,
+    });
   }
 
   // O peso já não se regista no MYGLOW: o slide do corpo são só os 3 checks.
   if (has('body') && [h.stretch, h.workout, h.water].some((x) => x.done > 0)) {
-    slides.push({ type: 'body', stretch: h.stretch, workout: h.workout, water: h.water });
+    slides.push({
+      type: 'body',
+      stretch: h.stretch,
+      workout: h.workout,
+      water: h.water,
+      prev: ph ? { stretch: ph.stretch.done, workout: ph.workout.done, water: ph.water.done } : null,
+    });
   }
 
   if (wellbeing && (stats.avgWakeMood !== null || stats.avgMood !== null || h.sleepGoal.done > 0)) {
-    slides.push({ type: 'rest', avgWakeMood: stats.avgWakeMood, avgMood: stats.avgMood, sleepGoal: h.sleepGoal });
+    const p = i.prevStats;
+    slides.push({
+      type: 'rest',
+      avgWakeMood: stats.avgWakeMood,
+      avgMood: stats.avgMood,
+      sleepGoal: h.sleepGoal,
+      prev: p ? { avgWakeMood: p.avgWakeMood, avgMood: p.avgMood, sleepGoal: p.habits.sleepGoal.done } : null,
+    });
   }
 
   if (i.grimoire.lessons > 0 || i.grimoire.coursesCompleted.length > 0) {
-    slides.push({ type: 'grimoire', lessons: i.grimoire.lessons, coursesCompleted: i.grimoire.coursesCompleted });
+    slides.push({ type: 'grimoire', lessons: i.grimoire.lessons, coursesCompleted: i.grimoire.coursesCompleted, prevLessons: i.grimoire.prevLessons ?? null });
   }
 
   const isMonth = period.kind === 'MONTH';

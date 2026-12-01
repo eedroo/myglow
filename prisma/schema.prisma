@@ -265,6 +265,9 @@ model User {
   ocultoParadigm       OcultoParadigm?
   premiumRequest       PremiumRequest?
   ritualHabits         RitualHabit[]
+  rotinaLists          RotinaList[]
+  rotinaTasks          RotinaTask[]
+  rotinaChecks         RotinaCheck[]
 }
 
 enum FeedbackKind {
@@ -883,4 +886,74 @@ model RitualHabitLog {
 
   @@id([habitId, date])
   @@index([userId, date])
+}
+
+// ─── Rotina (recurso escondido `rotina`, módulo pensado para sair do MYGLOW: ver docs/ROTINA.md) ───
+
+enum RotinaFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum RotinaDayPart {
+  MORNING
+  AFTERNOON
+  EVENING
+  ANYTIME
+}
+
+// Lista de rotina (Casa, Pele, Roupa, Comida e mercado…), com cor e ícone.
+model RotinaList {
+  id        String       @id @default(cuid())
+  userId    String
+  name      String       @db.VarChar(40)
+  color     String       @db.VarChar(12)
+  icon      String       @db.VarChar(16)
+  position  Int
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks     RotinaTask[]
+
+  @@index([userId, position])
+}
+
+// Tarefa repetida. Semanal sem `weekdays` = qualquer dia da semana; mensal sem `monthDay` = qualquer dia do mês.
+model RotinaTask {
+  id        String          @id @default(cuid())
+  userId    String
+  listId    String
+  title     String          @db.VarChar(80)
+  notes     String?         @db.VarChar(500)
+  frequency RotinaFrequency
+  interval  Int             @default(1)
+  weekdays  Int[]
+  monthDay  Int?
+  dayPart   RotinaDayPart   @default(ANYTIME)
+  minutes   Int?
+  startDate DateTime        @db.Date
+  position  Int
+  pausedAt  DateTime?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list      RotinaList      @relation(fields: [listId], references: [id], onDelete: Cascade)
+  checks    RotinaCheck[]
+
+  @@index([userId, listId, position])
+}
+
+// Ocorrência feita: `occurrence` = o dia (fixas), o domingo (semanal flexível) ou o dia 1 (mensal flexível).
+model RotinaCheck {
+  taskId     String
+  userId     String
+  occurrence DateTime   @db.Date
+  doneOn     DateTime   @db.Date
+  doneAt     DateTime   @default(now())
+  task       RotinaTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, occurrence])
+  @@index([userId, occurrence])
 }

@@ -18,6 +18,7 @@ import { getEntitlements } from '@/lib/entitlements/server';
 import { isAdminEmail } from '@/lib/admin';
 import { FriendsCard } from '@/components/friends/FriendsCard';
 import { ProfileHero } from '@/components/friends/ProfileHero';
+import { RotinaDoor } from '@/components/rotina/RotinaDoor';
 import { ownOrb } from '@/lib/friends/queries';
 import { initialsOf } from '@/lib/friends/rules';
 
@@ -73,6 +74,7 @@ export async function JourneyPage() {
             {tguide('profileLink', { name: tguide('name') })}
           </Link>
         )}
+        {entitlements.features.rotina && <RotinaDoor />}
         {isAdminEmail(session.user.email) && (
           <Link href="/admin" className="mg-btn mg-btn--subtle">
             {tg('admin')}

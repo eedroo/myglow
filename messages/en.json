@@ -2740,5 +2740,266 @@
       "endPartial": "{done} of {total} habits done.",
       "back": "Back"
     }
+  },
+  "rotina": {
+    "name": "Routine",
+    "skip": "Skip to content",
+    "backToApp": "MYGLOW",
+    "doorTitle": "Routine",
+    "nav": {
+      "label": "Routine navigation",
+      "today": "Today",
+      "week": "Week",
+      "month": "Month",
+      "lists": "Lists"
+    },
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "progress": "{done} of {total}",
+    "progressLabel": "{done} of {total} done",
+    "emptySection": "Nothing here.",
+    "check": {
+      "do": "Mark as done: {title}",
+      "undo": "Mark as not done: {title}"
+    },
+    "recurrence": {
+      "daily": "Every day",
+      "everyNDays": "Every {n} days",
+      "weekly": "Weekly",
+      "everyNWeeks": "Every {n} weeks",
+      "monthly": "Monthly",
+      "everyNMonths": "Every {n} months",
+      "everyDay": "every day",
+      "anyDay": "any day",
+      "onDay": "on the {n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "minutes": "{n} min"
+    },
+    "weekdays": {
+      "short": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      },
+      "long": {
+        "0": "Sunday",
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday"
+      },
+      "letter": {
+        "0": "S",
+        "1": "M",
+        "2": "T",
+        "3": "W",
+        "4": "T",
+        "5": "F",
+        "6": "S"
+      }
+    },
+    "parts": {
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening",
+      "ANYTIME": "Any time"
+    },
+    "sections": {
+      "overdue": "Left behind",
+      "overdueHint": "From the last few days. You can still tick them off.",
+      "week": "This week",
+      "weekHint": "Once this week, whichever day works.",
+      "month": "This month",
+      "monthHint": "Once this month, whenever it fits."
+    },
+    "today": {
+      "title": "Today",
+      "prev": "Previous day",
+      "next": "Next day",
+      "allDone": "All done for today. Breathe and enjoy it.",
+      "empty": "Nothing planned for this day."
+    },
+    "start": {
+      "title": "Organise your routines",
+      "body": "Create lists for your home, skin, laundry, food… Each task has its own rhythm (daily, weekly or monthly) and shows up on the right day, split into morning, afternoon and evening.",
+      "cta": "Set up my lists"
+    },
+    "cards": {
+      "today": "Today",
+      "day": "This day",
+      "week": "Week",
+      "month": "Month",
+      "lists": "Lists"
+    },
+    "week": {
+      "title": "Week",
+      "thisWeek": "This week",
+      "prev": "Previous week",
+      "next": "Next week",
+      "empty": "Nothing planned for this week."
+    },
+    "month": {
+      "title": "Month",
+      "thisMonth": "This month",
+      "prev": "Previous month",
+      "next": "Next month",
+      "dated": "Dates this month",
+      "weeks": "Weeks",
+      "weeksHint": "What's meant to happen once each week.",
+      "empty": "Nothing planned for this month."
+    },
+    "lists": {
+      "title": "Lists",
+      "subtitle": "Every area of life at its own pace.",
+      "mine": "My lists",
+      "empty": "You don't have any lists yet.",
+      "new": "New list",
+      "templates": "Start from a template",
+      "templatesHint": "One tap creates the list with suggested tasks. Then just tweak it.",
+      "add": "Add",
+      "added": "Added"
+    },
+    "list": {
+      "edit": "Edit list",
+      "delete": "Delete list",
+      "deleteConfirm": "Delete \"{name}\" with all its tasks and history?",
+      "newTask": "New task",
+      "groups": {
+        "DAILY": "Daily",
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly"
+      },
+      "paused": "Paused",
+      "empty": "No tasks yet. Add the first one.",
+      "moveUp": "Move \"{title}\" up",
+      "moveDown": "Move \"{title}\" down"
+    },
+    "listForm": {
+      "name": "List name",
+      "color": "Colour",
+      "icon": "Icon",
+      "colors": {
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "green": "Green",
+        "teal": "Teal",
+        "blue": "Blue",
+        "indigo": "Indigo",
+        "purple": "Purple",
+        "pink": "Pink",
+        "brown": "Brown"
+      },
+      "icons": {
+        "home": "Home",
+        "sparkles": "Sparkles",
+        "shirt": "Shirt",
+        "cart": "Cart",
+        "utensils": "Cutlery",
+        "leaf": "Leaf",
+        "heart": "Heart",
+        "dumbbell": "Dumbbell",
+        "book": "Book",
+        "paw": "Paw",
+        "car": "Car",
+        "list": "List"
+      }
+    },
+    "taskForm": {
+      "new": "New task",
+      "edit": "Edit task",
+      "title": "Task",
+      "notes": "Notes",
+      "repeat": "Repeat",
+      "frequency": {
+        "DAILY": "Daily",
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly"
+      },
+      "every": "Every",
+      "unit": {
+        "DAILY": "{n, plural, one {# day} other {# days}}",
+        "WEEKLY": "{n, plural, one {# week} other {# weeks}}",
+        "MONTHLY": "{n, plural, one {# month} other {# months}}"
+      },
+      "weekdays": "On which days",
+      "weekdaysAny": "No days picked: once a week, whichever day works.",
+      "weekdaysFixed": "Shows up on these days.",
+      "monthDay": "Day of the month",
+      "monthDayAny": "Any day of the month",
+      "monthDayN": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "startDate": "Starts on",
+      "dayPart": "When",
+      "minutes": "Duration (min)",
+      "list": "List",
+      "paused": "Pause",
+      "pausedHint": "Hidden from your days until you resume it.",
+      "delete": "Delete task",
+      "deleteConfirm": "Delete \"{title}\" and its history?"
+    },
+    "errors": {
+      "tooManyLists": "You've reached the list limit.",
+      "tooManyTasks": "This list has reached its task limit."
+    },
+    "templates": {
+      "home": {
+        "name": "Home",
+        "hint": "Daily tidying, weekly and monthly cleaning",
+        "tasks": {
+          "makeBed": "Make the bed",
+          "dishes": "Do the dishes",
+          "tidyLiving": "Tidy the living room",
+          "trash": "Take out the bins",
+          "vacuum": "Hoover the house",
+          "bathroom": "Clean the bathroom",
+          "bedding": "Change the bed sheets",
+          "fridge": "Clean the fridge",
+          "windows": "Clean the windows"
+        }
+      },
+      "skin": {
+        "name": "Skincare",
+        "hint": "Morning and evening routine, weekly treats",
+        "tasks": {
+          "morningSkin": "Cleanse, moisturise and SPF",
+          "eveningSkin": "Remove make-up, cleanse and moisturise",
+          "exfoliate": "Exfoliate",
+          "mask": "Face mask",
+          "pillowcase": "Change the pillowcase",
+          "products": "Check products and expiry dates"
+        }
+      },
+      "laundry": {
+        "name": "Laundry",
+        "hint": "Wash, dry, fold and iron",
+        "tasks": {
+          "darks": "Wash the darks",
+          "lights": "Wash the lights",
+          "towels": "Wash the towels",
+          "fold": "Fold and put clothes away",
+          "iron": "Ironing",
+          "closet": "Sort out the wardrobe"
+        }
+      },
+      "food": {
+        "name": "Food and groceries",
+        "hint": "Meal plan, shopping list, groceries and meal prep",
+        "tasks": {
+          "planMeals": "Plan the week's meals",
+          "shoppingList": "Write the shopping list",
+          "market": "Do the food shop",
+          "mealPrep": "Meal prep",
+          "checkFridge": "Check what's running low",
+          "bigShop": "Big monthly shop",
+          "pantry": "Tidy the cupboards"
+        }
+      }
+    }
   }
 }

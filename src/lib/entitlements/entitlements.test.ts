@@ -23,16 +23,20 @@ describe('direitos', () => {
   it('buildEntitlements: sem linha de FeatureFlag usa o defaultRollout (PREMIUM)', () => {
     expect(buildEntitlements({ plan: 'FREE', planExpiresAt: null }, {}, {}, now)).toEqual({
       plan: 'FREE',
-      features: { guide: false, oculto: false },
+      features: { guide: false, oculto: false, rotina: false },
     });
     expect(buildEntitlements({ plan: 'PREMIUM', planExpiresAt: null }, {}, {}, now).features.guide).toBe(true);
     // Grimório Oculto: escondido mesmo para premium; só com a excepção do admin.
     expect(buildEntitlements({ plan: 'PREMIUM', planExpiresAt: null }, {}, {}, now).features.oculto).toBe(false);
     expect(buildEntitlements({ plan: 'FREE', planExpiresAt: null }, {}, { oculto: true }, now).features.oculto).toBe(true);
+    // Rotina: também escondida para todos até o admin a libertar.
+    expect(buildEntitlements({ plan: 'PREMIUM', planExpiresAt: null }, {}, {}, now).features.rotina).toBe(false);
+    expect(buildEntitlements({ plan: 'FREE', planExpiresAt: null }, {}, { rotina: true }, now).features.rotina).toBe(true);
     // Excepção por pessoa com a funcionalidade escondida para todos.
     expect(buildEntitlements({ plan: 'FREE', planExpiresAt: null }, { guide: 'HIDDEN' }, { guide: true }, now).features).toEqual({
       guide: true,
       oculto: false,
+      rotina: false,
     });
     // Premium expirado conta como grátis.
     expect(buildEntitlements({ plan: 'PREMIUM', planExpiresAt: yesterday }, {}, {}, now).plan).toBe('FREE');

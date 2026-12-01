@@ -128,6 +128,39 @@
   --oculto-spark: #F3D98B;
   --oculto-spark-off: rgba(237, 230, 255, 0.16);
 
+  /* Rotina (recurso escondido): estética do app Lembretes — fundo agrupado, cartões lisos, cores do sistema */
+  --rotina-bg: #F2F2F7;
+  --rotina-surface: #FFFFFF;
+  --rotina-surface-2: #E9E9EE;
+  --rotina-separator: rgba(60, 60, 67, 0.16);
+  --rotina-label: #1C1C1E;
+  --rotina-label-2: rgba(60, 60, 67, 0.62);
+  --rotina-label-3: rgba(60, 60, 67, 0.32);
+  --rotina-tint: #007AFF;
+  --rotina-danger: #FF3B30;
+  --rotina-on-color: #FFFFFF;
+  --rotina-bar-bg: rgba(249, 249, 249, 0.9);
+  --rotina-scrim: rgba(0, 0, 0, 0.32);
+  --rotina-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --rotina-shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.18);
+  --rotina-shadow-control: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --rotina-shadow-knob: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --rotina-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', var(--font-ui);
+  --rotina-radius-xs: 7px;
+  --rotina-radius-sm: 9px;
+  --rotina-radius: 12px;
+  --rotina-radius-lg: 16px;
+  --rotina-red: #FF3B30;
+  --rotina-orange: #FF9500;
+  --rotina-yellow: #F5B800;
+  --rotina-green: #34C759;
+  --rotina-teal: #30B0C7;
+  --rotina-blue: #007AFF;
+  --rotina-indigo: #5856D6;
+  --rotina-purple: #AF52DE;
+  --rotina-pink: #FF2D55;
+  --rotina-brown: #A2845E;
+
   /* Raios */
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -297,4 +330,29 @@
   --oculto-glow: rgba(180, 156, 255, 0.55);
   --oculto-spark: #F3D98B;
   --oculto-spark-off: rgba(237, 230, 255, 0.16);
+  --rotina-bg: #000000;
+  --rotina-surface: #1C1C1E;
+  --rotina-surface-2: #2C2C2E;
+  --rotina-separator: rgba(84, 84, 88, 0.6);
+  --rotina-label: #FFFFFF;
+  --rotina-label-2: rgba(235, 235, 245, 0.62);
+  --rotina-label-3: rgba(235, 235, 245, 0.3);
+  --rotina-tint: #0A84FF;
+  --rotina-danger: #FF453A;
+  --rotina-on-color: #FFFFFF;
+  --rotina-bar-bg: rgba(22, 22, 24, 0.9);
+  --rotina-scrim: rgba(0, 0, 0, 0.55);
+  --rotina-shadow: none;
+  --rotina-shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.6);
+  --rotina-shadow-control: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --rotina-red: #FF453A;
+  --rotina-orange: #FF9F0A;
+  --rotina-yellow: #FFD60A;
+  --rotina-green: #30D158;
+  --rotina-teal: #40C8E0;
+  --rotina-blue: #0A84FF;
+  --rotina-indigo: #5E5CE6;
+  --rotina-purple: #BF5AF2;
+  --rotina-pink: #FF375F;
+  --rotina-brown: #AC8E68;
 }

@@ -1,0 +1,214 @@
+/* Rotina — listas (grupo de linhas como as definições do iOS), modelos e uma lista */
+
+.mg-rotina-board,
+.mg-rotina-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.mg-rotina-board section,
+.mg-rotina-detail__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mg-rotina-board__heading {
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.mg-rotina-board__hint,
+.mg-rotina-board__empty {
+  margin: 0;
+  padding: 0 var(--space-1);
+  color: var(--rotina-label-2);
+  font-size: var(--text-sm);
+}
+
+.mg-rotina-group {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow);
+  list-style: none;
+}
+
+.mg-rotina-group__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  color: var(--rotina-label);
+  text-decoration: none;
+}
+
+.mg-rotina-group > li + li {
+  border-top: var(--border-width) solid var(--rotina-separator);
+}
+
+.mg-rotina-group__row--paused .mg-rotina-group__label {
+  color: var(--rotina-label-2);
+}
+
+.mg-rotina-group__main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mg-rotina-group__label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.mg-rotina-group__sub {
+  color: var(--rotina-label-2);
+  font-size: 0.8125rem;
+}
+
+.mg-rotina-group__value {
+  color: var(--rotina-label-2);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-group__chevron {
+  flex-shrink: 0;
+  color: var(--rotina-label-3);
+}
+
+.mg-rotina-group__order {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.mg-rotina-group__order button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--rotina-label-2);
+  cursor: pointer;
+}
+
+.mg-rotina-group__order button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* "+ Nova lista" / "+ Nova tarefa" na cor da lista (ou azul) */
+.mg-rotina-add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--rotina-c, var(--rotina-tint));
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mg-rotina-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--rotina-surface-2);
+  color: var(--rotina-tint);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mg-rotina-pill:disabled {
+  color: var(--rotina-label-2);
+  cursor: default;
+}
+
+.mg-rotina-pill--strong {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  background: var(--rotina-tint);
+  color: var(--rotina-on-color);
+}
+
+/* Uma lista */
+.mg-rotina-detail__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mg-rotina-detail__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--rotina-c);
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.mg-rotina-detail__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rotina-surface);
+  color: var(--rotina-tint);
+  cursor: pointer;
+}
+
+.mg-rotina-danger {
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-4);
+  border: 0;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  color: var(--rotina-danger);
+  font: inherit;
+  font-size: var(--text-md);
+  cursor: pointer;
+}

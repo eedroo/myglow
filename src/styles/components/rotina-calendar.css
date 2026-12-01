@@ -1,0 +1,66 @@
+/* Rotina — calendário do mês com o anel de cada dia */
+
+.mg-rotina-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--rotina-radius-lg);
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow);
+}
+
+.mg-rotina-calendar__weekdays,
+.mg-rotina-calendar__row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+
+.mg-rotina-calendar__weekdays {
+  color: var(--rotina-label-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.mg-rotina-calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) 0;
+  border-radius: var(--rotina-radius);
+  color: var(--rotina-label);
+  text-decoration: none;
+}
+
+.mg-rotina-calendar__day:hover {
+  background: var(--rotina-surface-2);
+}
+
+.mg-rotina-calendar__day--future {
+  color: var(--rotina-label-2);
+}
+
+.mg-rotina-calendar__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-calendar__day--today .mg-rotina-calendar__num {
+  background: var(--rotina-tint);
+  color: var(--rotina-on-color);
+  font-weight: 600;
+}
+
+.mg-rotina-calendar__none {
+  width: 22px;
+  height: 22px;
+}

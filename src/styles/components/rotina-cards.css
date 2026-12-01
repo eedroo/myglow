@@ -1,0 +1,73 @@
+/* Rotina — os quatro cartões do topo (Hoje · Semana · Mês · Listas) */
+
+.mg-rotina-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mg-rotina-cards__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow);
+  color: var(--rotina-label);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.mg-rotina-cards__card:active {
+  transform: scale(0.98);
+}
+
+.mg-rotina-cards__card--today { --rotina-c: var(--rotina-blue); }
+.mg-rotina-cards__card--week { --rotina-c: var(--rotina-orange); }
+.mg-rotina-cards__card--month { --rotina-c: var(--rotina-purple); }
+.mg-rotina-cards__card--lists { --rotina-c: var(--rotina-label-2); }
+
+.mg-rotina-cards__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mg-rotina-cards__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--rotina-c);
+  color: var(--rotina-on-color);
+}
+
+.mg-rotina-cards__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-cards__label {
+  color: var(--rotina-label-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .mg-rotina-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-rotina-cards__card {
+    transition: none;
+  }
+}

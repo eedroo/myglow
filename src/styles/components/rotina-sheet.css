@@ -1,0 +1,359 @@
+/* Rotina — folha modal (sobe de baixo no telemóvel) e formulários de lista e tarefa */
+
+.mg-rotina-sheet {
+  width: min(100%, 560px);
+  max-width: 100%;
+  max-height: min(92dvh, 880px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rotina-radius-lg) var(--rotina-radius-lg) 0 0;
+  background: var(--rotina-bg);
+  box-shadow: var(--rotina-shadow-sheet);
+  color: var(--rotina-label);
+  font-family: var(--rotina-font);
+}
+
+.mg-rotina-sheet[open] {
+  animation: mg-rotina-sheet-up var(--duration) var(--ease);
+}
+
+.mg-rotina-sheet::backdrop {
+  background: var(--rotina-scrim);
+}
+
+@media (min-width: 640px) {
+  .mg-rotina-sheet {
+    margin: auto;
+    border-radius: var(--rotina-radius-lg);
+  }
+}
+
+@keyframes mg-rotina-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.mg-rotina-sheet__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--rotina-bg);
+}
+
+.mg-rotina-sheet__title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-align: center;
+}
+
+.mg-rotina-sheet__btn {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rotina-tint);
+  font: inherit;
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.mg-rotina-sheet__btn--strong {
+  justify-self: end;
+  font-weight: 600;
+}
+
+.mg-rotina-sheet__btn:disabled {
+  color: var(--rotina-label-3);
+  cursor: default;
+}
+
+.mg-rotina-sheet__body {
+  padding: 0 var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-5));
+}
+
+/* Formulários */
+.mg-rotina-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mg-rotina-form__card,
+.mg-rotina-form__preview,
+.mg-rotina-form__group {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+}
+
+.mg-rotina-form__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mg-rotina-form__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+}
+
+.mg-rotina-form__name {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface-2);
+  color: var(--rotina-c, var(--rotina-label));
+  font: inherit;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}
+
+.mg-rotina-form__swatches,
+.mg-rotina-form__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.mg-rotina-form__swatch,
+.mg-rotina-form__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.mg-rotina-form__swatch {
+  background: var(--rotina-c);
+}
+
+.mg-rotina-form__icon {
+  background: var(--rotina-surface-2);
+  color: var(--rotina-label-2);
+}
+
+.mg-rotina-form__swatch input,
+.mg-rotina-form__icon input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mg-rotina-form__swatch:has(input:checked),
+.mg-rotina-form__icon:has(input:checked) {
+  box-shadow: 0 0 0 3px var(--rotina-surface), 0 0 0 5px var(--rotina-label-3);
+}
+
+.mg-rotina-form__swatch:has(input:focus-visible),
+.mg-rotina-form__icon:has(input:focus-visible) {
+  outline: 2px solid var(--rotina-tint);
+  outline-offset: 3px;
+}
+
+.mg-rotina-form__input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rotina-label);
+  font: inherit;
+  font-size: var(--text-md);
+  resize: vertical;
+}
+
+.mg-rotina-form__input--title {
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.mg-rotina-form__input--notes {
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--rotina-separator);
+  color: var(--rotina-label-2);
+}
+
+.mg-rotina-form__input:focus,
+.mg-rotina-form__name:focus {
+  outline: none;
+}
+
+.mg-rotina-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mg-rotina-form__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 40px;
+}
+
+.mg-rotina-form__line + .mg-rotina-form__line,
+.mg-rotina-form__field + .mg-rotina-form__line {
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--rotina-separator);
+}
+
+.mg-rotina-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-md);
+}
+
+.mg-rotina-form__help {
+  margin: 0;
+  color: var(--rotina-label-2);
+  font-size: 0.8125rem;
+}
+
+.mg-rotina-form__select {
+  min-height: 34px;
+  max-width: 60%;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--rotina-radius-xs);
+  background: var(--rotina-surface-2);
+  color: var(--rotina-label);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.mg-rotina-form__select--short {
+  width: 88px;
+  text-align: right;
+}
+
+.mg-rotina-form__summary {
+  margin: 0;
+  color: var(--rotina-tint);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.mg-rotina-form__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.mg-rotina-form__day {
+  aspect-ratio: 1;
+  max-width: 44px;
+  justify-self: center;
+  width: 100%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rotina-surface-2);
+  color: var(--rotina-label);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mg-rotina-form__day--on {
+  background: var(--rotina-tint);
+  color: var(--rotina-on-color);
+}
+
+/* Controlo segmentado do iOS */
+.mg-rotina-seg {
+  display: flex;
+  padding: 2px;
+  border-radius: var(--rotina-radius-sm);
+  background: var(--rotina-surface-2);
+}
+
+.mg-rotina-seg__opt {
+  flex: 1;
+  min-height: 32px;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--rotina-radius-xs);
+  background: none;
+  color: var(--rotina-label);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.mg-rotina-seg__opt--on {
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow-control);
+  font-weight: 600;
+}
+
+/* Interruptor */
+.mg-rotina-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--rotina-surface-2);
+  transition: background var(--duration-fast) var(--ease);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.mg-rotina-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--rotina-on-color);
+  box-shadow: var(--rotina-shadow-knob);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.mg-rotina-switch:checked {
+  background: var(--rotina-green);
+}
+
+.mg-rotina-switch:checked::after {
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-rotina-sheet[open] {
+    animation: none;
+  }
+  .mg-rotina-switch,
+  .mg-rotina-switch::after {
+    transition: none;
+  }
+}

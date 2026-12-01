@@ -1,7 +1,7 @@
 import type {
   GuidedRun, JourneyUnlock, OcultoDream, OcultoGlyph, OcultoParadigm, OcultoProgress, OcultoReview, OcultoSession,
   BirthProfile, CourseProgress, DailyEntry, GuideReport, LessonProgress, Month, NotificationLog, NotificationPrefs,
-  ProjectIntention, RecapView, RitualHabit, RitualHabitLog, User, UserActiveDay, UserAiContent, Week, WeekDayNote, XpEvent, Year,
+  ProjectIntention, RecapView, RitualHabit, RitualHabitLog, RotinaCheck, RotinaList, RotinaTask, User, UserActiveDay, UserAiContent, Week, WeekDayNote, XpEvent, Year,
 } from '@prisma/client';
 import { fromDbDate } from '@/lib/dates';
 
@@ -50,6 +50,7 @@ export interface ExportSource {
   journeyUnlocks: JourneyUnlock[];
   /** N5: hábitos dos rituais e os dias em que ficaram feitos. */
   rituals?: (RitualHabit & { logs: RitualHabitLog[] })[];
+  rotina?: (RotinaList & { tasks: (RotinaTask & { checks: RotinaCheck[] })[] })[];
   /** Grimório Oculto: progresso, diário do treino e avaliações (opcional: só quem o tem). */
   oculto?: { progress: OcultoProgress | null; sessions: OcultoSession[]; reviews: OcultoReview[]; dreams?: OcultoDream[]; glyphs?: OcultoGlyph[]; paradigm?: OcultoParadigm | null };
 }
@@ -113,6 +114,14 @@ export function buildExport(data: ExportSource, now: Date = new Date()) {
     guidedRuns: data.guidedRuns.map((g) => ({ flow: g.flow, periodKey: g.periodKey, startedAt: iso(g.startedAt), completedAt: iso(g.completedAt) })),
     journeyUnlocks: data.journeyUnlocks.map((j) => ({ unlockId: j.unlockId, unlockedAt: iso(j.unlockedAt), ceremonySeenAt: iso(j.ceremonySeenAt) })),
     rituals: (data.rituals ?? []).map((r) => ({ slot: r.slot, kind: r.kind, name: r.name, durationSec: r.durationSec, position: r.position, createdAt: iso(r.createdAt), done: r.logs.map((l) => day(l.date)) })),
+    rotina: (data.rotina ?? []).map((l) => ({
+      name: l.name, color: l.color, icon: l.icon, createdAt: iso(l.createdAt),
+      tasks: l.tasks.map((t) => ({
+        title: t.title, notes: t.notes, frequency: t.frequency, interval: t.interval, weekdays: t.weekdays, monthDay: t.monthDay,
+        dayPart: t.dayPart, minutes: t.minutes, startDate: day(t.startDate), pausedAt: iso(t.pausedAt), createdAt: iso(t.createdAt),
+        done: t.checks.map((c) => ({ occurrence: day(c.occurrence), doneOn: day(c.doneOn), doneAt: iso(c.doneAt) })),
+      })),
+    })),
     oculto: data.oculto && {
       progress: data.oculto.progress && { week: data.oculto.progress.week, attempt: data.oculto.progress.attempt, belief: data.oculto.progress.belief, startedAt: iso(data.oculto.progress.startedAt) },
       sessions: data.oculto.sessions.map((s) => ({

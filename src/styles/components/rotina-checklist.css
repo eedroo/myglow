@@ -1,0 +1,178 @@
+/* Rotina — listas com check redondo, agrupadas em secções (como o app Lembretes) */
+
+.mg-rotina-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.mg-rotina-checklist__error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  color: var(--rotina-danger);
+}
+
+.mg-rotina-checklist__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mg-rotina-checklist__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-1);
+}
+
+.mg-rotina-checklist__title {
+  margin: 0;
+  color: var(--rotina-tone, var(--rotina-label));
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mg-rotina-checklist__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mg-rotina-checklist__count {
+  color: var(--rotina-label-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-checklist__hint,
+.mg-rotina-checklist__empty {
+  margin: calc(-1 * var(--space-1)) 0 0;
+  padding: 0 var(--space-1);
+  color: var(--rotina-label-2);
+  font-size: var(--text-sm);
+}
+
+.mg-rotina-checklist__list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow);
+  list-style: none;
+}
+
+.mg-rotina-checklist--compact .mg-rotina-checklist__title {
+  font-size: var(--text-lg);
+}
+
+/* Uma linha */
+.mg-rotina-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) 0 var(--space-3);
+}
+
+.mg-rotina-row + .mg-rotina-row .mg-rotina-row__body {
+  border-top: var(--border-width) solid var(--rotina-separator);
+}
+
+.mg-rotina-row__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-1));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mg-rotina-row__check:focus-visible {
+  outline: 2px solid var(--rotina-tint);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
+.mg-rotina-row__circle {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--rotina-label-3);
+  border-radius: 50%;
+  transition: border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+
+.mg-rotina-row__circle::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--rotina-c, var(--rotina-tint));
+  transform: scale(0);
+  transition: transform var(--duration) var(--ease);
+}
+
+.mg-rotina-row__check:active .mg-rotina-row__circle {
+  transform: scale(0.9);
+}
+
+.mg-rotina-row--done .mg-rotina-row__circle {
+  border-color: var(--rotina-c, var(--rotina-tint));
+}
+
+.mg-rotina-row--done .mg-rotina-row__circle::after {
+  transform: scale(1);
+}
+
+.mg-rotina-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 11px 0;
+}
+
+.mg-rotina-row__title {
+  font-size: var(--text-md);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mg-rotina-row--done .mg-rotina-row__title {
+  color: var(--rotina-label-2);
+}
+
+.mg-rotina-row__meta {
+  color: var(--rotina-label-2);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.mg-rotina-row__list {
+  color: var(--rotina-c, var(--rotina-label-2));
+  font-weight: var(--weight-medium);
+}
+
+.mg-rotina-row__notes {
+  color: var(--rotina-label-2);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-rotina-row__circle,
+  .mg-rotina-row__circle::after {
+    transition: none;
+  }
+}

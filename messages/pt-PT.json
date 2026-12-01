@@ -2740,5 +2740,266 @@
       "endPartial": "{done} de {total} hábitos feitos.",
       "back": "Voltar"
     }
+  },
+  "rotina": {
+    "name": "Rotina",
+    "skip": "Saltar para o conteúdo",
+    "backToApp": "MYGLOW",
+    "doorTitle": "Rotina",
+    "nav": {
+      "label": "Navegação da Rotina",
+      "today": "Hoje",
+      "week": "Semana",
+      "month": "Mês",
+      "lists": "Listas"
+    },
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "create": "Criar",
+    "progress": "{done} de {total}",
+    "progressLabel": "{done} de {total} feitas",
+    "emptySection": "Nada por aqui.",
+    "check": {
+      "do": "Marcar como feita: {title}",
+      "undo": "Desmarcar: {title}"
+    },
+    "recurrence": {
+      "daily": "Todos os dias",
+      "everyNDays": "A cada {n} dias",
+      "weekly": "Toda semana",
+      "everyNWeeks": "A cada {n} semanas",
+      "monthly": "Todo mês",
+      "everyNMonths": "A cada {n} meses",
+      "everyDay": "todos os dias",
+      "anyDay": "qualquer dia",
+      "onDay": "dia {n}",
+      "minutes": "{n} min"
+    },
+    "weekdays": {
+      "short": {
+        "0": "dom",
+        "1": "seg",
+        "2": "ter",
+        "3": "qua",
+        "4": "qui",
+        "5": "sex",
+        "6": "sáb"
+      },
+      "long": {
+        "0": "Domingo",
+        "1": "Segunda-feira",
+        "2": "Terça-feira",
+        "3": "Quarta-feira",
+        "4": "Quinta-feira",
+        "5": "Sexta-feira",
+        "6": "Sábado"
+      },
+      "letter": {
+        "0": "D",
+        "1": "S",
+        "2": "T",
+        "3": "Q",
+        "4": "Q",
+        "5": "S",
+        "6": "S"
+      }
+    },
+    "parts": {
+      "MORNING": "Manhã",
+      "AFTERNOON": "Tarde",
+      "EVENING": "Noite",
+      "ANYTIME": "A qualquer hora"
+    },
+    "sections": {
+      "overdue": "Ficou para trás",
+      "overdueHint": "Dos últimos dias. Ainda podes marcar.",
+      "week": "Esta semana",
+      "weekHint": "Uma vez na semana, no dia que der jeito.",
+      "month": "Este mês",
+      "monthHint": "Uma vez no mês, quando calhar."
+    },
+    "today": {
+      "title": "Hoje",
+      "prev": "Dia anterior",
+      "next": "Dia seguinte",
+      "allDone": "Tudo feito por hoje. Respira e aproveita.",
+      "empty": "Nada marcado para este dia."
+    },
+    "start": {
+      "title": "Organiza as tuas rotinas",
+      "body": "Cria listas para a casa, a pele, a roupa, a comida… Cada tarefa tem o seu ritmo (diário, semanal ou mensal) e aparece no dia certo, separada em manhã, tarde e noite.",
+      "cta": "Montar as minhas listas"
+    },
+    "cards": {
+      "today": "Hoje",
+      "day": "Neste dia",
+      "week": "Semana",
+      "month": "Mês",
+      "lists": "Listas"
+    },
+    "week": {
+      "title": "Semana",
+      "thisWeek": "Esta semana",
+      "prev": "Semana anterior",
+      "next": "Semana seguinte",
+      "empty": "Nada marcado para esta semana."
+    },
+    "month": {
+      "title": "Mês",
+      "thisMonth": "Este mês",
+      "prev": "Mês anterior",
+      "next": "Mês seguinte",
+      "dated": "Datas do mês",
+      "weeks": "Semanas",
+      "weeksHint": "O que é para fazer uma vez em cada semana.",
+      "empty": "Nada marcado para este mês."
+    },
+    "lists": {
+      "title": "Listas",
+      "subtitle": "Cada área da vida com o seu ritmo.",
+      "mine": "As minhas listas",
+      "empty": "Ainda não tens listas.",
+      "new": "Nova lista",
+      "templates": "Começar com um modelo",
+      "templatesHint": "Um toque cria a lista com tarefas sugeridas. Depois é só ajustar.",
+      "add": "Adicionar",
+      "added": "Adicionada"
+    },
+    "list": {
+      "edit": "Editar lista",
+      "delete": "Apagar lista",
+      "deleteConfirm": "Apagar \"{name}\" com todas as tarefas e o histórico?",
+      "newTask": "Nova tarefa",
+      "groups": {
+        "DAILY": "Diárias",
+        "WEEKLY": "Semanais",
+        "MONTHLY": "Mensais"
+      },
+      "paused": "Pausada",
+      "empty": "Ainda sem tarefas. Acrescenta a primeira.",
+      "moveUp": "Subir \"{title}\"",
+      "moveDown": "Descer \"{title}\""
+    },
+    "listForm": {
+      "name": "Nome da lista",
+      "color": "Cor",
+      "icon": "Ícone",
+      "colors": {
+        "red": "Vermelho",
+        "orange": "Laranja",
+        "yellow": "Amarelo",
+        "green": "Verde",
+        "teal": "Verde-água",
+        "blue": "Azul",
+        "indigo": "Anil",
+        "purple": "Roxo",
+        "pink": "Rosa",
+        "brown": "Castanho"
+      },
+      "icons": {
+        "home": "Casa",
+        "sparkles": "Brilho",
+        "shirt": "Roupa",
+        "cart": "Carrinho",
+        "utensils": "Talheres",
+        "leaf": "Folha",
+        "heart": "Coração",
+        "dumbbell": "Haltere",
+        "book": "Livro",
+        "paw": "Pata",
+        "car": "Carro",
+        "list": "Lista"
+      }
+    },
+    "taskForm": {
+      "new": "Nova tarefa",
+      "edit": "Editar tarefa",
+      "title": "Tarefa",
+      "notes": "Notas",
+      "repeat": "Repetir",
+      "frequency": {
+        "DAILY": "Diária",
+        "WEEKLY": "Semanal",
+        "MONTHLY": "Mensal"
+      },
+      "every": "A cada",
+      "unit": {
+        "DAILY": "{n, plural, one {# dia} other {# dias}}",
+        "WEEKLY": "{n, plural, one {# semana} other {# semanas}}",
+        "MONTHLY": "{n, plural, one {# mês} other {# meses}}"
+      },
+      "weekdays": "Em que dias",
+      "weekdaysAny": "Sem dias marcados: uma vez na semana, no dia que der jeito.",
+      "weekdaysFixed": "Aparece nesses dias.",
+      "monthDay": "Dia do mês",
+      "monthDayAny": "Qualquer dia do mês",
+      "monthDayN": "Dia {n}",
+      "startDate": "Começa em",
+      "dayPart": "Quando",
+      "minutes": "Duração (min)",
+      "list": "Lista",
+      "paused": "Pausar",
+      "pausedHint": "Sai dos dias até a retomares.",
+      "delete": "Apagar tarefa",
+      "deleteConfirm": "Apagar \"{title}\" e o histórico dela?"
+    },
+    "errors": {
+      "tooManyLists": "Chegaste ao limite de listas.",
+      "tooManyTasks": "Esta lista chegou ao limite de tarefas."
+    },
+    "templates": {
+      "home": {
+        "name": "Casa",
+        "hint": "Arrumação diária, limpezas da semana e do mês",
+        "tasks": {
+          "makeBed": "Fazer a cama",
+          "dishes": "Lavar a loiça",
+          "tidyLiving": "Arrumar a sala",
+          "trash": "Levar o lixo",
+          "vacuum": "Aspirar a casa",
+          "bathroom": "Limpar a casa de banho",
+          "bedding": "Mudar a roupa da cama",
+          "fridge": "Limpar o frigorífico",
+          "windows": "Limpar os vidros"
+        }
+      },
+      "skin": {
+        "name": "Cuidados de pele",
+        "hint": "Rotina da manhã e da noite, cuidados da semana",
+        "tasks": {
+          "morningSkin": "Limpeza, hidratante e protetor solar",
+          "eveningSkin": "Desmaquilhar, limpar e hidratar",
+          "exfoliate": "Esfoliação",
+          "mask": "Máscara facial",
+          "pillowcase": "Mudar a fronha",
+          "products": "Rever produtos e validades"
+        }
+      },
+      "laundry": {
+        "name": "Roupa",
+        "hint": "Lavar, secar, dobrar e passar a ferro",
+        "tasks": {
+          "darks": "Lavar roupa escura",
+          "lights": "Lavar roupa clara",
+          "towels": "Lavar as toalhas",
+          "fold": "Dobrar e arrumar a roupa",
+          "iron": "Passar a ferro",
+          "closet": "Arrumar o roupeiro"
+        }
+      },
+      "food": {
+        "name": "Comida e supermercado",
+        "hint": "Ementa, lista de compras, supermercado e marmitas",
+        "tasks": {
+          "planMeals": "Planear as refeições da semana",
+          "shoppingList": "Fazer a lista de compras",
+          "market": "Ir ao supermercado",
+          "mealPrep": "Preparar as marmitas",
+          "checkFridge": "Ver o que está a acabar",
+          "bigShop": "Compra grande do mês",
+          "pantry": "Arrumar a despensa"
+        }
+      }
+    }
   }
 }

@@ -152,3 +152,9 @@
 @import './components/nav-locked.css';
 @import './components/oculto.css';
 @import './components/oculto-timer.css';
+@import './components/rotina-shell.css';
+@import './components/rotina-checklist.css';
+@import './components/rotina-cards.css';
+@import './components/rotina-calendar.css';
+@import './components/rotina-lists.css';
+@import './components/rotina-sheet.css';

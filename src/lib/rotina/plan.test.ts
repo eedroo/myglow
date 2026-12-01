@@ -12,6 +12,7 @@ const task = (t: Partial<RotinaTaskDef> & { id: string }): RotinaTaskDef => ({
   dayPart: 'ANYTIME',
   minutes: null,
   paused: false,
+  steps: [],
   frequency: 'DAILY',
   interval: 1,
   weekdays: [],
@@ -83,5 +84,27 @@ describe('rotina: vistas', () => {
   it('intervalo de checks cobre o que fica para trás, a semana e o mês', () => {
     expect(checksRange('2026-12-02', '2026-12-02')).toEqual({ from: '2026-11-26', to: '2026-12-02' });
     expect(checksRange('2026-12-20', '2026-12-26')).toEqual({ from: '2026-12-01', to: '2026-12-26' });
+  });
+
+  it('flexível agendada: aparece no seu dia (na parte do dia) e sai de "esta semana" só nesse dia', () => {
+    const c: RotinaContext = { ...ctx(tasks), plans: new Map([[checkKey('aspirar', '2026-11-29'), '2026-12-03']]) };
+    const thu = dayView(c, '2026-12-03', '2026-12-02');
+    expect(thu.parts.find((p) => p.part === 'ANYTIME')!.items.map((i) => i.taskId)).toContain('aspirar');
+    expect(thu.week).toHaveLength(0);
+    expect(thu.count.total).toBe(4);
+    const wed = dayView(c, '2026-12-02', '2026-12-02');
+    expect(wed.week.map((i) => [i.taskId, i.planned])).toEqual([['aspirar', '2026-12-03']]);
+    const w = weekView(c, '2026-11-29');
+    expect(w.flexible).toHaveLength(0);
+    expect(w.days[4]!.items.map((i) => i.taskId)).toContain('aspirar');
+    // passou o dia sem fazer: ainda conta como por fazer na semana
+    expect(weekRemaining(w, '2026-12-05')).toBe(3 + 2 + 1);
+  });
+
+  it('passos: estado por ocorrência', () => {
+    const withSteps = [task({ id: 'pele', dayPart: 'MORNING', steps: [{ id: 's1', title: 'Limpeza' }, { id: 's2', title: 'Protetor' }] })];
+    const c: RotinaContext = { ...ctx(withSteps), stepChecks: new Set([checkKey('s1', '2026-12-02')]) };
+    expect(dayView(c, '2026-12-02', '2026-12-02').parts[0]!.items[0]!.steps.map((st) => st.done)).toEqual([true, false]);
+    expect(dayView(c, '2026-12-03', '2026-12-02').parts[0]!.items[0]!.steps.map((st) => st.done)).toEqual([false, false]);
   });
 });

@@ -1,7 +1,7 @@
 import type {
   GuidedRun, JourneyUnlock, OcultoDream, OcultoGlyph, OcultoParadigm, OcultoProgress, OcultoReview, OcultoSession,
   BirthProfile, CourseProgress, DailyEntry, GuideReport, LessonProgress, Month, NotificationLog, NotificationPrefs,
-  ProjectIntention, RecapView, RitualHabit, RitualHabitLog, RotinaCheck, RotinaList, RotinaTask, User, UserActiveDay, UserAiContent, Week, WeekDayNote, XpEvent, Year,
+  ProjectIntention, RecapView, RitualHabit, RitualHabitLog, RotinaCheck, RotinaList, RotinaPlan, RotinaStep, RotinaStepCheck, RotinaTask, User, UserActiveDay, UserAiContent, Week, WeekDayNote, XpEvent, Year,
 } from '@prisma/client';
 import { fromDbDate } from '@/lib/dates';
 
@@ -50,7 +50,9 @@ export interface ExportSource {
   journeyUnlocks: JourneyUnlock[];
   /** N5: hábitos dos rituais e os dias em que ficaram feitos. */
   rituals?: (RitualHabit & { logs: RitualHabitLog[] })[];
-  rotina?: (RotinaList & { tasks: (RotinaTask & { checks: RotinaCheck[] })[] })[];
+  rotina?: (RotinaList & {
+    tasks: (RotinaTask & { checks: RotinaCheck[]; steps?: (RotinaStep & { checks: RotinaStepCheck[] })[]; plans?: RotinaPlan[] })[];
+  })[];
   /** Grimório Oculto: progresso, diário do treino e avaliações (opcional: só quem o tem). */
   oculto?: { progress: OcultoProgress | null; sessions: OcultoSession[]; reviews: OcultoReview[]; dreams?: OcultoDream[]; glyphs?: OcultoGlyph[]; paradigm?: OcultoParadigm | null };
 }
@@ -120,6 +122,8 @@ export function buildExport(data: ExportSource, now: Date = new Date()) {
         title: t.title, notes: t.notes, frequency: t.frequency, interval: t.interval, weekdays: t.weekdays, monthDay: t.monthDay,
         dayPart: t.dayPart, minutes: t.minutes, startDate: day(t.startDate), pausedAt: iso(t.pausedAt), createdAt: iso(t.createdAt),
         done: t.checks.map((c) => ({ occurrence: day(c.occurrence), doneOn: day(c.doneOn), doneAt: iso(c.doneAt) })),
+        steps: (t.steps ?? []).map((st) => ({ title: st.title, done: st.checks.map((c) => day(c.occurrence)) })),
+        planned: (t.plans ?? []).map((pl) => ({ occurrence: day(pl.occurrence), day: day(pl.day) })),
       })),
     })),
     oculto: data.oculto && {

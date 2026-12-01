@@ -4,6 +4,7 @@ import { addDays, formatDateRange, formatDayMonth, isDateISO } from '@/lib/dates
 import { weekdayTitle } from '@/lib/rotina/format';
 import { weekStartOf } from '@/lib/weeks';
 import { weekView } from '@/lib/rotina/plan';
+import { monthStartOf } from '@/lib/rotina/recurrence';
 import { loadRotina, rotinaPage } from '@/lib/rotina/server';
 import { RotinaHeader } from '@/components/rotina/RotinaHeader';
 import { RotinaChecklist, type RotinaChecklistSection } from '@/components/rotina/RotinaChecklist';
@@ -18,7 +19,7 @@ export default async function RotinaWeekPage({ searchParams }: { searchParams: {
   const { userId, today, locale } = await rotinaPage();
   const start = weekStartOf(searchParams.s && isDateISO(searchParams.s) ? searchParams.s : today);
   const end = addDays(start, 6);
-  const [t, ctx] = await Promise.all([getTranslations('rotina'), loadRotina(userId, start, end)]);
+  const [t, ctx] = await Promise.all([getTranslations('rotina'), loadRotina(userId, monthStartOf(start), end)]);
   const v = weekView(ctx, start);
   const current = weekStartOf(today);
 
@@ -35,6 +36,7 @@ export default async function RotinaWeekPage({ searchParams }: { searchParams: {
       href: `/rotina?d=${d.date}`,
       items: d.items,
       showCount: true,
+      date: d.date,
     });
   }
 
@@ -52,7 +54,7 @@ export default async function RotinaWeekPage({ searchParams }: { searchParams: {
       {sections.length === 0 ? (
         <p className="mg-rotina-board__empty">{t('week.empty')}</p>
       ) : (
-        <RotinaChecklist key={start} sections={sections} compact />
+        <RotinaChecklist key={start} sections={sections} today={today} compact />
       )}
     </>
   );

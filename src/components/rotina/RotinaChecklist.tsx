@@ -3,8 +3,11 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { setRotinaCheck } from '@/actions/rotina';
+import { CalendarClock, ChevronDown } from 'lucide-react';
+import { setRotinaCheck, setRotinaStepCheck } from '@/actions/rotina';
+import type { DateISO } from '@/lib/dates';
 import type { RotinaItem } from '@/lib/rotina/types';
+import { RotinaPlanSheet, planDays } from './RotinaPlanSheet';
 import { useRotinaLabels } from './useRotinaLabels';
 
 export interface RotinaChecklistRow extends RotinaItem {
@@ -23,23 +26,51 @@ export interface RotinaChecklistSection {
   showCount?: boolean;
   /** Ligação no título (ex.: dia da semana → dia). */
   href?: string;
+  /** Dia a que a secção pertence (as agendadas para ele não repetem "para <dia>"). */
+  date?: DateISO;
 }
 
 const rowKey = (i: RotinaItem) => `${i.taskId}|${i.occurrence}`;
+const stepKey = (stepId: string, occurrence: DateISO) => `${stepId}|${occurrence}`;
 
 /**
  * Listas com check redondo na cor da lista, agrupadas em secções (como o app Lembretes).
- * O check é optimista: muda logo e volta atrás se a gravação falhar.
+ * Os checks (da tarefa e dos passos) são optimistas: mudam logo e voltam atrás se a gravação falhar.
+ * Tarefas com passos abrem-nos por baixo; as flexíveis têm "Agendar" para um dia do seu período.
  */
-export function RotinaChecklist({ sections, compact = false }: { sections: RotinaChecklistSection[]; compact?: boolean }) {
+export function RotinaChecklist({ sections, today, compact = false }: { sections: RotinaChecklistSection[]; today: DateISO; compact?: boolean }) {
   const t = useTranslations('rotina');
   const terr = useTranslations();
-  const { meta } = useRotinaLabels();
+  const { meta, dayLabel } = useRotinaLabels();
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
+  const [stepOverrides, setStepOverrides] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [planning, setPlanning] = useState<RotinaItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
 
   const isDone = (i: RotinaItem) => overrides[rowKey(i)] ?? i.done;
+  const isStepDone = (stepId: string, i: RotinaItem) => stepOverrides[stepKey(stepId, i.occurrence)] ?? i.steps.find((st) => st.id === stepId)?.done ?? false;
+
+  const toggleStep = (item: RotinaItem, stepId: string) => {
+    const key = stepKey(stepId, item.occurrence);
+    const next = !isStepDone(stepId, item);
+    const all = item.steps.every((st) => (st.id === stepId ? next : isStepDone(st.id, item)));
+    const taskKey = rowKey(item);
+    const before = isDone(item);
+    setError(null);
+    setStepOverrides((o) => ({ ...o, [key]: next }));
+    // Todos feitos → a tarefa fica feita; desmarcar um passo → a tarefa deixa de estar feita (como no servidor).
+    if (all || !next) setOverrides((o) => ({ ...o, [taskKey]: all }));
+    startTransition(async () => {
+      const res = await setRotinaStepCheck({ stepId, occurrence: item.occurrence, done: next });
+      if (!res.ok) {
+        setStepOverrides((o) => ({ ...o, [key]: !next }));
+        setOverrides((o) => ({ ...o, [taskKey]: before }));
+        setError(res.error);
+      }
+    });
+  };
 
   const toggle = (item: RotinaItem) => {
     const key = rowKey(item);
@@ -88,8 +119,12 @@ export function RotinaChecklist({ sections, compact = false }: { sections: Rotin
               <ul className="mg-rotina-checklist__list">
                 {s.items.map((item) => {
                   const d = isDone(item);
+                  const k = rowKey(item);
+                  const stepsDone = item.steps.filter((st) => isStepDone(st.id, item)).length;
+                  const canPlan = item.flexible && !d && planDays(item, today).length > 0;
                   return (
-                    <li key={rowKey(item)} className={d ? 'mg-rotina-row mg-rotina-row--done' : 'mg-rotina-row'}>
+                    <li key={k} className={d ? 'mg-rotina-row mg-rotina-row--done' : 'mg-rotina-row'}>
+                      <div className="mg-rotina-row__line">
                       <button
                         type="button"
                         className={`mg-rotina-row__check mg-rotina-color--${item.color}`}
@@ -105,9 +140,51 @@ export function RotinaChecklist({ sections, compact = false }: { sections: Rotin
                           <span className={`mg-rotina-row__list mg-rotina-color--${item.color}`}>{item.listName}</span>
                           {!compact && <> · {meta(item)}</>}
                           {item.when && <> · {item.when}</>}
+                          {item.planned && item.planned !== s.date && <> · {t('plan.on', { day: dayLabel(item.planned) })}</>}
                         </span>
                         {!compact && item.notes && <span className="mg-rotina-row__notes">{item.notes}</span>}
                       </div>
+                      {item.steps.length > 0 && (
+                        <button
+                          type="button"
+                          className={open[k] ? 'mg-rotina-row__tool mg-rotina-row__tool--open' : 'mg-rotina-row__tool'}
+                          aria-expanded={!!open[k]}
+                          aria-label={t('steps.toggle', { title: item.title })}
+                          onClick={() => setOpen((o) => ({ ...o, [k]: !o[k] }))}
+                        >
+                          <span className="mg-rotina-row__steps-count">
+                            {stepsDone}/{item.steps.length}
+                          </span>
+                          <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      )}
+                      {canPlan && (
+                        <button type="button" className="mg-rotina-row__tool" aria-label={t('plan.button', { title: item.title })} onClick={() => setPlanning(item)}>
+                          <CalendarClock size={18} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      )}
+                      </div>
+                      {item.steps.length > 0 && open[k] && (
+                        <ul className="mg-rotina-row__steps">
+                          {item.steps.map((st) => {
+                            const sd = isStepDone(st.id, item);
+                            return (
+                              <li key={st.id} className={sd ? 'mg-rotina-step mg-rotina-step--done' : 'mg-rotina-step'}>
+                                <button
+                                  type="button"
+                                  className={`mg-rotina-step__check mg-rotina-color--${item.color}`}
+                                  aria-pressed={sd}
+                                  aria-label={sd ? t('check.undo', { title: st.title }) : t('check.do', { title: st.title })}
+                                  onClick={() => toggleStep(item, st.id)}
+                                >
+                                  <span className="mg-rotina-step__circle" aria-hidden="true" />
+                                </button>
+                                <span className="mg-rotina-step__title">{st.title}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </li>
                   );
                 })}
@@ -116,6 +193,7 @@ export function RotinaChecklist({ sections, compact = false }: { sections: Rotin
           </section>
         );
       })}
+      <RotinaPlanSheet item={planning} today={today} onClose={() => setPlanning(null)} onError={setError} />
     </div>
   );
 }

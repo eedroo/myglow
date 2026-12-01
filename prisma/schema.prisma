@@ -940,6 +940,8 @@ model RotinaTask {
   user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   list      RotinaList      @relation(fields: [listId], references: [id], onDelete: Cascade)
   checks    RotinaCheck[]
+  steps     RotinaStep[]
+  plans     RotinaPlan[]
 
   @@index([userId, listId, position])
 }
@@ -953,6 +955,45 @@ model RotinaCheck {
   doneAt     DateTime   @default(now())
   task       RotinaTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, occurrence])
+  @@index([userId, occurrence])
+}
+
+// Passo de uma tarefa (ex.: limpeza → sérum → hidratante → protetor). Ligado só à tarefa (cascata).
+model RotinaStep {
+  id        String            @id @default(cuid())
+  taskId    String
+  userId    String
+  title     String            @db.VarChar(80)
+  position  Int
+  createdAt DateTime          @default(now())
+  task      RotinaTask        @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  checks    RotinaStepCheck[]
+
+  @@index([taskId, position])
+}
+
+// Passo feito numa ocorrência da tarefa (mesma chave de ocorrência que `RotinaCheck`).
+model RotinaStepCheck {
+  stepId     String
+  userId     String
+  occurrence DateTime   @db.Date
+  doneAt     DateTime   @default(now())
+  step       RotinaStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+
+  @@id([stepId, occurrence])
+  @@index([userId, occurrence])
+}
+
+// Dia escolhido para uma tarefa flexível (uma vez na semana / no mês), dentro do seu período.
+model RotinaPlan {
+  taskId     String
+  userId     String
+  occurrence DateTime   @db.Date
+  day        DateTime   @db.Date
+  createdAt  DateTime   @default(now())
+  task       RotinaTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@id([taskId, occurrence])
   @@index([userId, occurrence])

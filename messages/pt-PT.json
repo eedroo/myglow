@@ -2941,7 +2941,12 @@
       "paused": "Pausar",
       "pausedHint": "Sai dos dias até a retomares.",
       "delete": "Apagar tarefa",
-      "deleteConfirm": "Apagar \"{title}\" e o histórico dela?"
+      "deleteConfirm": "Apagar \"{title}\" e o histórico dela?",
+      "steps": "Passos",
+      "stepsHint": "Ao marcar todos, a tarefa fica feita.",
+      "addStep": "Acrescentar passo",
+      "stepPlaceholder": "Passo {n}",
+      "removeStep": "Tirar o passo {n}"
     },
     "errors": {
       "tooManyLists": "Chegaste ao limite de listas.",
@@ -2967,12 +2972,20 @@
         "name": "Cuidados de pele",
         "hint": "Rotina da manhã e da noite, cuidados da semana",
         "tasks": {
-          "morningSkin": "Limpeza, hidratante e protetor solar",
-          "eveningSkin": "Desmaquilhar, limpar e hidratar",
+          "morningSkin": "Cuidados de pele da manhã",
+          "eveningSkin": "Cuidados de pele da noite",
           "exfoliate": "Esfoliação",
           "mask": "Máscara facial",
           "pillowcase": "Mudar a fronha",
           "products": "Rever produtos e validades"
+        },
+        "steps": {
+          "cleanse": "Limpeza",
+          "serum": "Sérum",
+          "moisturize": "Hidratante",
+          "spf": "Protetor solar",
+          "removeMakeup": "Desmaquilhante",
+          "treatment": "Tratamento (ácido ou retinol)"
         }
       },
       "laundry": {
@@ -3000,6 +3013,25 @@
           "pantry": "Arrumar a despensa"
         }
       }
+    },
+    "steps": {
+      "toggle": "Ver os passos de {title}",
+      "count": "{n, plural, one {# passo} other {# passos}}"
+    },
+    "plan": {
+      "button": "Agendar {title}",
+      "title": "Em que dia?",
+      "none": "Tirar o dia",
+      "on": "para {day}",
+      "hintWeek": "Escolhe o dia desta semana em que a vais fazer.",
+      "hintMonth": "Escolhe o dia deste mês em que a vais fazer."
+    },
+    "stats": {
+      "title": "Constância",
+      "window": "Nas últimas 4 semanas",
+      "rate": "{pct}%",
+      "task": "{done} de {total}",
+      "listRate": "{pct}% nas últimas 4 semanas"
     }
   }
 }

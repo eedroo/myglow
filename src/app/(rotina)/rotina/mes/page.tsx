@@ -63,7 +63,7 @@ export default async function RotinaMonthPage({ searchParams }: { searchParams: 
         weekdayLabels={[0, 1, 2, 3, 4, 5, 6].map((d) => t(`weekdays.letter.${d}`))}
         dayLabel={(date, c) => `${formatLongDate(date, locale)} · ${t('progressLabel', { done: c.done, total: c.total })}`}
       />
-      {sections.length > 0 && <RotinaChecklist key={mk(year, month)} sections={sections} />}
+      {sections.length > 0 && <RotinaChecklist key={mk(year, month)} sections={sections} today={today} />}
       {v.weeks.length > 0 && (
         <section aria-labelledby="rotina-month-weeks">
           <h2 id="rotina-month-weeks" className="mg-rotina-board__heading">

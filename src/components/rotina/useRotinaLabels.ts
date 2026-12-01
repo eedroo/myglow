@@ -1,6 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type { DateISO } from '@/lib/dates';
+import { weekdayOf } from '@/lib/rotina/recurrence';
 import type { RotinaFrequency } from '@/lib/rotina/types';
 
 interface RuleLike {
@@ -31,5 +33,8 @@ export function useRotinaLabels() {
   const meta = (r: RuleLike): string =>
     [recurrence(r), r.minutes ? t('recurrence.minutes', { n: r.minutes }) : null].filter(Boolean).join(' · ');
 
-  return { recurrence, meta, weekday };
+  /** "qui 3" / "Thu 3". */
+  const dayLabel = (date: DateISO): string => `${weekday(weekdayOf(date))} ${Number(date.slice(8))}`;
+
+  return { recurrence, meta, weekday, dayLabel };
 }

@@ -2941,7 +2941,12 @@
       "paused": "Pause",
       "pausedHint": "Hidden from your days until you resume it.",
       "delete": "Delete task",
-      "deleteConfirm": "Delete \"{title}\" and its history?"
+      "deleteConfirm": "Delete \"{title}\" and its history?",
+      "steps": "Steps",
+      "stepsHint": "Tick them all and the task is done.",
+      "addStep": "Add step",
+      "stepPlaceholder": "Step {n}",
+      "removeStep": "Remove step {n}"
     },
     "errors": {
       "tooManyLists": "You've reached the list limit.",
@@ -2967,12 +2972,20 @@
         "name": "Skincare",
         "hint": "Morning and evening routine, weekly treats",
         "tasks": {
-          "morningSkin": "Cleanse, moisturise and SPF",
-          "eveningSkin": "Remove make-up, cleanse and moisturise",
+          "morningSkin": "Morning skincare",
+          "eveningSkin": "Evening skincare",
           "exfoliate": "Exfoliate",
           "mask": "Face mask",
           "pillowcase": "Change the pillowcase",
           "products": "Check products and expiry dates"
+        },
+        "steps": {
+          "cleanse": "Cleanser",
+          "serum": "Serum",
+          "moisturize": "Moisturiser",
+          "spf": "SPF",
+          "removeMakeup": "Make-up remover",
+          "treatment": "Treatment (acid or retinol)"
         }
       },
       "laundry": {
@@ -3000,6 +3013,25 @@
           "pantry": "Tidy the cupboards"
         }
       }
+    },
+    "steps": {
+      "toggle": "Show the steps for {title}",
+      "count": "{n, plural, one {# step} other {# steps}}"
+    },
+    "plan": {
+      "button": "Schedule {title}",
+      "title": "Which day?",
+      "none": "Remove the day",
+      "on": "on {day}",
+      "hintWeek": "Pick the day this week you'll do it.",
+      "hintMonth": "Pick the day this month you'll do it."
+    },
+    "stats": {
+      "title": "Consistency",
+      "window": "Over the last 4 weeks",
+      "rate": "{pct}%",
+      "task": "{done} of {total}",
+      "listRate": "{pct}% over the last 4 weeks"
     }
   }
 }

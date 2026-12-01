@@ -38,6 +38,7 @@ export async function listRotinaTasks(userId: string, listId?: string): Promise<
     select: {
       id: true, listId: true, title: true, notes: true, frequency: true, interval: true, weekdays: true,
       monthDay: true, dayPart: true, minutes: true, startDate: true, pausedAt: true,
+      steps: { orderBy: [{ position: 'asc' }, { createdAt: 'asc' }], select: { id: true, title: true } },
     },
   });
   return rows.map(({ startDate, pausedAt, ...r }) => ({ ...r, startDate: fromDbDate(startDate), paused: pausedAt !== null }));
@@ -49,17 +50,23 @@ export async function countRotinaTasksByList(userId: string): Promise<Map<string
   return new Map(rows.map((r) => [r.listId, r._count._all]));
 }
 
-/** Tarefas, listas e checks com ocorrência em `[from, to]`. */
+/** Tarefas, listas, checks, passos feitos e dias agendados com ocorrência em `[from, to]`. */
 export async function loadRotina(userId: string, from: DateISO, to: DateISO): Promise<RotinaContext> {
-  const [lists, tasks, checks] = await Promise.all([
+  const occurrence = { gte: toDbDate(from), lte: toDbDate(to) };
+  const [lists, tasks, checks, stepChecks, plans] = await Promise.all([
     listRotinaLists(userId),
     listRotinaTasks(userId),
-    db.rotinaCheck.findMany({
-      where: { userId, occurrence: { gte: toDbDate(from), lte: toDbDate(to) } },
-      select: { taskId: true, occurrence: true },
-    }),
+    db.rotinaCheck.findMany({ where: { userId, occurrence }, select: { taskId: true, occurrence: true } }),
+    db.rotinaStepCheck.findMany({ where: { userId, occurrence }, select: { stepId: true, occurrence: true } }),
+    db.rotinaPlan.findMany({ where: { userId, occurrence }, select: { taskId: true, occurrence: true, day: true } }),
   ]);
-  return { lists, tasks, checks: new Set(checks.map((c) => checkKey(c.taskId, fromDbDate(c.occurrence)))) };
+  return {
+    lists,
+    tasks,
+    checks: new Set(checks.map((c) => checkKey(c.taskId, fromDbDate(c.occurrence)))),
+    stepChecks: new Set(stepChecks.map((c) => checkKey(c.stepId, fromDbDate(c.occurrence)))),
+    plans: new Map(plans.map((p) => [checkKey(p.taskId, fromDbDate(p.occurrence)), fromDbDate(p.day)])),
+  };
 }
 
 /** Contexto das páginas da Rotina: sessão, recurso `rotina`, hoje no fuso da pessoa e língua. */

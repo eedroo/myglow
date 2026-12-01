@@ -212,3 +212,37 @@
   font-size: var(--text-md);
   cursor: pointer;
 }
+
+/* Constância da lista (últimas 4 semanas) */
+.mg-rotina-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  box-shadow: var(--rotina-shadow);
+}
+
+.mg-rotina-stats__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mg-rotina-stats__title {
+  color: var(--rotina-label-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.mg-rotina-stats__value {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-stats__hint {
+  color: var(--rotina-label-2);
+  font-size: 0.8125rem;
+}

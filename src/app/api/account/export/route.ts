@@ -40,7 +40,7 @@ export async function GET() {
       guidedRuns: { orderBy: { startedAt: 'asc' } },
       journeyUnlocks: { orderBy: { unlockedAt: 'asc' } },
       ritualHabits: { orderBy: [{ slot: 'asc' }, { position: 'asc' }], include: { logs: { orderBy: { date: 'asc' } } } },
-      rotinaLists: { orderBy: { position: 'asc' }, include: { tasks: { orderBy: { position: 'asc' }, include: { checks: { orderBy: { occurrence: 'asc' } } } } } },
+      rotinaLists: { orderBy: { position: 'asc' }, include: { tasks: { orderBy: { position: 'asc' }, include: { checks: { orderBy: { occurrence: 'asc' } }, steps: { orderBy: { position: 'asc' }, include: { checks: { orderBy: { occurrence: 'asc' } } } }, plans: { orderBy: { occurrence: 'asc' } } } } } },
       ocultoProgress: true,
       ocultoSessions: { orderBy: { createdAt: 'asc' } },
       ocultoReviews: { orderBy: { createdAt: 'asc' } },

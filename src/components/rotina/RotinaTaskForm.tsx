@@ -2,10 +2,12 @@
 
 import { useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
+import { Plus, X } from 'lucide-react';
 import {
   ROTINA_DAY_PARTS,
   ROTINA_FREQUENCIES,
   ROTINA_MAX_INTERVAL,
+  ROTINA_MAX_STEPS,
   type RotinaDayPart,
   type RotinaFrequency,
   type RotinaListDef,
@@ -24,6 +26,8 @@ export interface RotinaTaskFormValue {
   minutes: number | null;
   startDate: string;
   paused: boolean;
+  /** Passos na ordem (`id` null nos novos). `key` só serve à lista no ecrã. */
+  steps: { key: string; id: string | null; title: string }[];
 }
 
 const WEEK = [0, 1, 2, 3, 4, 5, 6];
@@ -51,11 +55,15 @@ export function RotinaTaskForm({
   const [v, setV] = useState(initial);
   const set = (patch: Partial<RotinaTaskFormValue>) => setV((cur) => ({ ...cur, ...patch }));
 
+  const setStep = (key: string, title: string) => set({ steps: v.steps.map((st) => (st.key === key ? { ...st, title } : st)) });
+  const addStep = () => set({ steps: [...v.steps, { key: `new-${Date.now()}`, id: null, title: '' }] });
+  const removeStep = (key: string) => set({ steps: v.steps.filter((st) => st.key !== key) });
+
   const toggleDay = (d: number) => set({ weekdays: v.weekdays.includes(d) ? v.weekdays.filter((x) => x !== d) : [...v.weekdays, d] });
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (v.title.trim()) onSubmit({ ...v, title: v.title.trim() });
+    if (v.title.trim()) onSubmit({ ...v, title: v.title.trim(), steps: v.steps.filter((st) => st.title.trim()).map((st) => ({ ...st, title: st.title.trim() })) });
   };
 
   return (
@@ -80,6 +88,41 @@ export function RotinaTaskForm({
           aria-label={t('notes')}
           onChange={(e) => set({ notes: e.target.value })}
         />
+      </div>
+
+      <div className="mg-rotina-form__card">
+        <div className="mg-rotina-form__field">
+          <span className="mg-rotina-form__label">
+            {t('steps')}
+            <span className="mg-rotina-form__help">{t('stepsHint')}</span>
+          </span>
+          {v.steps.length > 0 && (
+            <ol className="mg-rotina-form__steps">
+              {v.steps.map((st, i) => (
+                <li key={st.key} className="mg-rotina-form__step">
+                  <input
+                    className="mg-rotina-form__input"
+                    value={st.title}
+                    maxLength={80}
+                    autoFocus={st.id === null && i === v.steps.length - 1 && st.title === ''}
+                    placeholder={t('stepPlaceholder', { n: i + 1 })}
+                    aria-label={t('stepPlaceholder', { n: i + 1 })}
+                    onChange={(e) => setStep(st.key, e.target.value)}
+                  />
+                  <button type="button" className="mg-rotina-form__step-remove" aria-label={t('removeStep', { n: i + 1 })} onClick={() => removeStep(st.key)}>
+                    <X size={16} strokeWidth={2.25} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {v.steps.length < ROTINA_MAX_STEPS && (
+            <button type="button" className="mg-rotina-add" onClick={addStep}>
+              <Plus size={18} strokeWidth={2.25} aria-hidden="true" />
+              {t('addStep')}
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="mg-rotina-form__card">

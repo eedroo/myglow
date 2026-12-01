@@ -284,6 +284,77 @@
   color: var(--rotina-on-color);
 }
 
+/* Passos no formulário da tarefa */
+.mg-rotina-form__steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mg-rotina-form__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+}
+
+.mg-rotina-form__step + .mg-rotina-form__step {
+  border-top: var(--border-width) solid var(--rotina-separator);
+}
+
+.mg-rotina-form__step-remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rotina-surface-2);
+  color: var(--rotina-label-2);
+  cursor: pointer;
+}
+
+/* Agendar uma flexível: escolher o dia */
+.mg-rotina-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mg-rotina-plan__task {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.mg-rotina-plan__days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--space-2);
+}
+
+.mg-rotina-plan__day {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--rotina-radius);
+  background: var(--rotina-surface);
+  color: var(--rotina-label);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mg-rotina-plan__day--on {
+  background: var(--rotina-tint);
+  color: var(--rotina-on-color);
+}
+
 /* Controlo segmentado do iOS */
 .mg-rotina-seg {
   display: flex;

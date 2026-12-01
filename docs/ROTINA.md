@@ -16,7 +16,11 @@ aconteceu com o Foco no corpo (`docs/FOCO-NO-CORPO-SEPARACAO.md`). Não mexe no 
   - diárias, a cada N dias;
   - semanais em dias marcados, ou flexíveis ("uma vez na semana, no dia que der"), a cada N semanas;
   - mensais num dia do mês (31 = último dia nos meses curtos), ou flexíveis ("uma vez no mês"), a cada N meses;
-  - parte do dia (manhã, tarde, noite, a qualquer hora), duração em minutos, notas, pausa.
+  - parte do dia (manhã, tarde, noite, a qualquer hora), duração em minutos, notas, pausa;
+  - **passos** (até 15, ex.: limpeza → sérum → hidratante → protetor), cada um com o seu check por ocorrência.
+- **Agendar** uma flexível para um dia do seu período (semana ou mês, de hoje em diante): passa a aparecer nesse dia,
+  na sua parte do dia, e conta no progresso desse dia; nos outros dias continua em "Esta semana"/"Este mês" com "para qui 3".
+- **Constância** nas últimas 4 semanas, por lista (em "Minhas listas" e no topo da lista) e por tarefa.
 - **Dia** (`/rotina`, `?d=AAAA-MM-DD`): cartões com o que falta hoje, na semana e no mês; as fixas do dia agrupadas em
   Manhã · Tarde · Noite · A qualquer hora; "Esta semana" e "Este mês" com as flexíveis; e, só no dia de hoje,
   "Ficou para trás" (semanais e mensais fixas dos últimos 6 dias, que ainda se podem marcar — as diárias recomeçam).
@@ -33,6 +37,13 @@ aconteceu com o Foco no corpo (`docs/FOCO-NO-CORPO-SEPARACAO.md`). Não mexe no 
   (`isValidOccurrence`). Desmarcar apaga o check. `doneOn` guarda o dia (no fuso da pessoa) em que foi feito.
 - A repetição conta a partir de `startDate` (dia da criação; escolhido pela pessoa quando N > 1). Nas flexíveis,
   a semana/mês da âncora conta inteiro.
+- Passos (`RotinaStep`, `RotinaStepCheck`): marcar todos marca a tarefa; desmarcar um desmarca a tarefa. Marcar a
+  tarefa directamente continua possível (não mexe nos passos). Editar os passos mantém o histórico dos que ficam.
+- Agendar (`RotinaPlan`, um por ocorrência flexível): só dias do período; tirar o dia devolve-a a "Esta semana"/"Este mês".
+  Uma agendada para um dia que passou sem ser feita continua por fazer na semana (ainda há tempo).
+- Constância (`src/lib/rotina/stats.ts`): conta só o que já não se pode fazer — dias passados, e o dia de hoje ou o
+  período em curso apenas se já estão feitos. Nunca penaliza o que ainda está a tempo. Tarefas pausadas não contam.
+- Passos, passos feitos e dias agendados ligam-se só à tarefa (cascata), sem relação nova no `User`.
 - Pausar esconde a tarefa dos dias sem apagar o histórico. Apagar uma lista apaga as tarefas e os checks.
 - Limites: 30 listas, 60 tarefas por lista, intervalo até 12.
 - Datas sempre `DateISO` com `toDbDate`/`fromDbDate`; semanas de domingo a sábado com `src/lib/weeks.ts`.
@@ -42,13 +53,13 @@ aconteceu com o Foco no corpo (`docs/FOCO-NO-CORPO-SEPARACAO.md`). Não mexe no 
 
 | Camada | Ficheiros |
 |---|---|
-| Lógica pura (com testes) | `src/lib/rotina/types.ts`, `recurrence.ts` (+ `.test.ts`), `plan.ts` (+ `.test.ts`), `validation.ts`, `templates.ts`, `format.ts` |
+| Lógica pura (com testes) | `src/lib/rotina/types.ts`, `recurrence.ts` (+ `.test.ts`), `plan.ts` (+ `.test.ts`), `validation.ts`, `templates.ts`, `format.ts`, `stats.ts` (+ `.test.ts`) |
 | Servidor | `src/lib/rotina/server.ts` (leitura, `rotinaPage`, `hasRotina`), `src/actions/rotina.ts` |
 | Rotas | `src/app/(rotina)/layout.tsx`, `src/app/(rotina)/rotina/{page,error}.tsx`, `semana/page.tsx`, `mes/page.tsx`, `listas/page.tsx`, `listas/[id]/page.tsx` |
-| Componentes | `src/components/rotina/*` (14 componentes + `useRotinaLabels`) |
+| Componentes | `src/components/rotina/*` (15 componentes + `useRotinaLabels`) |
 | CSS | `src/styles/components/rotina-{shell,checklist,cards,calendar,lists,sheet}.css` + os tokens `--rotina-*` de `src/styles/tokens.css` (claro e escuro) |
 | Mensagens | namespace `rotina` em `messages/{pt-PT,pt-BR,en}.json` |
-| Banco | enums `RotinaFrequency`, `RotinaDayPart`; modelos `RotinaList`, `RotinaTask`, `RotinaCheck`; migração `prisma/migrations/20270109120000_rotina` |
+| Banco | enums `RotinaFrequency`, `RotinaDayPart`; modelos `RotinaList`, `RotinaTask`, `RotinaCheck`, `RotinaStep`, `RotinaStepCheck`, `RotinaPlan`; migrações `prisma/migrations/20270109120000_rotina` e `20270110120000_rotina_steps_plans` |
 
 ### Pontos de ligação no MYGLOW (o que tirar quando sair)
 
@@ -70,6 +81,5 @@ aconteceu com o Foco no corpo (`docs/FOCO-NO-CORPO-SEPARACAO.md`). Não mexe no 
 ## Ideias para a seguir (não feitas)
 
 - Lembretes push por parte do dia (manhã/tarde/noite), com a mesma infraestrutura de avisos.
-- Arrastar para ordenar; sub-tarefas (checklists dentro de uma tarefa, ex.: passos do skincare).
-- "Planear" uma flexível para um dia da semana; adiar uma ocorrência.
-- Estatísticas de constância por lista (semanas cumpridas, sequências).
+- Arrastar para ordenar; adiar uma ocorrência fixa para outro dia.
+- Sequências (semanas seguidas cumpridas) e um gráfico da constância ao longo dos meses.

@@ -4,19 +4,24 @@ import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
 import { db } from '@/lib/db';
-import { fromDbDate, toDbDate, todayInTz } from '@/lib/dates';
+import { addDays, compareDates, fromDbDate, toDbDate, todayInTz } from '@/lib/dates';
 import { getEntitlements } from '@/lib/entitlements/server';
-import { isValidOccurrence } from '@/lib/rotina/recurrence';
+import { isFlexible, isValidOccurrence } from '@/lib/rotina/recurrence';
+import { monthOf, monthRange } from '@/lib/weeks';
 import { rotinaTemplate } from '@/lib/rotina/templates';
 import { ROTINA_MAX_LISTS, ROTINA_MAX_TASKS_PER_LIST } from '@/lib/rotina/types';
 import {
   rotinaCheckSchema,
   rotinaListSchema,
+  rotinaPlanSchema,
+  rotinaStepCheckSchema,
   rotinaTaskSchema,
   rotinaUpdateListSchema,
   rotinaUpdateTaskSchema,
   type RotinaCheckInput,
   type RotinaListInput,
+  type RotinaPlanInput,
+  type RotinaStepCheckInput,
   type RotinaTaskInput,
 } from '@/lib/rotina/validation';
 
@@ -103,6 +108,7 @@ export async function createRotinaFromTemplate(key: string): Promise<IdResult> {
           minutes: task.minutes ?? null,
           startDate: today,
           position,
+          steps: { create: (task.steps ?? []).map((key, i) => ({ userId: user.id, title: t(`steps.${key}`), position: i })) },
         })),
       },
     },
@@ -119,14 +125,20 @@ export async function createRotinaTask(input: RotinaTaskInput): Promise<Result> 
   if (!user) return UNAUTHORIZED;
   const p = rotinaTaskSchema.safeParse(input);
   if (!p.success) return INVALID;
-  const { startDate, ...data } = p.data;
+  const { startDate, steps, ...data } = p.data;
   const list = await db.rotinaList.findFirst({ where: { id: data.listId, userId: user.id }, select: { id: true } });
   if (!list) return INVALID;
   const count = await db.rotinaTask.count({ where: { listId: list.id } });
   if (count >= ROTINA_MAX_TASKS_PER_LIST) return { ok: false, error: 'rotina.errors.tooManyTasks' };
   const last = await db.rotinaTask.findFirst({ where: { listId: list.id }, orderBy: { position: 'desc' }, select: { position: true } });
   await db.rotinaTask.create({
-    data: { userId: user.id, ...data, startDate: toDbDate(startDate ?? todayInTz(user.timezone)), position: (last?.position ?? -1) + 1 },
+    data: {
+      userId: user.id,
+      ...data,
+      startDate: toDbDate(startDate ?? todayInTz(user.timezone)),
+      position: (last?.position ?? -1) + 1,
+      steps: { create: steps.map((st, position) => ({ userId: user.id, title: st.title, position })) },
+    },
   });
   refresh();
   return { ok: true };
@@ -143,15 +155,26 @@ export async function updateRotinaTask(input: { id: string; task: RotinaTaskInpu
   if (!current) return INVALID;
   const list = await db.rotinaList.findFirst({ where: { id: task.listId, userId: user.id }, select: { id: true } });
   if (!list) return INVALID;
-  const { startDate, ...data } = task;
-  await db.rotinaTask.update({
-    where: { id },
-    data: {
-      ...data,
-      startDate: startDate ? toDbDate(startDate) : current.startDate,
-      pausedAt: paused ? (current.pausedAt ?? new Date()) : null,
-    },
-  });
+  const { startDate, steps, ...data } = task;
+  // Passos: os que vêm com id desta tarefa mantêm-se (e o histórico); os novos criam-se; os que saíram apagam-se.
+  const existing = new Set((await db.rotinaStep.findMany({ where: { taskId: id }, select: { id: true } })).map((st) => st.id));
+  const kept = steps.filter((st) => st.id && existing.has(st.id)).map((st) => st.id as string);
+  await db.$transaction([
+    db.rotinaTask.update({
+      where: { id },
+      data: {
+        ...data,
+        startDate: startDate ? toDbDate(startDate) : current.startDate,
+        pausedAt: paused ? (current.pausedAt ?? new Date()) : null,
+      },
+    }),
+    db.rotinaStep.deleteMany({ where: { taskId: id, id: { notIn: kept } } }),
+    ...steps.map((st, position) =>
+      st.id && existing.has(st.id)
+        ? db.rotinaStep.update({ where: { id: st.id }, data: { title: st.title, position } })
+        : db.rotinaStep.create({ data: { taskId: id, userId: user.id, title: st.title, position } }),
+    ),
+  ]);
   refresh();
   return { ok: true };
 }
@@ -217,6 +240,83 @@ export async function setRotinaCheck(input: RotinaCheckInput): Promise<Result> {
     });
   } else {
     await db.rotinaCheck.deleteMany({ where: { taskId, occurrence: occ, userId: user.id } });
+  }
+  refresh();
+  return { ok: true };
+}
+
+/** Regra da tarefa da pessoa (para validar ocorrências), ou `null`. */
+async function taskRule(userId: string, taskId: string) {
+  const task = await db.rotinaTask.findFirst({
+    where: { id: taskId, userId },
+    select: { frequency: true, interval: true, weekdays: true, monthDay: true, startDate: true },
+  });
+  return task ? { ...task, startDate: fromDbDate(task.startDate) } : null;
+}
+
+/**
+ * Marcar um passo numa ocorrência. Com todos os passos feitos, a tarefa fica feita;
+ * desmarcar um passo desmarca a tarefa (já não está completa).
+ */
+export async function setRotinaStepCheck(input: RotinaStepCheckInput): Promise<Result> {
+  const user = await rotinaUserOrNull();
+  if (!user) return UNAUTHORIZED;
+  const p = rotinaStepCheckSchema.safeParse(input);
+  if (!p.success) return INVALID;
+  const { stepId, occurrence, done } = p.data;
+  const step = await db.rotinaStep.findFirst({ where: { id: stepId, userId: user.id }, select: { taskId: true } });
+  if (!step) return INVALID;
+  const rule = await taskRule(user.id, step.taskId);
+  if (!rule || !isValidOccurrence(rule, occurrence)) return INVALID;
+  const occ = toDbDate(occurrence);
+  if (done) {
+    await db.rotinaStepCheck.upsert({
+      where: { stepId_occurrence: { stepId, occurrence: occ } },
+      create: { stepId, userId: user.id, occurrence: occ },
+      update: {},
+    });
+    const [steps, doneSteps] = await Promise.all([
+      db.rotinaStep.count({ where: { taskId: step.taskId } }),
+      db.rotinaStepCheck.count({ where: { occurrence: occ, step: { taskId: step.taskId } } }),
+    ]);
+    if (doneSteps >= steps) {
+      await db.rotinaCheck.upsert({
+        where: { taskId_occurrence: { taskId: step.taskId, occurrence: occ } },
+        create: { taskId: step.taskId, userId: user.id, occurrence: occ, doneOn: toDbDate(todayInTz(user.timezone)) },
+        update: {},
+      });
+    }
+  } else {
+    await db.$transaction([
+      db.rotinaStepCheck.deleteMany({ where: { stepId, occurrence: occ, userId: user.id } }),
+      db.rotinaCheck.deleteMany({ where: { taskId: step.taskId, occurrence: occ, userId: user.id } }),
+    ]);
+  }
+  refresh();
+  return { ok: true };
+}
+
+/** Agendar uma tarefa flexível para um dia do seu período (semana ou mês), ou tirar o dia (`day: null`). */
+export async function setRotinaPlan(input: RotinaPlanInput): Promise<Result> {
+  const user = await rotinaUserOrNull();
+  if (!user) return UNAUTHORIZED;
+  const p = rotinaPlanSchema.safeParse(input);
+  if (!p.success) return INVALID;
+  const { taskId, occurrence, day } = p.data;
+  const rule = await taskRule(user.id, taskId);
+  if (!rule || !isFlexible(rule) || !isValidOccurrence(rule, occurrence)) return INVALID;
+  const occ = toDbDate(occurrence);
+  if (day === null) {
+    await db.rotinaPlan.deleteMany({ where: { taskId, occurrence: occ, userId: user.id } });
+  } else {
+    const { year, month } = monthOf(occurrence);
+    const end = rule.frequency === 'WEEKLY' ? addDays(occurrence, 6) : monthRange(year, month).to;
+    if (compareDates(day, occurrence) < 0 || compareDates(day, end) > 0) return INVALID;
+    await db.rotinaPlan.upsert({
+      where: { taskId_occurrence: { taskId, occurrence: occ } },
+      create: { taskId, userId: user.id, occurrence: occ, day: toDbDate(day) },
+      update: { day: toDbDate(day) },
+    });
   }
   refresh();
   return { ok: true };

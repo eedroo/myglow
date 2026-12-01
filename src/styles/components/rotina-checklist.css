@@ -69,12 +69,15 @@
   font-size: var(--text-lg);
 }
 
-/* Uma linha */
+/* Uma linha (a tarefa) e, por baixo, os passos quando abertos */
 .mg-rotina-row {
+  padding: 0 var(--space-3) 0 var(--space-3);
+}
+
+.mg-rotina-row__line {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: 0 var(--space-4) 0 var(--space-3);
 }
 
 .mg-rotina-row + .mg-rotina-row .mg-rotina-row__body {
@@ -170,9 +173,108 @@
   white-space: pre-line;
 }
 
+/* Botões à direita da linha: passos (2/4 ▾) e agendar */
+.mg-rotina-row__tool {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  min-width: 36px;
+  height: 44px;
+  justify-content: center;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--rotina-label-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mg-rotina-row__tool svg {
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.mg-rotina-row__tool--open svg {
+  transform: rotate(180deg);
+}
+
+.mg-rotina-row__steps-count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-rotina-row__steps {
+  margin: 0 0 var(--space-2);
+  padding: 0 0 0 calc(var(--space-6) + var(--space-1));
+  list-style: none;
+}
+
+.mg-rotina-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mg-rotina-step__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: calc(-1 * var(--space-2));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mg-rotina-step__check:focus-visible {
+  outline: 2px solid var(--rotina-tint);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
+.mg-rotina-step__circle {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--rotina-label-3);
+  border-radius: 50%;
+}
+
+.mg-rotina-step__circle::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--rotina-c, var(--rotina-tint));
+  transform: scale(0);
+  transition: transform var(--duration) var(--ease);
+}
+
+.mg-rotina-step--done .mg-rotina-step__circle {
+  border-color: var(--rotina-c, var(--rotina-tint));
+}
+
+.mg-rotina-step--done .mg-rotina-step__circle::after {
+  transform: scale(1);
+}
+
+.mg-rotina-step__title {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.mg-rotina-step--done .mg-rotina-step__title {
+  color: var(--rotina-label-2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-rotina-row__circle,
-  .mg-rotina-row__circle::after {
+  .mg-rotina-row__circle::after,
+  .mg-rotina-row__tool svg,
+  .mg-rotina-step__circle::after {
     transition: none;
   }
 }

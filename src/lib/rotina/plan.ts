@@ -27,6 +27,10 @@ export interface RotinaContext {
   tasks: RotinaTaskDef[];
   lists: RotinaListDef[];
   checks: RotinaChecks;
+  /** Passos feitos: `stepId|occurrence`. */
+  stepChecks?: RotinaChecks;
+  /** Dia escolhido das flexíveis: `taskId|occurrence` → dia. */
+  plans?: ReadonlyMap<string, DateISO>;
 }
 
 function itemOf(ctx: RotinaContext, task: RotinaTaskDef, occurrence: DateISO, list: RotinaListDef): RotinaItem {
@@ -46,11 +50,14 @@ function itemOf(ctx: RotinaContext, task: RotinaTaskDef, occurrence: DateISO, li
     weekdays: task.weekdays,
     monthDay: task.monthDay,
     done: ctx.checks.has(checkKey(task.id, occurrence)),
+    steps: task.steps.map((st) => ({ ...st, done: ctx.stepChecks?.has(checkKey(st.id, occurrence)) ?? false })),
+    flexible: isFlexible(task),
+    planned: isFlexible(task) ? (ctx.plans?.get(checkKey(task.id, occurrence)) ?? null) : null,
   };
 }
 
 /** Tarefas activas com a sua lista, na ordem das listas e depois das tarefas. */
-function active(ctx: RotinaContext): { task: RotinaTaskDef; list: RotinaListDef }[] {
+export function activeTasks(ctx: RotinaContext): { task: RotinaTaskDef; list: RotinaListDef }[] {
   const lists = new Map(ctx.lists.map((l, i) => [l.id, { l, i }]));
   return ctx.tasks
     .filter((t) => !t.paused && lists.has(t.listId))
@@ -70,7 +77,7 @@ export function countOf(items: RotinaItem[]): RotinaCount {
 
 /** Ocorrências fixas de um dia. */
 export function fixedItemsOn(ctx: RotinaContext, date: DateISO): RotinaItem[] {
-  return active(ctx)
+  return activeTasks(ctx)
     .filter(({ task }) => occursOn(task, date))
     .map(({ task, list }) => itemOf(ctx, task, date, list));
 }
@@ -78,7 +85,7 @@ export function fixedItemsOn(ctx: RotinaContext, date: DateISO): RotinaItem[] {
 /** Flexíveis da semana (`WEEKLY`) ou do mês (`MONTHLY`) que contém `date`. */
 export function flexibleItems(ctx: RotinaContext, date: DateISO, frequency: 'WEEKLY' | 'MONTHLY'): RotinaItem[] {
   const out: RotinaItem[] = [];
-  for (const { task, list } of active(ctx)) {
+  for (const { task, list } of activeTasks(ctx)) {
     if (task.frequency !== frequency || !isFlexible(task)) continue;
     const occ = flexibleOccurrence(task, date);
     if (occ) out.push(itemOf(ctx, task, occ, list));
@@ -92,14 +99,24 @@ export interface RotinaDayView {
   week: RotinaItem[];
   month: RotinaItem[];
   overdue: RotinaItem[];
-  /** Progresso do dia: só as fixas do dia. */
+  /** Progresso do dia: as fixas do dia e as flexíveis agendadas para ele. */
   count: RotinaCount;
+}
+
+/** Flexíveis (da semana e do mês que contêm `date`) agendadas para `date`. */
+export function plannedItemsOn(ctx: RotinaContext, date: DateISO): RotinaItem[] {
+  return [...flexibleItems(ctx, date, 'WEEKLY'), ...flexibleItems(ctx, date, 'MONTHLY')].filter((i) => i.planned === date);
+}
+
+/** Fixas do dia + flexíveis agendadas para ele. */
+export function itemsOnDay(ctx: RotinaContext, date: DateISO): RotinaItem[] {
+  return [...fixedItemsOn(ctx, date), ...plannedItemsOn(ctx, date)];
 }
 
 /** Vista do dia. `today` decide se mostra o que ficou para trás (só no próprio dia de hoje). */
 export function dayView(ctx: RotinaContext, date: DateISO, today: DateISO): RotinaDayView {
-  const fixed = fixedItemsOn(ctx, date);
-  const parts = ROTINA_DAY_PARTS.map((part) => ({ part, items: doneLast(fixed.filter((i) => i.dayPart === part)) })).filter(
+  const onDay = itemsOnDay(ctx, date);
+  const parts = ROTINA_DAY_PARTS.map((part) => ({ part, items: doneLast(onDay.filter((i) => i.dayPart === part)) })).filter(
     (p) => p.items.length > 0,
   );
   const overdue: RotinaItem[] = [];
@@ -112,10 +129,10 @@ export function dayView(ctx: RotinaContext, date: DateISO, today: DateISO): Roti
   return {
     date,
     parts,
-    week: doneLast(flexibleItems(ctx, date, 'WEEKLY')),
-    month: doneLast(flexibleItems(ctx, date, 'MONTHLY')),
+    week: doneLast(flexibleItems(ctx, date, 'WEEKLY').filter((i) => i.planned !== date)),
+    month: doneLast(flexibleItems(ctx, date, 'MONTHLY').filter((i) => i.planned !== date)),
     overdue,
-    count: countOf(fixed),
+    count: countOf(onDay),
   };
 }
 
@@ -129,10 +146,11 @@ export interface RotinaWeekView {
 
 export function weekView(ctx: RotinaContext, start: DateISO): RotinaWeekView {
   const days = weekDays(weekStartOf(start)).map((date) => {
-    const items = fixedItemsOn(ctx, date);
+    const items = itemsOnDay(ctx, date);
     return { date, items: doneLast(items), count: countOf(items) };
   });
-  const flexible = doneLast(flexibleItems(ctx, start, 'WEEKLY'));
+  // As agendadas aparecem no seu dia; aqui ficam só as da semana ainda sem dia.
+  const flexible = doneLast(flexibleItems(ctx, start, 'WEEKLY').filter((i) => i.planned === null));
   const all = [...days.flatMap((d) => d.items), ...flexible];
   return { start: weekStartOf(start), days, flexible, count: countOf(all) };
 }
@@ -175,8 +193,12 @@ export function monthView(ctx: RotinaContext, year: number, month: number): Roti
  * Dias que já passaram não contam — o que ficou para trás aparece no dia de hoje, não aqui.
  */
 export function weekRemaining(v: RotinaWeekView, from: DateISO): number {
-  const fixed = v.days.filter((d) => compareDates(d.date, from) >= 0).reduce((n, d) => n + d.count.total - d.count.done, 0);
-  return fixed + v.flexible.filter((i) => !i.done).length;
+  // Fixas de dias passados ficaram para trás; uma flexível agendada para um dia que passou ainda se pode fazer.
+  const days = v.days.reduce(
+    (n, d) => n + d.items.filter((i) => !i.done && (i.flexible || compareDates(d.date, from) >= 0)).length,
+    0,
+  );
+  return days + v.flexible.filter((i) => !i.done).length;
 }
 
 export function monthRemaining(v: RotinaMonthView, from: DateISO): number {

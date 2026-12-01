@@ -66,7 +66,7 @@ export default async function RotinaDayPage({ searchParams }: { searchParams: { 
       items: day.overdue.map((i) => ({ ...i, when: shortDay(i.occurrence, locale) })),
     });
   }
-  for (const p of day.parts) sections.push({ key: p.part, title: t(`parts.${p.part}`), tone: TONE[p.part], items: p.items, showCount: true });
+  for (const p of day.parts) sections.push({ key: p.part, title: t(`parts.${p.part}`), tone: TONE[p.part], items: p.items, showCount: true, date });
   if (day.week.length > 0) sections.push({ key: 'week', title: t('sections.week'), hint: t('sections.weekHint'), tone: 'week', items: day.week, showCount: true });
   if (day.month.length > 0) sections.push({ key: 'month', title: t('sections.month'), hint: t('sections.monthHint'), tone: 'month', items: day.month, showCount: true });
 
@@ -90,7 +90,7 @@ export default async function RotinaDayPage({ searchParams }: { searchParams: { 
         ]}
       />
       {day.count.total > 0 && day.count.done === day.count.total && <p className="mg-rotina-done">{t('today.allDone')}</p>}
-      {sections.length === 0 ? <p className="mg-rotina-board__empty">{t('today.empty')}</p> : <RotinaChecklist key={date} sections={sections} />}
+      {sections.length === 0 ? <p className="mg-rotina-board__empty">{t('today.empty')}</p> : <RotinaChecklist key={date} sections={sections} today={today} />}
     </>
   );
 }

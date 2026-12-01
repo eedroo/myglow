@@ -25,6 +25,7 @@ export type RotinaIcon = (typeof ROTINA_ICONS)[number];
 export const ROTINA_MAX_LISTS = 30;
 export const ROTINA_MAX_TASKS_PER_LIST = 60;
 export const ROTINA_MAX_INTERVAL = 12;
+export const ROTINA_MAX_STEPS = 15;
 
 /** Regra de repetição de uma tarefa. */
 export interface RotinaRule {
@@ -47,6 +48,8 @@ export interface RotinaTaskDef extends RotinaRule {
   dayPart: RotinaDayPart;
   minutes: number | null;
   paused: boolean;
+  /** Passos da tarefa, na ordem (vazio = sem passos). */
+  steps: { id: string; title: string }[];
 }
 
 export interface RotinaListDef {
@@ -74,6 +77,12 @@ export interface RotinaItem {
   weekdays: number[];
   monthDay: number | null;
   done: boolean;
+  /** Passos com o estado nesta ocorrência. */
+  steps: { id: string; title: string; done: boolean }[];
+  /** Flexível (uma vez na semana / no mês)? */
+  flexible: boolean;
+  /** Flexível com dia escolhido dentro do período. */
+  planned: DateISO | null;
 }
 
 export interface RotinaCount {

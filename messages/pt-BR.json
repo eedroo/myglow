@@ -2941,7 +2941,12 @@
       "paused": "Pausar",
       "pausedHint": "Some dos dias até você retomar.",
       "delete": "Apagar tarefa",
-      "deleteConfirm": "Apagar \"{title}\" e o histórico dela?"
+      "deleteConfirm": "Apagar \"{title}\" e o histórico dela?",
+      "steps": "Passos",
+      "stepsHint": "Marcando todos, a tarefa fica feita.",
+      "addStep": "Adicionar passo",
+      "stepPlaceholder": "Passo {n}",
+      "removeStep": "Tirar o passo {n}"
     },
     "errors": {
       "tooManyLists": "Você chegou ao limite de listas.",
@@ -2967,12 +2972,20 @@
         "name": "Skincare",
         "hint": "Rotina da manhã e da noite, cuidados da semana",
         "tasks": {
-          "morningSkin": "Limpeza, hidratante e protetor solar",
-          "eveningSkin": "Demaquilar, limpar e hidratar",
+          "morningSkin": "Skincare da manhã",
+          "eveningSkin": "Skincare da noite",
           "exfoliate": "Esfoliação",
           "mask": "Máscara facial",
           "pillowcase": "Trocar a fronha",
           "products": "Revisar produtos e validades"
+        },
+        "steps": {
+          "cleanse": "Limpeza",
+          "serum": "Sérum",
+          "moisturize": "Hidratante",
+          "spf": "Protetor solar",
+          "removeMakeup": "Demaquilante",
+          "treatment": "Tratamento (ácido ou retinol)"
         }
       },
       "laundry": {
@@ -3000,6 +3013,25 @@
           "pantry": "Organizar a despensa"
         }
       }
+    },
+    "steps": {
+      "toggle": "Ver os passos de {title}",
+      "count": "{n, plural, one {# passo} other {# passos}}"
+    },
+    "plan": {
+      "button": "Agendar {title}",
+      "title": "Em que dia?",
+      "none": "Tirar o dia",
+      "on": "para {day}",
+      "hintWeek": "Escolha o dia desta semana em que vai fazer.",
+      "hintMonth": "Escolha o dia deste mês em que vai fazer."
+    },
+    "stats": {
+      "title": "Constância",
+      "window": "Nas últimas 4 semanas",
+      "rate": "{pct}%",
+      "task": "{done} de {total}",
+      "listRate": "{pct}% nas últimas 4 semanas"
     }
   }
 }

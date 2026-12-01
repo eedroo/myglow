@@ -12,6 +12,8 @@ export interface RotinaTemplateTask {
   monthDay?: number;
   dayPart: RotinaDayPart;
   minutes?: number;
+  /** Passos (chaves em `rotina.templates.<modelo>.steps`). */
+  steps?: string[];
 }
 
 export interface RotinaTemplate {
@@ -43,8 +45,8 @@ export const ROTINA_TEMPLATES: RotinaTemplate[] = [
     color: 'pink',
     icon: 'sparkles',
     tasks: [
-      { key: 'morningSkin', frequency: 'DAILY', dayPart: 'MORNING', minutes: 5 },
-      { key: 'eveningSkin', frequency: 'DAILY', dayPart: 'EVENING', minutes: 10 },
+      { key: 'morningSkin', frequency: 'DAILY', dayPart: 'MORNING', minutes: 5, steps: ['cleanse', 'serum', 'moisturize', 'spf'] },
+      { key: 'eveningSkin', frequency: 'DAILY', dayPart: 'EVENING', minutes: 10, steps: ['removeMakeup', 'cleanse', 'treatment', 'moisturize'] },
       { key: 'exfoliate', frequency: 'WEEKLY', weekdays: [3], dayPart: 'EVENING', minutes: 10 },
       { key: 'mask', frequency: 'WEEKLY', weekdays: [0], dayPart: 'EVENING', minutes: 20 },
       { key: 'pillowcase', frequency: 'WEEKLY', dayPart: 'ANYTIME', minutes: 2 },

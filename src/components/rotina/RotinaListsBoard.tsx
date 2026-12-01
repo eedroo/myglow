@@ -13,7 +13,8 @@ import { RotinaListForm, type RotinaListFormValue } from './RotinaListForm';
 import { RotinaSheet } from './RotinaSheet';
 
 interface RotinaListsBoardProps {
-  lists: (RotinaListDef & { tasks: number })[];
+  /** `rate`: constância nas últimas 4 semanas (%), `null` sem histórico. */
+  lists: (RotinaListDef & { tasks: number; rate: number | null })[];
   templates: Pick<RotinaTemplate, 'key' | 'color' | 'icon'>[];
 }
 
@@ -61,7 +62,10 @@ export function RotinaListsBoard({ lists, templates }: RotinaListsBoardProps) {
               <li key={l.id}>
                 <Link href={`/rotina/listas/${l.id}`} className="mg-rotina-group__row">
                   <RotinaIcon icon={l.icon} color={l.color} />
-                  <span className="mg-rotina-group__label">{l.name}</span>
+                  <span className="mg-rotina-group__label">
+                    {l.name}
+                    {l.rate !== null && <span className="mg-rotina-group__sub">{t('stats.listRate', { pct: l.rate })}</span>}
+                  </span>
                   <span className="mg-rotina-group__value">{l.tasks}</span>
                   <ChevronRight size={18} strokeWidth={2} className="mg-rotina-group__chevron" aria-hidden="true" />
                 </Link>

@@ -12,7 +12,8 @@ import {
   updateRotinaList,
   updateRotinaTask,
 } from '@/actions/rotina';
-import { ROTINA_FREQUENCIES, type RotinaListDef, type RotinaTaskDef } from '@/lib/rotina/types';
+import { ROTINA_FREQUENCIES, type RotinaCount, type RotinaListDef, type RotinaTaskDef } from '@/lib/rotina/types';
+import { RotinaRing } from './RotinaRing';
 import { RotinaIcon } from './RotinaIcon';
 import { RotinaListForm } from './RotinaListForm';
 import { RotinaSheet } from './RotinaSheet';
@@ -24,12 +25,14 @@ interface RotinaListDetailProps {
   lists: RotinaListDef[];
   tasks: RotinaTaskDef[];
   today: string;
+  /** Constância nas últimas 4 semanas: da lista e de cada tarefa. */
+  stats: { list: RotinaCount; byTask: Record<string, RotinaCount> };
 }
 
 type Editing = { kind: 'none' } | { kind: 'list' } | { kind: 'new' } | { kind: 'task'; task: RotinaTaskDef };
 
 /** Uma lista: as tarefas agrupadas em diárias, semanais e mensais; tocar abre a edição; "Nova tarefa" no fim. */
-export function RotinaListDetail({ list, lists, tasks, today }: RotinaListDetailProps) {
+export function RotinaListDetail({ list, lists, tasks, today, stats }: RotinaListDetailProps) {
   const t = useTranslations('rotina');
   const terr = useTranslations();
   const router = useRouter();
@@ -59,13 +62,18 @@ export function RotinaListDetail({ list, lists, tasks, today }: RotinaListDetail
     dayPart: v.dayPart,
     minutes: v.minutes,
     startDate: v.interval > 1 && v.startDate ? v.startDate : null,
+    steps: v.steps.map((st) => ({ id: st.id, title: st.title })),
   });
 
   const blank: RotinaTaskFormValue = {
     listId: list.id, title: '', notes: '', frequency: 'DAILY', interval: 1, weekdays: [], monthDay: null,
-    dayPart: 'ANYTIME', minutes: null, startDate: today, paused: false,
+    dayPart: 'ANYTIME', minutes: null, startDate: today, paused: false, steps: [],
   };
-  const fromTask = (task: RotinaTaskDef): RotinaTaskFormValue => ({ ...task, notes: task.notes ?? '' });
+  const fromTask = (task: RotinaTaskDef): RotinaTaskFormValue => ({
+    ...task,
+    notes: task.notes ?? '',
+    steps: task.steps.map((st) => ({ key: st.id, id: st.id, title: st.title })),
+  });
 
   return (
     <div className={`mg-rotina-detail mg-rotina-color--${list.color}`}>
@@ -81,6 +89,17 @@ export function RotinaListDetail({ list, lists, tasks, today }: RotinaListDetail
         <p className="mg-rotina-checklist__error" role="alert">
           {terr(error)}
         </p>
+      )}
+
+      {stats.list.total > 0 && (
+        <div className="mg-rotina-stats">
+          <RotinaRing count={stats.list} label={t('progressLabel', { ...stats.list })} />
+          <div className="mg-rotina-stats__text">
+            <span className="mg-rotina-stats__title">{t('stats.title')}</span>
+            <span className="mg-rotina-stats__value">{t('stats.rate', { pct: Math.round((stats.list.done / stats.list.total) * 100) })}</span>
+            <span className="mg-rotina-stats__hint">{t('stats.window')}</span>
+          </div>
+        </div>
       )}
 
       {tasks.length === 0 && <p className="mg-rotina-board__empty">{t('list.empty')}</p>}
@@ -102,6 +121,8 @@ export function RotinaListDetail({ list, lists, tasks, today }: RotinaListDetail
                       <span className="mg-rotina-group__sub">
                         {task.paused ? `${t('list.paused')} · ` : ''}
                         {meta(task)} · {t(`parts.${task.dayPart}`)}
+                        {task.steps.length > 0 && <> · {t('steps.count', { n: task.steps.length })}</>}
+                        {(stats.byTask[task.id]?.total ?? 0) > 0 && <> · {t('stats.task', { ...stats.byTask[task.id]! })}</>}
                       </span>
                     </span>
                   </button>

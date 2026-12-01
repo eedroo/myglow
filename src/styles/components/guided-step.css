@@ -158,6 +158,24 @@
   text-align: left;
 }
 
+/* N5: hábito do ritual (StepHabit) e o timer da aura nos passos */
+.mg-step-habit {
+  align-items: center;
+  text-align: center;
+}
+
+.mg-step-habit__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--gold-accent);
+}
+
+.mg-step-habit__timer {
+  width: 100%;
+}
+
 /* Escala */
 .mg-step-scale .mg-mood__legend {
   font-family: var(--font-display);

@@ -76,3 +76,25 @@ describe('plano do mês: intenção por lua', () => {
     expect(buildFlow('MONTH_PLAN', all).filter((s) => s.section === 'monthMoon').every((s) => s.optional)).toBe(true);
   });
 });
+
+describe('hábitos do ritual no passo a passo (N5)', () => {
+  it('o ritual dá lugar a um passo por hábito, na ordem da pessoa', () => {
+    const ids = buildFlow('DAY_MORNING', all, [{ id: 'a', kind: 'CUSTOM' }, { id: 'b', kind: 'CUSTOM' }]).map((s) => s.id);
+    expect(ids).toEqual(['intro', 'reading', 'intention', 'morningBanish', 'habit-a', 'habit-b', 'sleep', 'wakeMood', 'closing']);
+  });
+  it('o hábito de banimento é o passo do banimento, na posição do hábito', () => {
+    const steps = buildFlow('DAY_NIGHT', all, [{ id: 'a', kind: 'CUSTOM' }, { id: 'b', kind: 'BANISH' }]);
+    expect(steps.map((s) => s.id)).toEqual(['intro', 'habit-a', 'nightBanish', 'gratitude', 'mood', 'reflection', 'summary', 'closing']);
+    expect(steps.find((s) => s.id === 'nightBanish')?.habitId).toBe('b');
+  });
+  it('sem hábitos fica o check do ritual; hábito feito pelo valor', () => {
+    expect(buildFlow('DAY_MORNING', all).map((s) => s.id)).toContain('morningRitual');
+    const [, , , , habit] = buildFlow('DAY_MORNING', all, [{ id: 'a', kind: 'CUSTOM' }]);
+    expect(isStepDone(habit!, { 'ritualHabit.a': true })).toBe(true);
+    expect(isStepDone(habit!, {})).toBe(false);
+  });
+  it('ritual ainda bloqueado na jornada: os hábitos não aparecem', () => {
+    const ids = buildFlow('DAY_MORNING', { hasWellbeingConsent: true, unlocked: new Set(['intention' as const]) }, [{ id: 'a', kind: 'CUSTOM' }]).map((s) => s.id);
+    expect(ids).not.toContain('habit-a');
+  });
+});

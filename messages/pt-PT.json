@@ -2047,6 +2047,15 @@
     }
   },
   "guided": {
+    "habit": {
+      "step": "{ritual} · {n} de {total}",
+      "start": "Iniciar",
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "finish": "Terminar já",
+      "done": "Feito",
+      "remaining": "Tempo que falta"
+    },
     "inspo": {
       "areaNote": "{area}: {note}",
       "monthGoal": "No teu mês, {area}: «{text}»",
@@ -2705,40 +2714,6 @@
     "manage": "Editar os hábitos",
     "errors": {
       "tooMany": "Um ritual pode ter até 20 hábitos."
-    },
-    "player": {
-      "label": "{ritual} passo a passo",
-      "close": "Fechar",
-      "prev": "Anterior",
-      "next": "Seguinte",
-      "introTitle": {
-        "MORNING": "O teu ritual da manhã",
-        "NIGHT": "O teu ritual da noite"
-      },
-      "count": "{n, plural, one {# hábito} other {# hábitos}}",
-      "time": "cerca de {time} de timer",
-      "begin": "Começar",
-      "resume": "Continuar onde parei",
-      "restart": "Começar do início",
-      "step": "{n} de {total}",
-      "play": "Iniciar",
-      "pause": "Pausar",
-      "resumeTimer": "Retomar",
-      "addMinute": "+1 min",
-      "done": "Feito",
-      "skip": "Saltar",
-      "doneTag": "Feito",
-      "undo": "Desfazer",
-      "timeUp": "Tempo! {name} feito.",
-      "banishName": "O que banes?",
-      "banishPlaceholder": "Qual é o banimento?",
-      "endTitle": "Ritual feito",
-      "endText": {
-        "MORNING": "Que o dia siga com a mesma intenção.",
-        "NIGHT": "Que a noite chegue leve."
-      },
-      "endPartial": "{done} de {total} hábitos feitos.",
-      "back": "Voltar"
     }
   }
 }

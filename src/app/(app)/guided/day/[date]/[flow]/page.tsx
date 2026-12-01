@@ -16,6 +16,8 @@ import { RitualTodayCard } from '@/components/reading/RitualTodayCard';
 import { StepIntro } from '@/components/guided/StepIntro';
 import { GuidedDayRunner } from '@/components/guided/GuidedRunner';
 import { recapAfterMorning } from '@/lib/recap/server';
+import { ritualDay } from '@/lib/rituals/server';
+import { ownOrb } from '@/lib/friends/queries';
 
 export async function generateMetadata({ params }: { params: { flow: string } }): Promise<Metadata> {
   const flow = flowFromRoute('day', params.flow);
@@ -47,6 +49,11 @@ export default async function GuidedDayRoute({ params, searchParams }: { params:
   const reading = flow === 'DAY_MORNING' || readingAtNight ? await getDayReading(session.user.id, date) : null;
   // Manhã: a intenção parte do que ficou escrito para hoje no planner da Semana.
   const morning = flow === 'DAY_MORNING';
+  // N5: na manhã e na noite, os hábitos do ritual (um passo cada) e a esfera da pessoa para o timer.
+  const ritualSlot = flow === 'DAY_MORNING' ? 'MORNING' : flow === 'DAY_NIGHT' ? 'NIGHT' : null;
+  const [ritualHabits, orb] = ritualSlot
+    ? await Promise.all([ritualDay(session.user.id, ritualSlot, date), ownOrb(session.user.id).catch(() => null)])
+    : [null, null];
   const [planNote, recapAfter] = await Promise.all([
     morning ? db.weekDayNote.findFirst({ where: { date: toDbDate(date), week: { userId: session.user.id } }, select: { text: true } }) : null,
     // Domingo e dia 1: no fim da manhã, a retrospectiva do período que passou.
@@ -69,6 +76,9 @@ export default async function GuidedDayRoute({ params, searchParams }: { params:
       initial={entry}
       ctx={{ ...g.ctx, readingAtNight }}
       readingChoice={choice}
+      ritualHabits={ritualHabits?.habits}
+      ritualDoneIds={ritualHabits?.doneIds}
+      orb={orb}
       planNote={planNote?.text.trim() || undefined}
       recapAfter={recapAfter}
       closeHref={searchParams.back && BACK_RE.test(searchParams.back) ? searchParams.back : date === g.today ? '/today' : `/day/${date}`}

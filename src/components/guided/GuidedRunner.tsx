@@ -21,7 +21,12 @@ import { SlidePlayer, type Slide } from '@/components/slides/SlidePlayer';
 import { StepBanish } from './StepBanish';
 import { StepBodyChecks } from './StepBodyChecks';
 import { StepCheck } from './StepCheck';
+import { StepHabit } from './StepHabit';
 import { RitualEntry } from '@/components/rituals/RitualEntry';
+import { OcultoTimer } from '@/components/oculto/OcultoTimer';
+import { setRitualHabitDone } from '@/actions/rituals';
+import type { RitualHabitView } from '@/lib/rituals/server';
+import type { OrbSigns } from '@/lib/friends/orb';
 import { StepClosing } from './StepClosing';
 import { StepReading } from './StepReading';
 import { StepScale } from './StepScale';
@@ -55,6 +60,10 @@ interface RunnerProps {
   planNote?: string;
   /** Domingo e dia 1: no fim da manhã, a retrospectiva do período que passou (com a reflexão). */
   recapAfter?: { kind: 'WEEK' | 'MONTH'; href: string } | null;
+  /** N5: hábitos do ritual deste fluxo (manhã ou noite), pela ordem da pessoa; viram um passo cada. */
+  ritualHabits?: RitualHabitView[];
+  /** N5: a esfera de luz da pessoa, para o timer dos hábitos. */
+  orb?: OrbSigns | null;
 }
 
 const MOON_ICON: Record<MoonField, MagicIconName> = { moonNew: 'phase-new', moonWaxing: 'phase-first-quarter', moonFull: 'phase-full', moonWaning: 'phase-last-quarter' };
@@ -72,12 +81,14 @@ const NEXT: Partial<Record<GuidedFlow, GuidedFlow>> = { DAY_MORNING: 'DAY_BODY',
 const THEME: Record<string, string> = { DAY_MORNING: 'morning', DAY_BODY: 'body', DAY_NIGHT: 'night' };
 const glowOf = (xp: XpResult) => xp.awards.reduce((n, a) => n + a.points, 0);
 
-function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, reading, ritual, inspiration, readingChoice = null, planNote, recapAfter = null, store, glow }: RunnerProps & { store: GuidedStore; glow: number }) {
+function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, reading, ritual, inspiration, readingChoice = null, planNote, recapAfter = null, ritualHabits = [], orb = null, store, glow }: RunnerProps & { store: GuidedStore; glow: number }) {
+  const th = useTranslations('guided.habit');
+  const tr = useTranslations('rituals');
   const t = useTranslations('guided');
   const td = useTranslations('day');
   const tp = useTranslations('projects');
   const router = useRouter();
-  const steps = useMemo(() => buildFlow(flow, ctx), [flow, ctx]);
+  const steps = useMemo(() => buildFlow(flow, ctx, ritualHabits), [flow, ctx, ritualHabits]);
   // Nada feito ainda: começa na abertura; senão, no primeiro passo por fazer.
   const [index, setIndex] = useState(() => (steps.some((s) => s.section && s.kind !== 'reading' && isStepDone(s, store.values)) ? firstIncompleteStep(steps, store.values) : 0));
   const kind = flow.split('_')[0]!;
@@ -104,6 +115,31 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
 
   const str = (v: unknown) => (typeof v === 'string' ? v : '');
   const moodLabels = td.raw('moodLabels') as [string, string, string, string, string];
+
+  // N5: hábitos do ritual. O timer é o da aura (a esfera da pessoa); ao acabar, fica feito e passa ao seguinte.
+  // Passa ao seguinte depois de um respiro, só se a pessoa ainda estiver no mesmo passo.
+  const advanceFrom = (at: number, ms: number) => window.setTimeout(() => setIndex((i) => (i === at ? Math.min(steps.length - 1, i + 1) : i)), ms);
+  const habitOf = (id?: string) => ritualHabits.find((h) => h.id === id);
+  const ritualSlot = flow === 'DAY_NIGHT' ? 'NIGHT' : 'MORNING';
+  const habitSteps = steps.filter((x) => x.habitId);
+  const habitTimer = (h: RitualHabitView, doneField: string) =>
+    h.durationSec ? (
+      <OcultoTimer
+        storageKey={`ritual:${periodKey}:${h.id}`}
+        minutes={h.durationSec / 60}
+        orb={orb}
+        cues={[]}
+        autoStart={values[doneField] !== true}
+        labels={{ start: th('start'), pause: th('pause'), resume: th('resume'), finish: th('finish'), done: th('done'), remaining: th('remaining') }}
+        onDone={(elapsed) => {
+          if (values[doneField] === true) return; // já estava feito (ex.: voltar a um passo)
+          set(doneField, true);
+          if (elapsed >= h.durationSec!) advanceFrom(index, 1500);
+        }}
+      />
+    ) : undefined;
+  const habitEyebrow = (s: GuidedStep) =>
+    th('step', { ritual: tr(`ritualName.${ritualSlot}`), n: habitSteps.findIndex((x) => x.id === s.id) + 1, total: habitSteps.length });
 
   const render = (s: GuidedStep): ReactNode => {
     const key = s.area || s.section === 'weekDays' ? `${s.section}` : s.id;
@@ -164,8 +200,10 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
       }
       case 'banish': {
         const doneField = s.field!.replace(/Name$/, 'Done');
+        const banishHabit = habitOf(s.habitId);
         return (
           <StepBanish
+            timer={banishHabit && habitTimer(banishHabit, doneField)}
             id={`guided-${s.id}`}
             title={t(`steps.${s.id}.title`)}
             help={t(`steps.${s.id}.help`)}
@@ -192,13 +230,30 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
               s.id === 'morningRitual' || s.id === 'nightRitual' ? (
                 <>
                   {s.id === 'morningRitual' && ritual}
-                  {/* N5: o ritual com os hábitos e os timers; volta a este passo no fim. */}
-                  <RitualEntry date={periodKey} slot={s.id === 'morningRitual' ? 'morning' : 'night'} back={`${routeBase}/${s.id === 'morningRitual' ? 'morning' : 'night'}`} />
+                  {/* N5: sem hábitos no ritual, o convite a montá-lo (com timer, cada hábito vira um passo). */}
+                  <RitualEntry slot={s.id === 'morningRitual' ? 'morning' : 'night'} />
                 </>
               ) : undefined
             }
           />
         );
+      case 'habit': {
+        const h = habitOf(s.habitId);
+        if (!h) return null;
+        return (
+          <StepHabit
+            eyebrow={habitEyebrow(s)}
+            title={h.name}
+            timer={habitTimer(h, s.field!)}
+            done={values[s.field!] === true}
+            doneLabel={t('doneButton')}
+            onToggle={(v) => {
+              set(s.field!, v);
+              if (v && !h.durationSec) advanceFrom(index, 400);
+            }}
+          />
+        );
+      }
       case 'scale':
         return (
           <StepScale
@@ -235,7 +290,7 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
           />
         );
       case 'closing': {
-        const items = steps.filter((x) => x.section && x.kind !== 'reading' && isStepDone(x, values)).map((x) => t(`done.${x.area || x.section === 'weekDays' ? x.section : x.id}`, { area: x.area ? tp(`areas.${x.area}`) : '' }));
+        const items = steps.filter((x) => x.section && x.kind !== 'reading' && isStepDone(x, values)).map((x) => (x.kind === 'habit' ? (habitOf(x.habitId)?.name ?? '') : t(`done.${x.area || x.section === 'weekDays' ? x.section : x.id}`, { area: x.area ? tp(`areas.${x.area}`) : '' })));
         const next = NEXT[flow];
         return (
           <StepClosing
@@ -289,13 +344,42 @@ function useGlowSum() {
 }
 
 /** Diário: manhã, corpo e noite. */
-export function GuidedDayRunner({ date, initial, ...props }: RunnerProps & { date: string; initial: DailyEntryData }) {
+export function GuidedDayRunner({ date, initial, ritualDoneIds = [], ...props }: RunnerProps & { date: string; initial: DailyEntryData; ritualDoneIds?: string[] }) {
   const { glow, onXp } = useGlowSum();
   const { data, setField, flush } = useDailyAutosave(date, initial, { onXp });
-  const store = useMemo<GuidedStore>(
-    () => ({ values: data as unknown as Record<string, unknown>, set: (f, v) => setField(f as DailyField, v as never), flush }),
-    [data, setField, flush],
-  );
+  // N5: hábitos do ritual feitos hoje (`ritualHabit.<id>`); o banimento do ritual é o campo do banimento do dia.
+  const [ritualDone, setRitualDone] = useState(() => new Set(ritualDoneIds));
+  const habits = useMemo(() => props.ritualHabits ?? [], [props.ritualHabits]);
+  const night = props.flow === 'DAY_NIGHT';
+  const ritualField: DailyField = night ? 'nightRitualDone' : 'morningRitualDone';
+  const banishField: DailyField = night ? 'nightBanishDone' : 'morningBanishDone';
+  const store = useMemo<GuidedStore>(() => {
+    const allDone = (doneIds: Set<string>, banishDone: boolean) =>
+      habits.length > 0 && habits.every((h) => (h.kind === 'BANISH' ? banishDone : doneIds.has(h.id)));
+    return {
+      values: { ...(data as unknown as Record<string, unknown>), ...Object.fromEntries(habits.map((h) => [`ritualHabit.${h.id}`, ritualDone.has(h.id)])) },
+      set: (f, v) => {
+        if (f.startsWith('ritualHabit.')) {
+          const id = f.slice('ritualHabit.'.length);
+          const next = new Set(ritualDone);
+          if (v === true) next.add(id);
+          else next.delete(id);
+          setRitualDone(next);
+          void setRitualHabitDone(id, date, v === true).catch(() => {});
+          // Todos os hábitos feitos: o ritual do dia fica marcado (com o Glow de sempre).
+          if (v === true && allDone(next, data[banishField] === true)) setField(ritualField, true as never);
+          return;
+        }
+        setField(f as DailyField, v as never);
+        const banishHabit = habits.find((h) => h.kind === 'BANISH');
+        if (f === banishField && banishHabit) {
+          void setRitualHabitDone(banishHabit.id, date, v === true).catch(() => {});
+          if (v === true && allDone(ritualDone, true)) setField(ritualField, true as never);
+        }
+      },
+      flush,
+    };
+  }, [data, setField, flush, habits, ritualDone, date, ritualField, banishField]);
   return <GuidedRunner {...props} store={store} glow={glow} />;
 }
 

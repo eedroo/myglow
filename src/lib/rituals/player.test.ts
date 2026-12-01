@@ -1,37 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { firstPendingHabit, formatClock, isSameSet, moveId, remainingRitualSec, timerLeft } from './player';
+import { formatClock, isSameSet, moveId } from './player';
 import { RITUAL_SUGGESTIONS } from './suggestions';
 import { createRitualHabitSchema, reorderRitualHabitsSchema } from './validation';
 
-const habits = [
-  { id: 'a', durationSec: 120 },
-  { id: 'b', durationSec: null },
-  { id: 'c', durationSec: 300 },
-];
-
-describe('follow along dos rituais', () => {
-  it('retoma no primeiro hábito por fazer', () => {
-    expect(firstPendingHabit(habits, new Set())).toBe(0);
-    expect(firstPendingHabit(habits, new Set(['a']))).toBe(1);
-    expect(firstPendingHabit(habits, new Set(['a', 'b', 'c']))).toBe(-1);
-  });
-
-  it('soma só os timers por fazer', () => {
-    expect(remainingRitualSec(habits, new Set())).toBe(420);
-    expect(remainingRitualSec(habits, new Set(['c']))).toBe(120);
-  });
-
+describe('hábitos dos rituais', () => {
   it('formata o relógio', () => {
     expect(formatClock(0)).toBe('0:00');
     expect(formatClock(65)).toBe('1:05');
     expect(formatClock(59.2)).toBe('1:00');
     expect(formatClock(3725)).toBe('1:02:05');
-  });
-
-  it('o timer conta pelo relógio (não por ticks) e pára quando em pausa', () => {
-    expect(timerLeft({ endsAt: 10_000, pausedLeft: 0 }, 4_000)).toBe(6);
-    expect(timerLeft({ endsAt: 10_000, pausedLeft: 0 }, 12_000)).toBe(0);
-    expect(timerLeft({ endsAt: null, pausedLeft: 42 }, 99_999)).toBe(42);
   });
 
   it('muda a ordem uma posição', () => {

@@ -2630,5 +2630,115 @@
       "reviewNotReady": "The review opens once all 5 sessions are done or after a week.",
       "offline": "No connection. Try again."
     }
+  },
+  "rituals": {
+    "title": "Rituals",
+    "subtitle": "The habits in your rituals, in the order you do them. With a timer, the step by step keeps time for you.",
+    "slots": {
+      "MORNING": "Morning",
+      "NIGHT": "Night"
+    },
+    "ritualName": {
+      "MORNING": "Morning ritual",
+      "NIGHT": "Night ritual"
+    },
+    "empty": "No habits in this ritual yet. Start with a suggestion or create your own.",
+    "add": {
+      "title": "New habit",
+      "name": "Habit name",
+      "namePlaceholder": "E.g. read 10 pages",
+      "timer": "Timer",
+      "submit": "Add"
+    },
+    "timer": {
+      "none": "No timer",
+      "minutes": "{n} min"
+    },
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirmDelete": "Delete it?",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "banishTag": "Banishing",
+    "total": "Timer time: {time}",
+    "suggestions": {
+      "title": "Suggestions",
+      "hint": "Tap to add to the ritual.",
+      "items": {
+        "MORNING": {
+          "water": "Drink a glass of water",
+          "makeBed": "Make the bed",
+          "brushTeeth": "Brush your teeth",
+          "skincare": "Skincare",
+          "breathing": "Mindful breathing",
+          "stretch": "Stretching",
+          "banish": "Morning banishing",
+          "meditation": "Meditation",
+          "sunlight": "Morning sunlight",
+          "morningPages": "Morning pages",
+          "reading": "Reading",
+          "affirmation": "Say the day's intention",
+          "prayer": "Prayer or invocation",
+          "tarot": "Card of the day"
+        },
+        "NIGHT": {
+          "screensOff": "Screens off",
+          "tidy": "Tidy the room",
+          "tomorrow": "Prepare tomorrow",
+          "brushTeeth": "Brush your teeth",
+          "skincare": "Skincare",
+          "tea": "A cup of tea",
+          "banish": "Night banishing",
+          "journal": "Journaling",
+          "gratitude": "Gratitude",
+          "reading": "Reading",
+          "gentleStretch": "Gentle stretching",
+          "breathing478": "4-7-8 breathing",
+          "meditation": "Meditation",
+          "candle": "Candle and silence"
+        }
+      }
+    },
+    "start": "Do the ritual step by step",
+    "manage": "Edit habits",
+    "errors": {
+      "tooMany": "A ritual can have up to 20 habits."
+    },
+    "player": {
+      "label": "{ritual}, step by step",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "introTitle": {
+        "MORNING": "Your morning ritual",
+        "NIGHT": "Your night ritual"
+      },
+      "count": "{n, plural, one {# habit} other {# habits}}",
+      "time": "about {time} of timers",
+      "begin": "Begin",
+      "resume": "Pick up where I left off",
+      "restart": "Start from the top",
+      "step": "{n} of {total}",
+      "play": "Start",
+      "pause": "Pause",
+      "resumeTimer": "Resume",
+      "addMinute": "+1 min",
+      "done": "Done",
+      "skip": "Skip",
+      "doneTag": "Done",
+      "undo": "Undo",
+      "timeUp": "Time! {name} done.",
+      "banishName": "What are you banishing?",
+      "banishPlaceholder": "Which banishing?",
+      "endTitle": "Ritual done",
+      "endText": {
+        "MORNING": "May the day carry the same intention.",
+        "NIGHT": "May the night come gently."
+      },
+      "endPartial": "{done} of {total} habits done.",
+      "back": "Back"
+    }
   }
 }

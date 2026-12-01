@@ -5,6 +5,7 @@ import { CheckTile } from '@/components/ui/CheckTile';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { DailyEntryData, DailyField } from '@/types/daily';
 import { GuidedSectionButton } from '@/components/guided/GuidedSectionButton';
+import { RitualEntry } from '@/components/rituals/RitualEntry';
 
 interface NightSectionProps {
   data: DailyEntryData;
@@ -18,9 +19,11 @@ interface NightSectionProps {
   showRitual?: boolean;
   /** Dentro da secção recolhível do Hoje: sem cabeçalho próprio (o título e o passo a passo estão na secção). */
   embedded?: boolean;
+  /** N5: dia em que o ritual pode ser feito em follow along (hoje e ontem). */
+  ritualDate?: string | null;
 }
 
-export function NightSection({ data, setField, onTextBlur, current, guidedBase, showBanish = true, showRitual = true, embedded = false }: NightSectionProps) {
+export function NightSection({ data, setField, onTextBlur, current, guidedBase, showBanish = true, showRitual = true, embedded = false, ritualDate = null }: NightSectionProps) {
   const t = useTranslations('day');
   return (
     <section className={current ? 'mg-period mg-period--night mg-period--current' : 'mg-period mg-period--night'}>
@@ -48,13 +51,16 @@ export function NightSection({ data, setField, onTextBlur, current, guidedBase, 
       />
       )}
       {showRitual && (
-        <CheckTile
-          icon="crystal-ball"
-          label={t('night.ritual')}
-          checked={data.nightRitualDone}
-          checkLabel={t('done')}
-          onCheckedChange={(v) => setField('nightRitualDone', v)}
-        />
+        <>
+          <CheckTile
+            icon="crystal-ball"
+            label={t('night.ritual')}
+            checked={data.nightRitualDone}
+            checkLabel={t('done')}
+            onCheckedChange={(v) => setField('nightRitualDone', v)}
+          />
+          {ritualDate && <RitualEntry date={ritualDate} slot="night" />}
+        </>
       )}
     </section>
   );

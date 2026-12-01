@@ -95,6 +95,7 @@ export function DayView({ date, initial, sleepGoalMinutes, currentPeriod, sugges
                 showBanish={morning.banish}
                 showRitual={morning.ritual}
                 guidedBase={guidedBase}
+                ritualDate={guidedBase ? date : null}
                 embedded
               />
             </div>
@@ -153,6 +154,7 @@ export function DayView({ date, initial, sleepGoalMinutes, currentPeriod, sugges
                 guidedBase={guidedBase}
                 showBanish={night.banish}
                 showRitual={night.ritual}
+                ritualDate={guidedBase ? date : null}
                 embedded
               />
             </div>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { LightOrb } from '@/components/friends/LightOrb';
 import { Button } from '@/components/ui/Button';
 import type { OrbSigns } from '@/lib/friends/orb';
+import { chime } from '@/lib/ui/chime';
 
 type Phase = 'idle' | 'running' | 'paused' | 'done';
 interface Saved {
@@ -40,31 +41,6 @@ const write = (key: string, v: Saved | null) => {
     // sem armazenamento: o timer só não sobrevive a recarregar a página
   }
 };
-
-/** Sino suave (Web Audio, sem ficheiros) e vibração curta. */
-function chime() {
-  try {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (Ctx) {
-      const ctx = new Ctx();
-      for (const [freq, delay] of [[528, 0], [792, 0.18]] as const) {
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = 'sine';
-        o.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
-        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + delay + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 2.4);
-        o.connect(g).connect(ctx.destination);
-        o.start(ctx.currentTime + delay);
-        o.stop(ctx.currentTime + delay + 2.5);
-      }
-    }
-  } catch {
-    // sem som: fica a vibração
-  }
-  navigator.vibrate?.([120, 80, 120]);
-}
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 

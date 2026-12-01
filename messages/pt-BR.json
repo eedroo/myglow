@@ -2630,5 +2630,115 @@
       "reviewNotReady": "A avaliação abre com as 5 sessões feitas ou depois de uma semana.",
       "offline": "Sem ligação. Tente de novo."
     }
+  },
+  "rituals": {
+    "title": "Rituais",
+    "subtitle": "Os hábitos dos seus rituais, na ordem em que você faz. Com timer, o passo a passo conta o tempo por você.",
+    "slots": {
+      "MORNING": "Manhã",
+      "NIGHT": "Noite"
+    },
+    "ritualName": {
+      "MORNING": "Ritual da manhã",
+      "NIGHT": "Ritual da noite"
+    },
+    "empty": "Ainda não há hábitos neste ritual. Comece por uma sugestão ou crie o seu.",
+    "add": {
+      "title": "Novo hábito",
+      "name": "Nome do hábito",
+      "namePlaceholder": "Ex.: ler 10 páginas",
+      "timer": "Timer",
+      "submit": "Adicionar"
+    },
+    "timer": {
+      "none": "Sem timer",
+      "minutes": "{n} min"
+    },
+    "edit": "Editar",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "confirmDelete": "Excluir mesmo?",
+    "moveUp": "Subir {name}",
+    "moveDown": "Descer {name}",
+    "banishTag": "Banimento",
+    "total": "Tempo dos timers: {time}",
+    "suggestions": {
+      "title": "Sugestões",
+      "hint": "Toque para adicionar ao ritual.",
+      "items": {
+        "MORNING": {
+          "water": "Beber um copo de água",
+          "makeBed": "Arrumar a cama",
+          "brushTeeth": "Escovar os dentes",
+          "skincare": "Cuidar da pele",
+          "breathing": "Respiração consciente",
+          "stretch": "Alongamento",
+          "banish": "Banimento da manhã",
+          "meditation": "Meditação",
+          "sunlight": "Tomar sol",
+          "morningPages": "Páginas da manhã",
+          "reading": "Leitura",
+          "affirmation": "Afirmar a intenção do dia",
+          "prayer": "Oração ou invocação",
+          "tarot": "Carta do dia"
+        },
+        "NIGHT": {
+          "screensOff": "Desligar as telas",
+          "tidy": "Arrumar o quarto",
+          "tomorrow": "Preparar o dia seguinte",
+          "brushTeeth": "Escovar os dentes",
+          "skincare": "Cuidar da pele",
+          "tea": "Um chá",
+          "banish": "Banimento da noite",
+          "journal": "Escrever no diário",
+          "gratitude": "Gratidão",
+          "reading": "Leitura",
+          "gentleStretch": "Alongamento leve",
+          "breathing478": "Respiração 4-7-8",
+          "meditation": "Meditação",
+          "candle": "Vela e silêncio"
+        }
+      }
+    },
+    "start": "Fazer o ritual passo a passo",
+    "manage": "Editar os hábitos",
+    "errors": {
+      "tooMany": "Um ritual pode ter até 20 hábitos."
+    },
+    "player": {
+      "label": "{ritual} passo a passo",
+      "close": "Fechar",
+      "prev": "Anterior",
+      "next": "Próximo",
+      "introTitle": {
+        "MORNING": "O seu ritual da manhã",
+        "NIGHT": "O seu ritual da noite"
+      },
+      "count": "{n, plural, one {# hábito} other {# hábitos}}",
+      "time": "cerca de {time} de timer",
+      "begin": "Começar",
+      "resume": "Continuar de onde parei",
+      "restart": "Começar do início",
+      "step": "{n} de {total}",
+      "play": "Iniciar",
+      "pause": "Pausar",
+      "resumeTimer": "Retomar",
+      "addMinute": "+1 min",
+      "done": "Feito",
+      "skip": "Pular",
+      "doneTag": "Feito",
+      "undo": "Desfazer",
+      "timeUp": "Tempo! {name} feito.",
+      "banishName": "O que você bane?",
+      "banishPlaceholder": "Qual é o banimento?",
+      "endTitle": "Ritual feito",
+      "endText": {
+        "MORNING": "Que o dia siga com a mesma intenção.",
+        "NIGHT": "Que a noite chegue leve."
+      },
+      "endPartial": "{done} de {total} hábitos feitos.",
+      "back": "Voltar"
+    }
   }
 }

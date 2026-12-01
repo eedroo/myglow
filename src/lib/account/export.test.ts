@@ -72,7 +72,7 @@ describe('buildExport', () => {
     expect(out.format).toBe('myglow-export-v1');
     for (const key of [
       'exportedAt', 'user', 'birthProfile', 'dailyEntries', 'weeks', 'months', 'years', 'projectIntentions', 'xpEvents',
-      'glow', 'grimoire', 'notificationPrefs', 'notificationLog', 'aiContent', 'activeDays', 'recapViews', 'guideReports', 'friends', 'friendRequests', 'blocks', 'guidedRuns', 'journeyUnlocks',
+      'glow', 'grimoire', 'notificationPrefs', 'notificationLog', 'aiContent', 'activeDays', 'recapViews', 'guideReports', 'friends', 'friendRequests', 'blocks', 'guidedRuns', 'journeyUnlocks', 'rituals',
     ]) expect(out, key).toHaveProperty(key);
     // F18: modo guiado.
     expect(out.guidedRuns).toEqual([{ flow: 'DAY_MORNING', periodKey: '2026-10-20', startedAt: at.toISOString(), completedAt: null }]);

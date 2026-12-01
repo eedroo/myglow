@@ -1,0 +1,207 @@
+/* RitualEditor (N5): os hábitos dos rituais; RitualEntry: entrada no Hoje e no modo guiado */
+
+.mg-ritual-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mg-ritual-editor__tabs {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.mg-ritual-editor__tab {
+  flex: 1;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  text-align: center;
+  text-decoration: none;
+}
+
+.mg-ritual-editor__tab--on {
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.mg-ritual-editor__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mg-ritual-editor__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+}
+
+.mg-ritual-editor__name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.mg-ritual-editor__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.mg-ritual-editor__tag {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--guide-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.mg-ritual-editor__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.mg-ritual-editor__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.mg-ritual-editor__icon-btn:hover:not(:disabled) {
+  border-color: var(--glass-border);
+}
+
+.mg-ritual-editor__icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mg-ritual-editor__icon-btn:focus-visible,
+.mg-ritual-editor__chip:focus-visible,
+.mg-ritual-editor__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.mg-ritual-editor__confirm {
+  min-height: 40px;
+}
+
+.mg-ritual-editor__form {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mg-ritual-editor__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mg-ritual-editor__row .mg-input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.mg-ritual-editor__suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mg-ritual-editor__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mg-ritual-editor__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) dashed var(--glass-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.mg-ritual-editor__chip:disabled {
+  opacity: 0.5;
+}
+
+.mg-ritual-editor__empty,
+.mg-ritual-editor__total {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.mg-ritual-editor__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+.mg-ritual-editor__play {
+  align-self: flex-start;
+}
+
+/* RitualEntry */
+.mg-ritual-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0 var(--space-2);
+}
+
+.mg-ritual-entry__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.mg-ritual-entry__link--play {
+  color: var(--gold-accent);
+  font-weight: var(--weight-medium);
+}

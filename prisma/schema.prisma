@@ -264,6 +264,7 @@ model User {
   ocultoGlyphs         OcultoGlyph[]
   ocultoParadigm       OcultoParadigm?
   premiumRequest       PremiumRequest?
+  ritualHabits         RitualHabit[]
 }
 
 enum FeedbackKind {
@@ -843,4 +844,43 @@ model OcultoDream {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([userId, date])
+}
+
+enum RitualSlot {
+  MORNING
+  NIGHT
+}
+
+enum RitualHabitKind {
+  CUSTOM
+  BANISH // o banimento da manhã ou da noite: feito no ritual, marca também o banimento do dia
+}
+
+// Rituais da manhã e da noite como follow along: os hábitos da pessoa, na ordem que ela escolhe, com timer opcional.
+model RitualHabit {
+  id          String           @id @default(cuid())
+  userId      String
+  slot        RitualSlot
+  kind        RitualHabitKind  @default(CUSTOM)
+  name        String           @db.VarChar(60)
+  durationSec Int? // com timer; null = sem timer
+  position    Int
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs        RitualHabitLog[]
+
+  @@index([userId, slot, position])
+}
+
+// Hábito do ritual feito num dia (para retomar o follow along onde ficou).
+model RitualHabitLog {
+  habitId String
+  userId  String
+  date    DateTime    @db.Date
+  doneAt  DateTime    @default(now())
+  habit   RitualHabit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@id([habitId, date])
+  @@index([userId, date])
 }

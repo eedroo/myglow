@@ -39,6 +39,7 @@ export async function GET() {
       blocks: { select: { createdAt: true, blocked: { select: { name: true } } } },
       guidedRuns: { orderBy: { startedAt: 'asc' } },
       journeyUnlocks: { orderBy: { unlockedAt: 'asc' } },
+      ritualHabits: { orderBy: [{ slot: 'asc' }, { position: 'asc' }], include: { logs: { orderBy: { date: 'asc' } } } },
       ocultoProgress: true,
       ocultoSessions: { orderBy: { createdAt: 'asc' } },
       ocultoReviews: { orderBy: { createdAt: 'asc' } },
@@ -77,6 +78,7 @@ export async function GET() {
     blocks: user.blocks.map((b) => ({ name: b.blocked.name, createdAt: b.createdAt })),
     guidedRuns: user.guidedRuns,
     journeyUnlocks: user.journeyUnlocks,
+    rituals: user.ritualHabits,
     oculto: { progress: user.ocultoProgress, sessions: user.ocultoSessions, reviews: user.ocultoReviews, dreams: user.ocultoDreams, glyphs: user.ocultoGlyphs, paradigm: user.ocultoParadigm },
   });
 

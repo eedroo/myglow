@@ -635,3 +635,14 @@ Treino de magia do caos em 24 semanas (conteúdo em `content/oculto`, só pt-BR)
 | `OcultoChaosphere` | server/client | `oculto.css` | `mg-oculto-chaosphere` | semana com `chaosphere` (19), na preparação da sessão: a estrela de oito setas em SVG (círculo central e oito setas), com a cor e o brilho do tema; desenho próprio |
 | `OcultoParadigm` | client | `oculto.css` | `mg-oculto-paradigm`, `__symbols`, `__symbol`, `--on`, `__status` | Meu paradigma: nome, premissas, símbolos (escolhidos do Alfabeto do Desejo), práticas e limites → `saveOcultoParadigm`; aparece a partir da semana com `paradigm` (na preparação da sessão e em `/oculto`) |
 | `OcultoDreamCard` | client | `oculto.css` | `mg-oculto-dream`, `__title`, `__hint`, `__status` | dentro da Manhã do Hoje, só com o recurso e numa semana com `dreamJournal` (semana 8): campo "Sonho desta noite" que grava ao sair do campo (`saveOcultoDream`); o mesmo texto aparece no diário do treino da sessão do dia e vice-versa |
+
+## Rituais (N5)
+
+Os rituais da manhã e da noite como follow along: a pessoa escolhe os hábitos (com timer opcional), a ordem, e faz o ritual passo a passo. `RitualHabit` + `RitualHabitLog` (feito por dia, para retomar). No fim, marca o ritual do dia (`patchDailyEntry`, com o Glow de sempre); o hábito de banimento marca também o banimento do dia.
+
+| Componente | Tipo | CSS | Classes | Notas |
+|---|---|---|---|---|
+| `RitualEditor` | client | `ritual-editor.css` | `mg-ritual-editor`, `__tabs`, `__tab`, `--on`, `__list`, `__item`, `__name`, `__meta`, `__tag`, `__actions`, `__form`, `__row`, `__suggestions`, `__chip`, `__empty`, `__total` | em `/rituals?slot=morning|night`: separadores Manhã/Noite; lista na ordem da pessoa com subir/descer, editar (nome e timer) e apagar (com confirmação); "Novo hábito" (nome + timer: sem timer ou minutos); sugestões do ritual que ainda não estão na lista (um toque adiciona, no nome da língua); link "Fazer o ritual passo a passo" |
+| `RitualPlayer` | client | `ritual-player.css` | `mg-ritual-player`, `--morning`, `--night`, `__scene`, `__eyebrow`, `__title`, `__list`, `__item`, `--done`, `__ring`, `__ring-track`, `__ring-fill`, `__clock`, `__controls`, `__actions`, `__tag` | em `/ritual/[date]/[slot]` (hoje e ontem, como o modo guiado), com o `SlidePlayer` (`theme="ritual"`): abertura com os hábitos e o tempo; um slide por hábito, com o timer em anel que arranca sozinho ao chegar, pausa/retoma e +1 min; ao acabar, sino e vibração, fica feito e passa ao seguinte; sem timer, "Feito"; "Saltar"; o banimento pede o nome; fim com quantos ficaram feitos e o ritual do dia marcado. Ecrã acordado (Wake Lock) enquanto corre; sem ritual, convite a montar |
+| `RitualEntry` | client | `ritual-editor.css` | `mg-ritual-entry`, `__link` | debaixo do check do ritual na Manhã e na Noite do Hoje (e no passo do ritual do modo guiado): "Fazer o ritual passo a passo" e "Editar os hábitos" |
+

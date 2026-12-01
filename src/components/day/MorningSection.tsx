@@ -5,6 +5,7 @@ import { CheckTile } from '@/components/ui/CheckTile';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { DailyEntryData, DailyField } from '@/types/daily';
 import { GuidedSectionButton } from '@/components/guided/GuidedSectionButton';
+import { RitualEntry } from '@/components/rituals/RitualEntry';
 
 interface MorningSectionProps {
   data: DailyEntryData;
@@ -23,6 +24,8 @@ interface MorningSectionProps {
   showRitual?: boolean;
   /** Dentro da secção recolhível do Hoje: sem cabeçalho próprio (o título e o passo a passo estão na secção). */
   embedded?: boolean;
+  /** N5: dia em que o ritual pode ser feito em follow along (hoje e ontem). */
+  ritualDate?: string | null;
 }
 
 export function MorningSection({
@@ -37,6 +40,7 @@ export function MorningSection({
   showBanish = true,
   showRitual = true,
   embedded = false,
+  ritualDate = null,
 }: MorningSectionProps) {
   const t = useTranslations('day');
   return (
@@ -66,13 +70,16 @@ export function MorningSection({
       />
       )}
       {showRitual && (
-        <CheckTile
-          icon="lotus"
-          label={t('morning.ritual')}
-          checked={data.morningRitualDone}
-          checkLabel={t('done')}
-          onCheckedChange={(v) => setField('morningRitualDone', v)}
-        />
+        <>
+          <CheckTile
+            icon="lotus"
+            label={t('morning.ritual')}
+            checked={data.morningRitualDone}
+            checkLabel={t('done')}
+            onCheckedChange={(v) => setField('morningRitualDone', v)}
+          />
+          {ritualDate && <RitualEntry date={ritualDate} slot="morning" />}
+        </>
       )}
       {showSleep && (
         <CheckTile

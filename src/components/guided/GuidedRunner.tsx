@@ -21,6 +21,7 @@ import { SlidePlayer, type Slide } from '@/components/slides/SlidePlayer';
 import { StepBanish } from './StepBanish';
 import { StepBodyChecks } from './StepBodyChecks';
 import { StepCheck } from './StepCheck';
+import { RitualEntry } from '@/components/rituals/RitualEntry';
 import { StepClosing } from './StepClosing';
 import { StepReading } from './StepReading';
 import { StepScale } from './StepScale';
@@ -187,7 +188,15 @@ function GuidedRunner({ flow, periodKey, routeBase, ctx, closeHref, intro, readi
             value={values[s.field!] === true}
             doneLabel={t('doneButton')}
             onToggle={(v) => set(s.field!, v)}
-            extra={s.id === 'morningRitual' ? ritual : undefined}
+            extra={
+              s.id === 'morningRitual' || s.id === 'nightRitual' ? (
+                <>
+                  {s.id === 'morningRitual' && ritual}
+                  {/* N5: o ritual com os hábitos e os timers; volta a este passo no fim. */}
+                  <RitualEntry date={periodKey} slot={s.id === 'morningRitual' ? 'morning' : 'night'} back={`${routeBase}/${s.id === 'morningRitual' ? 'morning' : 'night'}`} />
+                </>
+              ) : undefined
+            }
           />
         );
       case 'scale':

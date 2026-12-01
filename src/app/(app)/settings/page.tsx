@@ -72,7 +72,6 @@ export default async function SettingsPage() {
         emailVerifiedAt: true,
         wellbeingConsentAt: true,
         guideConsentAt: true,
-        guideIncludeBody: true,
         guidedAutoOpen: true,
         journeyStage: true,
         journeyAllUnlockedAt: true,

@@ -1252,7 +1252,7 @@
       "withdraw": "Retirar consentimento",
       "withdrawTitle": "Retirar consentimento",
       "withdrawText": "Os campos de humor e sono ficam desactivados no diário, e as estatísticas deixam de os usar.",
-      "deleteData": "Apagar também os dados de humor, sono e peso que já registei",
+      "deleteData": "Apagar também os dados de humor e sono que já registei",
       "confirmWithdraw": "Retirar",
       "cancel": "Cancelar",
       "grant": "Dar consentimento"

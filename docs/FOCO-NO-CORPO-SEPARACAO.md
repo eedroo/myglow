@@ -120,4 +120,4 @@ Abrir a sessão nova com os dois repositórios selecionados (`eedroo/myglow` par
 
 ## 10. Estado no MYGLOW
 
-Feito: o código do Foco no corpo saiu do MYGLOW, as ligações do §3 foram desfeitas, o Corpo voltou aos 3 checks e a pergunta do peso saiu (Semana, plano da semana, manhã, retrospectiva, estatísticas e Guia). Falta, com backup: a migração que apaga as tabelas do corpo, `Week.weightGrams` e `User.guideIncludeBody`, e o Vercel Blob das imagens dos exercícios (depois de o app novo ter as suas).
+Feito: o código do Foco no corpo saiu do MYGLOW, as ligações do §3 foram desfeitas, o Corpo voltou aos 3 checks e a pergunta do peso saiu (Semana, plano da semana, manhã, retrospectiva, estatísticas e Guia). As tabelas do corpo, `Week.weightGrams` e `User.guideIncludeBody` foram apagadas (migração `20270107120000_drop_body_and_weight`). Falta só o Vercel Blob das imagens dos exercícios (depois de o app novo ter as suas).

@@ -1,7 +1,7 @@
 import type {
-  BodyGoal, BodyWeightEntry, GuidedRun, JourneyUnlock, OcultoDream, OcultoGlyph, OcultoParadigm, OcultoProgress, OcultoReview, OcultoSession,
-  BirthProfile, CourseProgress, DailyEntry, Exercise, FitnessPrefs, FitnessProgram, FitnessSession, FitnessWorkout, GuideReport, LessonProgress, Month, NotificationLog, NotificationPrefs,
-  ProjectIntention, RecapView, SessionSet, User, UserActiveDay, UserAiContent, Week, WeekDayNote, WorkoutItem, XpEvent, Year,
+  GuidedRun, JourneyUnlock, OcultoDream, OcultoGlyph, OcultoParadigm, OcultoProgress, OcultoReview, OcultoSession,
+  BirthProfile, CourseProgress, DailyEntry, GuideReport, LessonProgress, Month, NotificationLog, NotificationPrefs,
+  ProjectIntention, RecapView, User, UserActiveDay, UserAiContent, Week, WeekDayNote, XpEvent, Year,
 } from '@prisma/client';
 import { fromDbDate } from '@/lib/dates';
 
@@ -18,7 +18,7 @@ export interface ExportSource {
     | 'name' | 'email' | 'locale' | 'theme' | 'timezone' | 'hemisphere' | 'sleepGoalMinutes' | 'pronouns' | 'xpTotal'
     | 'bestMagicStreak' | 'emailVerifiedAt' | 'termsAcceptedAt' | 'termsVersion' | 'privacyVersion' | 'wellbeingConsentAt'
     | 'createdAt' | 'onboardedAt' | 'plan' | 'planSince' | 'planExpiresAt' | 'premiumInterestAt'
-    | 'guideConsentAt' | 'guideConsentVersion' | 'friendCode' | 'handle' | 'showBigThree' | 'guideIncludeBody' | 'guidedAutoOpen'
+    | 'guideConsentAt' | 'guideConsentVersion' | 'friendCode' | 'handle' | 'showBigThree' | 'guidedAutoOpen'
     | 'journeyStage' | 'journeyAllUnlockedAt' | 'announcementSeen'
   >;
   birthProfile: BirthProfile | null;
@@ -44,15 +44,6 @@ export interface ExportSource {
   friendRequests: { direction: 'sent' | 'received'; otherName: string; status: string; createdAt: Date; respondedAt: Date | null }[];
   blocks: { name: string; createdAt: Date }[];
   /** F16: Foco no corpo (preferências, programas, treinos, sessões com séries, exercícios próprios). */
-  fitness: {
-    prefs: FitnessPrefs | null;
-    programs: (FitnessProgram & { workouts: (FitnessWorkout & { items: WorkoutItem[] })[] })[];
-    sessions: (FitnessSession & { sets: SessionSet[] })[];
-    customExercises: Exercise[];
-    /** F17: peso diário e objectivo. */
-    weights: BodyWeightEntry[];
-    goal: BodyGoal | null;
-  };
   /** F18: fluxos do modo guiado (início e fim). */
   guidedRuns: GuidedRun[];
   /** F19: desbloqueios da jornada. */
@@ -96,7 +87,6 @@ export function buildExport(data: ExportSource, now: Date = new Date()) {
       friendCode: u.friendCode,
       handle: u.handle,
       showBigThree: u.showBigThree,
-      guideIncludeBody: u.guideIncludeBody,
       guidedAutoOpen: u.guidedAutoOpen,
       journeyStage: u.journeyStage,
       journeyAllUnlockedAt: iso(u.journeyAllUnlockedAt),
@@ -135,85 +125,6 @@ export function buildExport(data: ExportSource, now: Date = new Date()) {
           }
         : null,
       alphabet: (data.oculto.glyphs ?? []).map((g) => ({ name: g.name, meaning: g.meaning, strokes: g.strokes, createdAt: iso(g.createdAt) })),
-    },
-    fitness: {
-      prefs: data.fitness.prefs && {
-        defaultRestSec: data.fitness.prefs.defaultRestSec,
-        restAlert: data.fitness.prefs.restAlert,
-        keepAwake: data.fitness.prefs.keepAwake,
-        weighInReminder: data.fitness.prefs.weighInReminder,
-        weighInTime: data.fitness.prefs.weighInTime,
-        onboardedAt: iso(data.fitness.prefs.onboardedAt),
-      },
-      customExercises: data.fitness.customExercises.map((e) => ({
-        id: e.id,
-        names: e.names,
-        category: e.category,
-        measure: e.measure,
-        primaryMuscles: e.primaryMuscles,
-        secondaryMuscles: e.secondaryMuscles,
-        equipment: e.equipment,
-        defaultRestSec: e.defaultRestSec,
-        archivedAt: iso(e.archivedAt),
-      })),
-      programs: data.fitness.programs.map((p) => ({
-        id: p.id,
-        name: p.name,
-        description: p.description,
-        kind: p.kind,
-        order: p.order,
-        createdAt: iso(p.createdAt),
-        archivedAt: iso(p.archivedAt),
-        workouts: p.workouts.map((w) => ({
-          id: w.id,
-          name: w.name,
-          notes: w.notes,
-          order: w.order,
-          archivedAt: iso(w.archivedAt),
-          items: w.items.map((i) => ({
-            exerciseId: i.exerciseId,
-            order: i.order,
-            targetSets: i.targetSets,
-            targetRepsMin: i.targetRepsMin,
-            targetRepsMax: i.targetRepsMax,
-            targetSec: i.targetSec,
-            restSec: i.restSec,
-            notes: i.notes,
-          })),
-        })),
-      })),
-      weights: data.fitness.weights.map((w) => ({
-        date: day(w.date),
-        grams: w.grams,
-        kg: Math.round(w.grams / 10) / 100,
-        updatedAt: iso(w.updatedAt),
-      })),
-      goal: data.fitness.goal && {
-        direction: data.fitness.goal.direction,
-        weeklyRateGrams: data.fitness.goal.weeklyRateGrams,
-        targetGrams: data.fitness.goal.targetGrams,
-        startGrams: data.fitness.goal.startGrams,
-        startedAt: iso(data.fitness.goal.startedAt),
-      },
-      sessions: data.fitness.sessions.map((x) => ({
-        id: x.id,
-        workoutId: x.workoutId,
-        date: day(x.date),
-        startedAt: iso(x.startedAt),
-        endedAt: iso(x.endedAt),
-        notes: x.notes,
-        sets: x.sets.map((t) => ({
-          exerciseId: t.exerciseId,
-          order: t.order,
-          reps: t.reps,
-          weightGrams: t.weightGrams,
-          weightKg: t.weightGrams === null ? null : Math.round(t.weightGrams / 10) / 100,
-          durationSec: t.durationSec,
-          restSec: t.restSec,
-          completedAt: iso(t.completedAt),
-          prKinds: t.prKinds,
-        })),
-      })),
     },
     guideReports: data.guideReports.map((g) => ({
       kind: g.kind,
@@ -263,8 +174,6 @@ export function buildExport(data: ExportSource, now: Date = new Date()) {
       startDate: day(w.startDate),
       title: w.title,
       intention: w.intention,
-      weightGrams: w.weightGrams,
-      weightKg: w.weightGrams === null ? null : Math.round(w.weightGrams / 10) / 100,
       reflection: w.reflection,
       dayNotes: w.dayNotes.map((n) => ({ date: day(n.date), text: n.text })),
     })),

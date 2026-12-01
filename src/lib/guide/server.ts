@@ -21,7 +21,6 @@ import { addDays } from '@/lib/dates';
 export interface GuideData {
   raw: RawGuideData;
   hasWellbeingConsent: boolean;
-  /** F17: body-pro + `guideIncludeBody` + consentimento de bem-estar. */
   /** F19: secções desbloqueadas na jornada (os campos bloqueados não seguem para a IA). */
   available?: Set<SectionKey>;
 }
@@ -29,7 +28,7 @@ export interface GuideData {
 const prevKey = (p: RecapPeriod) => (p.kind === 'WEEK' ? p.prev.from : p.prev.from.slice(0, 7));
 
 export async function loadGuideData(userId: string, period: RecapPeriod): Promise<GuideData | null> {
-  const user = await db.user.findUnique({ where: { id: userId }, select: { locale: true, timezone: true, wellbeingConsentAt: true, guideIncludeBody: true } });
+  const user = await db.user.findUnique({ where: { id: userId }, select: { locale: true, timezone: true, wellbeingConsentAt: true } });
   if (!user) return null;
   const tz = user.timezone;
   const wellbeing = !!user.wellbeingConsentAt;
@@ -93,7 +92,7 @@ export async function loadGuideData(userId: string, period: RecapPeriod): Promis
     entries: list,
     dayNotes,
     // O período já acabou: conta-se até ao último dia. Peso nunca entra (weeks: []).
-    stats: computePeriodStats({ from: period.from, to: period.to, today: period.to, entries: list, weeks: [], wellbeing }),
+    stats: computePeriodStats({ from: period.from, to: period.to, today: period.to, entries: list, wellbeing }),
     glowEarned: xp._sum.points ?? 0,
     lessons,
     moonEvents: getMoonEvents(period.from, period.to, tz),

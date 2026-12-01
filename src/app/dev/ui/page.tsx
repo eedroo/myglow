@@ -133,12 +133,6 @@ export default async function DevUiPage() {
     to: '2026-05-31',
     today: '2026-05-31',
     entries: sampleEntries,
-    weeks: [
-      { startDate: '2026-05-03', weightGrams: 76_400 },
-      { startDate: '2026-05-10', weightGrams: 76_100 },
-      { startDate: '2026-05-17', weightGrams: 76_250 },
-      { startDate: '2026-05-24', weightGrams: 75_900 },
-    ],
   });
   const yearMonthly = computeYearMonthly(2026, SAMPLE_TODAY, sampleEntries);
   const mayLevels = Object.fromEntries(

@@ -3,7 +3,7 @@ import { mergeWeekPatches } from './patch';
 
 describe('mergeWeekPatches', () => {
   it('campos simples: o mais recente ganha', () => {
-    expect(mergeWeekPatches({ title: 'a', weightGrams: 70000 }, { title: 'b' })).toEqual({ title: 'b', weightGrams: 70000 });
+    expect(mergeWeekPatches({ title: 'a', intention: 'x' }, { title: 'b' })).toEqual({ title: 'b', intention: 'x' });
   });
 
   it('notas dos dias juntam-se por data', () => {

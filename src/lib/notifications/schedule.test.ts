@@ -113,7 +113,7 @@ describe('dueNotifications', () => {
     const kinds = new Set<string>();
     for (let m = 0; m < 24 * 60; m += 15) {
       const iso = new Date(Date.UTC(2026, 4, 6, 0, m) - 60 * 60_000).toISOString(); // Lisboa (WEST, UTC+1)
-      at(iso, LX, { ...PREFS, weighInTime: '08:00' }, { ...TODO, weighedToday: false }).forEach((d) => kinds.add(d.kind));
+      at(iso, LX, PREFS, { ...TODO, weighedToday: false }).forEach((d) => kinds.add(d.kind));
     }
     expect([...kinds].sort()).toEqual(['BODY', 'MORNING', 'NIGHT']);
   });

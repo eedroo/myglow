@@ -75,7 +75,6 @@ export async function getMonthPageData(
       to,
       today: overview.today,
       entries: overview.entries.filter((e) => e.date >= from && e.date <= to),
-      weeks: [], // o peso deixou de se registar
       wellbeing,
       available: (await getJourney(userId)).sections,
     }),
@@ -138,7 +137,6 @@ export async function getYearPageData(userId: string, year: number, tz: string, 
       to,
       today,
       entries: list,
-      weeks: [], // o peso deixou de se registar
       wellbeing,
       available: journey.sections,
     }),

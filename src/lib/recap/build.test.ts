@@ -11,7 +11,6 @@ const stats = (patch: Partial<PeriodStats> = {}): PeriodStats => ({
   from: '2026-10-18', to: '2026-10-24', daysElapsed: 7, daysTouched: 3, daysComplete: 1,
   currentStreak: 2, bestStreak: 2, avgMood: 4, avgWakeMood: 3.5,
   habits: habits({ water: 3, morningRitual: 2, sleepGoal: 1 }),
-  weight: { first: 60000, last: 59800, points: [{ weekStart: '2026-10-18', grams: 60000 }, { weekStart: '2026-10-25', grams: 59800 }] },
   wellbeing: true,
   ...patch,
 });
@@ -118,7 +117,7 @@ describe('buildRecap', () => {
 
     const empty = buildRecap(input({
       hasWellbeingConsent: false,
-      stats: stats({ daysTouched: 0, daysComplete: 0, habits: habits(), weight: { first: null, last: null, points: [] } }),
+      stats: stats({ daysTouched: 0, daysComplete: 0, habits: habits() }),
       prevStats: null,
       dayLevels: levels(['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty']),
       glow: { earned: 0, prevEarned: null, totalBefore: 0, totalAfter: 0 },

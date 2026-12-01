@@ -39,8 +39,7 @@ export interface PeriodStats {
   avgMood: number | null; // 1 casa decimal
   avgWakeMood: number | null;
   habits: Record<HabitKey, HabitCount>;
-  weight: { first: number | null; last: number | null; points: { weekStart: DateISO; grams: number }[] };
-  /** F9: com consentimento de bem-estar? Sem ele, humor, sono e peso ficam de fora. */
+  /** F9: com consentimento de bem-estar? Sem ele, humor e sono ficam de fora. */
   wellbeing: boolean;
 }
 
@@ -52,7 +51,6 @@ export function computePeriodStats(i: {
   to: DateISO;
   today: DateISO;
   entries: DailyEntryLike[];
-  weeks: { startDate: DateISO; weightGrams: number | null }[];
   wellbeing?: boolean;
   /** F19: secções desbloqueadas na jornada (o nível de cada dia é relativo a elas). */
   available?: Set<SectionKey>;
@@ -87,11 +85,6 @@ export function computePeriodStats(i: {
   ) as Record<HabitKey, HabitCount>;
   if (!wellbeing) habits.sleepGoal = { done: 0, of: 0 };
 
-  const points = (wellbeing ? i.weeks : [])
-    .filter((w) => w.weightGrams !== null && compareDates(w.startDate, i.from) >= 0 && compareDates(w.startDate, to) <= 0)
-    .sort((a, b) => compareDates(a.startDate, b.startDate))
-    .map((w) => ({ weekStart: w.startDate, grams: w.weightGrams! }));
-
   return {
     from: i.from,
     to,
@@ -103,28 +96,8 @@ export function computePeriodStats(i: {
     avgMood: wellbeing ? mean(inPeriod.map((e) => e.mood).filter((m): m is number => m !== null)) : null,
     avgWakeMood: wellbeing ? mean(inPeriod.map((e) => e.wakeMood).filter((m): m is number => m !== null)) : null,
     habits,
-    weight: { first: points[0]?.grams ?? null, last: points[points.length - 1]?.grams ?? null, points },
     wellbeing,
   };
-}
-
-/**
- * F17 (body-pro): as médias semanais do peso diário substituem (ou juntam-se a) o peso semanal manual dessas semanas.
- * Sem registos diários numa semana, fica o valor manual.
- */
-export function mergeDailyWeights(
-  weeks: { startDate: DateISO; weightGrams: number | null }[],
-  daily: { startDate: DateISO; weightGrams: number }[],
-): { startDate: DateISO; weightGrams: number | null }[] {
-  const byWeek = new Map(weeks.map((w) => [w.startDate, w]));
-  for (const d of daily) byWeek.set(d.startDate, d);
-  return [...byWeek.values()].sort((a, b) => compareDates(a.startDate, b.startDate));
-}
-
-/** Peso de um período a partir de pontos semanais já escolhidos (retrospectiva semanal: esta semana e a anterior). */
-export function weightFromPoints(points: { weekStart: DateISO; grams: number }[]): PeriodStats['weight'] {
-  const sorted = [...points].sort((a, b) => compareDates(a.weekStart, b.weekStart));
-  return { first: sorted[0]?.grams ?? null, last: sorted[sorted.length - 1]?.grams ?? null, points: sorted };
 }
 
 export interface MonthlyMood {
@@ -148,7 +121,6 @@ export function computeYearMonthly(year: number, today: DateISO, entries: DailyE
       to,
       today,
       entries: entries.filter((e) => e.date >= from && e.date <= to),
-      weeks: [],
       wellbeing,
     });
     return { month, avgMood: s.avgMood, daysTouched: s.daysTouched, daysComplete: s.daysComplete, daysElapsed: s.daysElapsed };

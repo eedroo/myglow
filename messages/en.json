@@ -1252,7 +1252,7 @@
       "withdraw": "Withdraw consent",
       "withdrawTitle": "Withdraw consent",
       "withdrawText": "Mood and sleep will be turned off in your journal, and your statistics will stop using them.",
-      "deleteData": "Also delete the mood, sleep and weight data I've already recorded",
+      "deleteData": "Also delete the mood and sleep data I've already recorded",
       "confirmWithdraw": "Withdraw",
       "cancel": "Cancel",
       "grant": "Give consent"

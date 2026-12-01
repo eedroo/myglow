@@ -15,10 +15,7 @@ export type NotificationPrefsInput = Pick<
   NotificationPrefs,
   | 'enabled' | 'morningTime' | 'bodyTime' | 'nightTime' | 'morningEnabled' | 'bodyEnabled' | 'nightEnabled'
   | 'weekStart' | 'weekEnd' | 'monthStart' | 'monthEnd' | 'lastCall' | 'grimoireEnabled' | 'grimoireTime'
-> & {
-  /** F17: hora do lembrete de pesagem (em `FitnessPrefs`); null ou ausente = desligado (sem body-pro, consentimento ou interruptor). */
-  weighInTime?: string | null;
-};
+>;
 
 export interface NotificationState {
   day: DayProgress; // hoje

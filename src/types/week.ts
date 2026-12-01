@@ -9,7 +9,6 @@ export const PROJECT_AREAS: ProjectArea[] = ['MAGIC', 'PERSONAL', 'LEISURE', 'PR
 export interface WeekData extends WeekKey {
   title: string; // '' = usar título por defeito
   intention: string;
-  weightGrams: number | null;
   reflection: string;
   dayNotes: Record<DateISO, string>; // 7 chaves, '' se vazio
   projects: Record<ProjectArea, string>; // 5 chaves, '' se vazio
@@ -19,7 +18,6 @@ export interface WeekData extends WeekKey {
 export interface WeekPatch {
   title?: string;
   intention?: string;
-  weightGrams?: number | null;
   reflection?: string;
   dayNotes?: { date: DateISO; text: string }[];
   projects?: { area: ProjectArea; text: string }[];

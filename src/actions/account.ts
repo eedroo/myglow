@@ -212,7 +212,7 @@ export async function grantWellbeingConsent(): Promise<AccountResult> {
   return { ok: true };
 }
 
-/** Retira o consentimento; com `deleteData` apaga humor, notas ao acordar, sono e peso já registados. */
+/** Retira o consentimento; com `deleteData` apaga humor, notas ao acordar e sono já registados. */
 export async function withdrawWellbeingConsent(input: { deleteData: boolean }): Promise<AccountResult> {
   const user = await currentUser();
   if (!user) return fail('common.errors.unauthorized');
@@ -223,7 +223,6 @@ export async function withdrawWellbeingConsent(input: { deleteData: boolean }): 
     ...(parsed.data.deleteData
       ? [
           db.dailyEntry.updateMany({ where: { userId: user.id }, data: { wakeMood: null, wakeNote: null, mood: null, sleepGoalMet: false } }),
-          db.week.updateMany({ where: { userId: user.id }, data: { weightGrams: null } }),
         ]
       : []),
   ]);

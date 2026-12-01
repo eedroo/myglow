@@ -112,8 +112,8 @@ export async function getRecapInput(userId: string, period: RecapPeriod): Promis
 
   const today = period.to; // o período já acabou: conta-se até ao último dia
   // O peso deixou de se registar: a retrospectiva não o mostra.
-  const stats: PeriodStats = computePeriodStats({ from: period.from, to: period.to, today, entries, weeks: [], wellbeing, available });
-  const prevStats = computePeriodStats({ from: period.prev.from, to: period.prev.to, today: period.prev.to, entries: prevEntries, weeks: [], wellbeing, available });
+  const stats: PeriodStats = computePeriodStats({ from: period.from, to: period.to, today, entries, wellbeing, available });
+  const prevStats = computePeriodStats({ from: period.prev.from, to: period.prev.to, today: period.prev.to, entries: prevEntries, wellbeing, available });
 
   const byDate = new Map(entries.map((e) => [e.date, e]));
   const dayLevels: RecapInput['dayLevels'] = [];

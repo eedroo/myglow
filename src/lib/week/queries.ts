@@ -40,7 +40,6 @@ export async function getWeekPageData(userId: string, start: DateISO, tz: string
     ...weekKey(start),
     title: week?.title ?? '',
     intention: week?.intention ?? '',
-    weightGrams: week?.weightGrams ?? null,
     reflection: week?.reflection ?? '',
     dayNotes: Object.fromEntries(days.map((d) => [d, notes.get(d) ?? ''])),
     projects: Object.fromEntries(PROJECT_AREAS.map((a) => [a, projectText.get(a) ?? ''])) as Record<ProjectArea, string>,

@@ -9,7 +9,7 @@ import { isSectionAvailable, type SectionContext, type SectionKey } from './sect
  */
 export type { GuidedFlow };
 
-export type StepKind = 'intro' | 'reading' | 'text' | 'banish' | 'check' | 'scale' | 'bodyChecks' | 'word' | 'closing';
+export type StepKind = 'intro' | 'reading' | 'text' | 'banish' | 'check' | 'scale' | 'bodyChecks' | 'word' | 'habit' | 'closing';
 
 export interface GuidedStep {
   id: string;
@@ -19,7 +19,15 @@ export interface GuidedStep {
   area?: ProjectArea;
   /** Plano da semana: o dia (0 = domingo) do passo da intenção dia a dia. */
   day?: number;
+  /** N5: hábito do ritual (manhã ou noite) que este passo representa. */
+  habitId?: string;
   optional: boolean;
+}
+
+/** N5: os hábitos do ritual do fluxo (manhã ou noite), pela ordem da pessoa. */
+export interface FlowRitualHabit {
+  id: string;
+  kind: 'CUSTOM' | 'BANISH';
 }
 
 export const GUIDED_FLOWS: GuidedFlow[] = ['DAY_MORNING', 'DAY_BODY', 'DAY_NIGHT', 'WEEK_PLAN', 'WEEK_CLOSE', 'MONTH_PLAN', 'MONTH_CLOSE', 'YEAR_PLAN', 'YEAR_CLOSE'];
@@ -79,9 +87,34 @@ const MIDDLE: Record<GuidedFlow, GuidedStep[]> = {
 const INTRO: GuidedStep = { id: 'intro', kind: 'intro', section: null, optional: false };
 const CLOSING: GuidedStep = { id: 'closing', kind: 'closing', section: null, optional: false };
 
-/** Passos do fluxo: intro, os disponíveis (`isSectionAvailable`) e closing. */
-export function buildFlow(flow: GuidedFlow, ctx: SectionContext): GuidedStep[] {
-  return [INTRO, ...MIDDLE[flow].filter((s) => s.section && isSectionAvailable(s.section, ctx)), CLOSING];
+const RITUAL_OF: Partial<Record<GuidedFlow, { ritual: SectionKey; banish: SectionKey }>> = {
+  DAY_MORNING: { ritual: 'morningRitual', banish: 'morningBanish' },
+  DAY_NIGHT: { ritual: 'nightRitual', banish: 'nightBanish' },
+};
+
+/**
+ * N5: com hábitos no ritual, o passo do ritual dá lugar a um passo por hábito (na ordem da pessoa). O hábito de
+ * banimento é o próprio passo do banimento (com o timer), que sai da posição antiga.
+ */
+function withRitualHabits(flow: GuidedFlow, steps: GuidedStep[], habits: FlowRitualHabit[]): GuidedStep[] {
+  const keys = RITUAL_OF[flow];
+  const at = keys ? steps.findIndex((s) => s.section === keys.ritual) : -1;
+  if (!keys || at === -1 || habits.length === 0) return steps;
+  const banishStep = steps.find((s) => s.section === keys.banish);
+  const habitSteps = habits.map((h): GuidedStep =>
+    h.kind === 'BANISH' && banishStep
+      ? { ...banishStep, habitId: h.id }
+      : { id: `habit-${h.id}`, kind: 'habit', section: keys.ritual, field: `ritualHabit.${h.id}`, habitId: h.id, optional: true },
+  );
+  const merged = [...steps.slice(0, at), ...habitSteps, ...steps.slice(at + 1)];
+  const banishInRitual = habitSteps.some((s) => s.kind === 'banish');
+  return banishInRitual ? merged.filter((s) => !(s.kind === 'banish' && !s.habitId)) : merged;
+}
+
+/** Passos do fluxo: intro, os disponíveis (`isSectionAvailable`) e closing; na manhã e na noite, os hábitos do ritual. */
+export function buildFlow(flow: GuidedFlow, ctx: SectionContext, habits: FlowRitualHabit[] = []): GuidedStep[] {
+  const middle = MIDDLE[flow].filter((s) => s.section && isSectionAvailable(s.section, ctx));
+  return [INTRO, ...withRitualHabits(flow, middle, habits), CLOSING];
 }
 
 const filled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
@@ -101,6 +134,7 @@ export function isStepDone(s: GuidedStep, values: Record<string, unknown>): bool
     case 'banish':
       return filled(v) && values[s.field!.replace(/Name$/, 'Done')] === true;
     case 'check':
+    case 'habit':
       return v === true;
     case 'scale':
       return typeof v === 'number';

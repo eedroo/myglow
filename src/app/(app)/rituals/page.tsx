@@ -24,12 +24,11 @@ export default async function RitualsPage({ searchParams }: { searchParams: { sl
     listRitualHabits(session.user.id, slot),
   ]);
   if (!user) redirect('/login');
-  const back = encodeURIComponent(`/rituals?slot=${slot.toLowerCase()}`);
   return (
     <>
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
       {/* `key`: ao mudar de separador, a lista começa do servidor. */}
-      <RitualEditor key={slot} slot={slot} initial={habits} playHref={`/ritual/${todayInTz(user.timezone)}/${slot.toLowerCase()}?back=${back}`} />
+      <RitualEditor key={slot} slot={slot} initial={habits} playHref={`/guided/day/${todayInTz(user.timezone)}/${slot.toLowerCase()}`} />
     </>
   );
 }

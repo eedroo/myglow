@@ -59,7 +59,7 @@ export function NightSection({ data, setField, onTextBlur, current, guidedBase, 
             checkLabel={t('done')}
             onCheckedChange={(v) => setField('nightRitualDone', v)}
           />
-          {ritualDate && <RitualEntry date={ritualDate} slot="night" />}
+          {ritualDate && <RitualEntry slot="night" />}
         </>
       )}
     </section>

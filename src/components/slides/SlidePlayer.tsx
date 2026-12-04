@@ -27,7 +27,7 @@ export interface SlidePlayerProps {
   onClose: () => void;
   closeLabel: string;
   label: string;
-  theme?: 'recap' | 'guided' | 'guide' | 'ritual';
+  theme?: 'recap' | 'guided' | 'guide';
   /** Camada decorativa por trás dos slides (ex.: a aurora do Guia). */
   backdrop?: ReactNode;
   className?: string;

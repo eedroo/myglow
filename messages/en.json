@@ -2047,6 +2047,15 @@
     }
   },
   "guided": {
+    "habit": {
+      "step": "{ritual} · {n} of {total}",
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "finish": "Finish now",
+      "done": "Done",
+      "remaining": "Time left"
+    },
     "inspo": {
       "areaNote": "{area}: {note}",
       "monthGoal": "In your month, {area}: “{text}”",
@@ -2705,40 +2714,6 @@
     "manage": "Edit habits",
     "errors": {
       "tooMany": "A ritual can have up to 20 habits."
-    },
-    "player": {
-      "label": "{ritual}, step by step",
-      "close": "Close",
-      "prev": "Previous",
-      "next": "Next",
-      "introTitle": {
-        "MORNING": "Your morning ritual",
-        "NIGHT": "Your night ritual"
-      },
-      "count": "{n, plural, one {# habit} other {# habits}}",
-      "time": "about {time} of timers",
-      "begin": "Begin",
-      "resume": "Pick up where I left off",
-      "restart": "Start from the top",
-      "step": "{n} of {total}",
-      "play": "Start",
-      "pause": "Pause",
-      "resumeTimer": "Resume",
-      "addMinute": "+1 min",
-      "done": "Done",
-      "skip": "Skip",
-      "doneTag": "Done",
-      "undo": "Undo",
-      "timeUp": "Time! {name} done.",
-      "banishName": "What are you banishing?",
-      "banishPlaceholder": "Which banishing?",
-      "endTitle": "Ritual done",
-      "endText": {
-        "MORNING": "May the day carry the same intention.",
-        "NIGHT": "May the night come gently."
-      },
-      "endPartial": "{done} of {total} habits done.",
-      "back": "Back"
     }
   },
   "rotina": {

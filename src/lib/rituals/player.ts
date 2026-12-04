@@ -1,19 +1,4 @@
-/** Partes puras do follow along dos rituais (N5). */
-
-export interface PlayerHabit {
-  id: string;
-  durationSec: number | null;
-}
-
-/** Primeiro hábito por fazer (índice na lista); -1 se estão todos feitos. */
-export function firstPendingHabit(habits: PlayerHabit[], done: ReadonlySet<string>): number {
-  return habits.findIndex((h) => !done.has(h.id));
-}
-
-/** Tempo total dos timers (segundos), só dos hábitos por fazer. */
-export function remainingRitualSec(habits: PlayerHabit[], done: ReadonlySet<string>): number {
-  return habits.reduce((sum, h) => sum + (done.has(h.id) ? 0 : h.durationSec ?? 0), 0);
-}
+/** Partes puras dos hábitos dos rituais (N5): relógio e ordem. */
 
 /** "m:ss" (ou "h:mm:ss" a partir de uma hora). */
 export function formatClock(totalSec: number): string {
@@ -22,11 +7,6 @@ export function formatClock(totalSec: number): string {
   const m = Math.floor((sec % 3600) / 60);
   const s = String(sec % 60).padStart(2, '0');
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
-}
-
-/** Segundos que faltam num timer a correr (`endsAt` em ms) ou parado (`pausedLeft`). */
-export function timerLeft(t: { endsAt: number | null; pausedLeft: number }, now: number): number {
-  return t.endsAt === null ? t.pausedLeft : Math.max(0, (t.endsAt - now) / 1000);
 }
 
 /** Nova ordem com o item `id` movido uma posição para cima (-1) ou para baixo (+1). Sem mudança nas pontas. */

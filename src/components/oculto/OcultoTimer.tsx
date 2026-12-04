@@ -23,6 +23,8 @@ interface OcultoTimerProps {
   labels: { start: string; pause: string; resume: string; finish: string; done: string; remaining: string };
   /** Fim (natural ou "Terminar") com os segundos feitos. */
   onDone: (elapsedSec: number) => void;
+  /** N5 (hábitos do ritual): começa sozinho ao aparecer, se não houver estado guardado. */
+  autoStart?: boolean;
 }
 
 const read = (key: string): Saved | null => {
@@ -48,7 +50,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
  * Timer do treino com a esfera de luz da pessoa: pulsa devagar e ganha brilho com o tempo; uma faísca acende por minuto.
  * Conta pelo relógio (instante do fim), por isso continua certo se a pessoa sair da app; o ecrã fica aceso a correr.
  */
-export function OcultoTimer({ storageKey, minutes, orb, cues, labels, onDone }: OcultoTimerProps) {
+export function OcultoTimer({ storageKey, minutes, orb, cues, labels, onDone, autoStart = false }: OcultoTimerProps) {
   const total = minutes * 60;
   const [phase, setPhase] = useState<Phase>('idle');
   const [left, setLeft] = useState(total);
@@ -86,7 +88,15 @@ export function OcultoTimer({ storageKey, minutes, orb, cues, labels, onDone }: 
   // Retoma o estado guardado (saiu da app, ecrã apagou).
   useEffect(() => {
     const s = read(storageKey);
-    if (!s) return;
+    if (!s) {
+      if (autoStart) {
+        endAt.current = Date.now() + total * 1000;
+        write(storageKey, { phase: 'running', endAt: endAt.current });
+        setPhase('running');
+        void lockScreen();
+      }
+      return;
+    }
     if (s.phase === 'running' && s.endAt) {
       endAt.current = s.endAt;
       setPhase('running');

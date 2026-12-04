@@ -78,7 +78,7 @@ export function MorningSection({
             checkLabel={t('done')}
             onCheckedChange={(v) => setField('morningRitualDone', v)}
           />
-          {ritualDate && <RitualEntry date={ritualDate} slot="morning" />}
+          {ritualDate && <RitualEntry slot="morning" />}
         </>
       )}
       {showSleep && (
